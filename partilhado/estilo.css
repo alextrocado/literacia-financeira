@@ -288,3 +288,14 @@ input, select, textarea { font-size: max(16px, 1em); }
 .media-equipa strong { font-variant-numeric: tabular-nums; }
 .media-turma { display: flex; justify-content: space-between; font-weight: 800; font-size: 22px; margin-top: 8px; }
 .paineis-compactos > .painel-medias { grid-column: 1 / -1; }
+
+/* Perguntas do bilhete de saída no projetor (aula sem direto). */
+.quadro-perguntas { max-width: 1000px; margin: 0 auto; text-align: center; }
+.quadro-contador { opacity: .75; margin: 0 0 4px; }
+.quadro-perguntas h2 { font-size: 1.45em; line-height: 1.25; margin: 0 0 18px; }
+.quadro-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; margin: 0; padding: 0; list-style-position: inside; }
+.quadro-opcoes li { background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.18); border-radius: 14px; padding: 14px 18px; font-size: 1.05em; }
+.quadro-opcoes li::marker { font-weight: 700; }
+.quadro-opcoes li.certa { background: #1f7a4d; border-color: #6fe0a8; }
+.quadro-opcoes li.apagada { opacity: .4; }
+@media (max-width: 900px) { .quadro-opcoes { grid-template-columns: 1fr; } }

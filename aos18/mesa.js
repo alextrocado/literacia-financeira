@@ -193,8 +193,9 @@
   /* ---------- Fecho e saída ---------- */
   function fecho(ctx) {
     if (!direto(ctx)) {
-      return h('div', { class: 'mesa-centro' }, h('h1', null, '✉️ Uma regra para o meu eu de 18 anos'),
-        h('p', null, 'Cada um escreve, num papel ou no caderno, uma regra curta para o dia em que receber o primeiro ordenado.'));
+      return h('div', { class: 'mesa-centro', style: 'padding-top:12px' }, h('h1', null, '✉️ Fecho'),
+        h('p', null, 'As mesmas 5 perguntas do início: respondam em voz alta ou de braço no ar. No fim, alguns dizem em voz alta uma regra para o dia do primeiro ordenado.'),
+        LF.perguntasNoQuadro(ctx, C.teste));
     }
     return h('div', null,
       h('h1', null, '✉️ Fecho'),

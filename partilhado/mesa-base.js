@@ -5,7 +5,7 @@
   var h = root.LF.h;
 
   function criarMesa(opts) {
-    var inicial = Object.assign({ fase: 0 }, opts.estadoExtra || {});
+    var inicial = Object.assign({ fase: 0, qQuadro: 0, qVer: false }, opts.estadoExtra || {});
     var store = root.LF.criarEstado(opts.chave, inicial);
     var S = store.get();
     /* Se as fases foram editadas e a fase guardada já não existe, volta ao início. */
@@ -39,7 +39,7 @@
 
     function irPara(i) {
       if (i < 0 || i >= opts.fases.length) return;
-      ctx.mudar(function (s) { s.fase = i; });
+      ctx.mudar(function (s) { s.fase = i; s.qQuadro = 0; s.qVer = false; });
     }
 
     function atualizarBotaoRelogio() {
@@ -176,6 +176,33 @@
       zonaTotais);
   }
 
+  /* Sem direto: as perguntas do bilhete de saída aparecem no projetor, uma de cada vez.
+   * A turma responde em voz alta ou de braço no ar; o professor mostra a resposta certa. Nada se imprime. */
+  function perguntasNoQuadro(ctx, perguntas) {
+    var S = ctx.estado();
+    var i = Math.min(S.qQuadro || 0, perguntas.length - 1);
+    var p = perguntas[i]; var ver = !!S.qVer; var ultima = i === perguntas.length - 1;
+    function seguinte() {
+      ctx.mudar(function (s) {
+        if (!s.qVer) s.qVer = true;
+        else if (s.qQuadro < perguntas.length - 1) { s.qQuadro++; s.qVer = false; }
+      });
+    }
+    ctx.espaco = seguinte;
+    return h('div', { class: 'quadro-perguntas' },
+      h('p', { class: 'quadro-contador' }, 'Pergunta ' + (i + 1) + ' de ' + perguntas.length),
+      h('h2', null, p.q),
+      h('ol', { class: 'quadro-opcoes', type: 'A' }, p.o.map(function (o, k) {
+        return h('li', { class: ver ? (k === p.certa ? 'certa' : 'apagada') : null }, o);
+      })),
+      h('div', { class: 'linha-flex', style: 'justify-content:center;margin-top:20px' },
+        h('button', { type: 'button', class: 'botao botao-claro', disabled: i === 0 && !ver,
+          onclick: function () { ctx.mudar(function (s) { if (s.qVer) s.qVer = false; else if (s.qQuadro > 0) s.qQuadro--; }); } }, '← Anterior'),
+        h('button', { type: 'button', class: 'botao botao--grande', disabled: ver && ultima, onclick: seguinte },
+          ver ? 'Próxima pergunta →' : 'Mostrar a resposta')));
+  }
+
   root.LF.criarMesa = criarMesa;
+  root.LF.perguntasNoQuadro = perguntasNoQuadro;
   root.LF.tabelaEquipas = tabelaEquipas;
 })(typeof window !== 'undefined' ? window : globalThis);

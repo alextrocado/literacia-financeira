@@ -174,7 +174,7 @@
         h('button', { type: 'button', class: 'botao botao--grande', disabled: i === C.reflexao.length - 1, onclick: proxima }, 'Próxima pergunta →')),
       i === C.reflexao.length - 1 ? h('p', { style: 'margin-top:32px' }, direto(ctx)
         ? '✍️ No iPad, cada um escreve a sua "regra de ouro do dinheiro".'
-        : '✍️ Agora, cada um escreve num post-it uma "regra de ouro do dinheiro" para o cartaz da turma.') : null);
+        : '✍️ Agora, cada equipa combina uma "regra de ouro do dinheiro" para partilhar com a turma.') : null);
   }
 
   function mural(S, ctx) {
@@ -185,9 +185,9 @@
         h('div', { class: 'resultados-grelha' }, ctx.aula.mural('Regras de ouro do dinheiro'), ctx.aula.teste(C.teste)));
     }
     return h('div', { class: 'mesa-evento' },
-      h('div', { style: 'font-size:2.4em' }, '🎟️'),
-      h('h1', null, 'Regras de ouro e bilhete de saída'),
-      h('p', null, 'Colem os post-its no cartaz da turma e respondam às 5 perguntas do bilhete de saída.'));
+      h('h1', null, '⭐ Regras de ouro e bilhete de saída'),
+      h('p', null, 'Cada equipa diz a sua regra em voz alta. Depois, a turma responde às 5 perguntas do início: em voz alta ou de braço no ar.'),
+      LF.perguntasNoQuadro(ctx, C.teste));
   }
 
   function fim(S, ctx) {

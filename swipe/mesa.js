@@ -190,7 +190,7 @@
         h('li', null, 'Como se reconhece (2 ou 3 pistas).'),
         h('li', null, 'O que fazer e a quem pedir ajuda.'),
         h('li', null, 'Uma frase-chave fácil de lembrar.')),
-      h('p', { class: 'discreto-mesa', style: 'font-size:.75em' }, 'Usem o modelo A4. Em alternativa: um guião de vídeo de 30 segundos.'),
+      h('p', { class: 'discreto-mesa', style: 'font-size:.75em' }, 'Depois, cada equipa apresenta o seu alerta à turma, em voz alta (1 minuto).'),
       h('div', { class: 'armadilhas' }, C.revelacao.map(function (c) { return h('div', null, c.titulo); })));
   }
 
@@ -201,11 +201,10 @@
         h('p', null, 'Respondam no iPad às mesmas 5 perguntas do início. Não conta para nota.'),
         ctx.aula.teste(C.teste));
     }
-    return h('div', { class: 'mesa-centro', style: 'padding-top:24px' },
-      h('div', { style: 'font-size:2.4em' }, '🎟️'),
-      h('h1', null, 'Bilhete de saída'),
-      h('p', null, 'Respondam sozinhos às 5 perguntas da folha. Não é um teste: serve para vermos o que aprendemos.'),
-      h('p', { class: 'discreto-mesa' }, 'Entreguem também o vosso alerta.'));
+    return h('div', { class: 'mesa-centro', style: 'padding-top:12px' },
+      h('h1', null, '🎟️ Bilhete de saída'),
+      h('p', null, 'As mesmas 5 perguntas do início: respondam em voz alta ou de braço no ar. Não é um teste: serve para vermos o que aprendemos.'),
+      LF.perguntasNoQuadro(ctx, C.teste));
   }
 
   function fim(S, ctx) {
