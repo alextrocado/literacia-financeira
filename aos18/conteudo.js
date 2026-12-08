@@ -42,9 +42,11 @@
     },
 
     /* Estudar: licenciatura numa universidade pública longe de casa.
-     * Propina máxima 697 €/ano (imprensa, out. 2026; a confirmar na DGES), paga em 10 prestações.
-     * Bolsa mínima ≈ 871,25 €/ano e complemento de alojamento ≈ 30% do IAS = 161,14 €/mês
-     * (imprensa sobre o regime de 2026-27; a confirmar na DGES). */
+     * Propina máxima 697 €/ano: em 2026-27 fica congelada no valor de 2025-26 (Lei 73-A/2025, OE2026, art. 161.º).
+     * Bolsa mínima 871,25 €/ano = 125% da propina máxima (Despacho 8442-A/2012, republicado pelo Despacho 7253/2024,
+     * art. 15.º; mantém-se em 2026-27 pela Portaria 331-B/2026/1). Complemento de alojamento de bolseiro deslocado:
+     * 30% do IAS = 161,14 €/mês (Portaria 331-B/2026/1, art. 2.º). Simplificação: quem pediu residência e não teve
+     * lugar pode receber uma majoração até ao valor do concelho no anexo II (ex.: Lisboa 500 €), aqui não incluída. */
     estudar: {
       propinaAnual: 697,
       propinaPrestacoes: 10,
@@ -71,8 +73,9 @@
     /* Cenário: mínimos realistas para o orçamento mensal. */
     minimos: { alimentacao: 120, telemovel: 10 },
 
-    /* TAEG máximas, 4.º trimestre de 2026 (Banco de Portugal, via imprensa; a confirmar no
-     * Portal do Cliente Bancário). Mudam a 1 de janeiro de 2027. */
+    /* TAEG máximas, 4.º trimestre de 2026 (Portal do Cliente Bancário, Banco de Portugal, "Taxas de juro no
+     * crédito aos consumidores", confirmado a 8/12/2026): outros créditos pessoais 15,0%; automóveis usados 14,3%;
+     * cartões, linhas de crédito e descobertos 18,5%. Mudam a 1 de janeiro de 2027. */
     taegMax: { pessoal: 0.15, usado: 0.143, cartao: 0.185 },
 
     /* Mês 3: o portátil avaria (cenário: 400 €). */
