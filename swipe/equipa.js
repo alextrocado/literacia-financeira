@@ -10,7 +10,7 @@
     mensagens: { nome: 'Mensagens', icone: '💬' },
     feed: { nome: 'InstaFeed', icone: '📸' },
     loja: { nome: 'Loja', icone: '🛍️' },
-    email: { nome: 'Email', icone: '✉️' },
+    email: { nome: 'E-mail', icone: '✉️' },
     banco: { nome: 'Banco', icone: '🏦' },
   };
   var IMAGENS = { s2: '🐉', s5: '🚀', s7: '🎬', s10: '👟', s11: '🎧', s12: '📱', s13: '❌', s14: '🏦' };
@@ -61,7 +61,7 @@
     } },
       h('div', { class: 'hora' }, '9:41'),
       h('h2', { style: 'margin:0' }, 'Swipe'),
-      h('p', null, 'Tens 15 anos. Tens ' + eur(C.inicio.conta) + ' na conta e recebes ' + eur(C.inicio.mesada) + ' de mesada por mês.'),
+      h('p', null, 'Tens 15 anos, ' + eur(C.inicio.conta) + ' na conta e uma mesada de ' + eur(C.inicio.mesada) + '.'),
       h('p', null, h('strong', null, 'Objetivo: '), 'juntar ' + C.inicio.meta + ' € no mealheiro até junho para ir ao festival de verão. 🎪'),
       input,
       h('button', { type: 'submit', class: 'botao botao--grande' }, 'Desbloquear'));
@@ -124,7 +124,7 @@
         })),
         j.flags.prestacoesRestantes > 0 || automaticos.some(function (a) { return a.tipo === 'prestacao'; })
           ? h('p', { class: 'discreto', style: 'margin:6px 0 0' }, 'Taxa de esforço: ' + Math.round(L.taxaEsforco(C.prestacao, rend) * 100) + '% do teu rendimento vai para a prestação.') : null) : null,
-      j.divida > 0 ? h('p', { class: 'aviso-erro' }, 'Ainda deves ' + eur(j.divida) + '. Vai ser pago no próximo mês.') : null,
+      j.divida > 0 ? h('p', { class: 'aviso-erro' }, 'Ainda deves ' + eur(j.divida) + '. Esse valor vai ser descontado no próximo mês.') : null,
       h('div', { class: 'cartao pilha', style: 'padding:14px' },
         h('strong', null, '🐷 Poupança automática ("paga-te primeiro")'),
         h('p', { class: 'discreto', style: 'margin:0' }, 'Quanto passas já da conta para o mealheiro do festival?'),
@@ -293,7 +293,7 @@
       h('div', { class: 'cartao', style: 'padding:14px' },
         h('strong', null, '🎪 Projeção para junho: ' + eur(p.valor)),
         h('p', { style: 'margin:6px 0 0' }, p.atingeMeta ? 'A este ritmo chegas à meta! 🎉' : 'A este ritmo faltam ' + eur(p.falta) + ' para os ' + C.inicio.meta + ' €.'),
-        h('p', { class: 'discreto', style: 'margin:6px 0 0' }, 'Conta com o mealheiro' + (j.flags.deposito ? ', os juros do depósito' : '') + ' e com tudo o que sobrar em maio e junho depois dos pagamentos fixos.')),
+        h('p', { class: 'discreto', style: 'margin:6px 0 0' }, 'Inclui o mealheiro' + (j.flags.deposito ? ', os juros do depósito' : '') + ' e tudo o que sobrar em maio e junho depois dos pagamentos fixos.')),
       h('div', { class: 'cartao', style: 'padding:14px' },
         h('strong', null, '⏳ E se poupares 50 € por mês durante 10 anos?'),
         h('p', { style: 'margin:6px 0 0' }, 'Debaixo do colchão: ' + eur(L.poupancaComposta(50, 0, 10))),
@@ -342,7 +342,7 @@
   }
 
   document.getElementById('recomecar').addEventListener('click', function () {
-    if (!window.confirm('Recomeçar do início? Perdem todas as decisões desta equipa.')) return;
+    if (!window.confirm('Começar de novo? Perdem todas as decisões desta equipa.')) return;
     store.reset(); S = store.get(); render();
   });
   if (!store.persistente) document.getElementById('aviso-memoria').textContent = 'Não fechem esta página: o progresso não fica guardado.';

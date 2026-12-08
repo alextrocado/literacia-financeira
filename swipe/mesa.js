@@ -5,7 +5,7 @@
   var L = window.SwipeLogica;
   var h = LF.h;
   var eur = LF.euros;
-  var APPS = { mensagens: '💬 Mensagens', feed: '📸 InstaFeed', loja: '🛍️ Loja', email: '✉️ Email', banco: '🏦 Banco' };
+  var APPS = { mensagens: '💬 Mensagens', feed: '📸 InstaFeed', loja: '🛍️ Loja', email: '✉️ E-mail', banco: '🏦 Banco' };
 
   /* Temporizador de 30 s da votação: o mesmo elemento sobrevive aos re-renders. */
   var relogioVoto = h('span', { class: 'temporizador', 'aria-label': 'Tempo de votação' });
@@ -56,12 +56,12 @@
     var i = C.inicio;
     return h('div', { class: 'mesa-centro' },
       h('div', { style: 'font-size:2.4em' }, '🧑'),
-      h('h1', null, 'Tens 15 anos e um telemóvel com conta bancária'),
+      h('h1', null, 'Tens 15 anos, um telemóvel e uma conta bancária'),
       h('div', { class: 'personagem' },
         h('div', { class: 'cartao' }, 'Na conta', h('span', { class: 'grande' }, eur(i.conta))),
         h('div', { class: 'cartao' }, 'Mesada', h('span', { class: 'grande' }, eur(i.mesada) + '/mês')),
         h('div', { class: 'cartao' }, '🎪 Meta até junho', h('span', { class: 'grande' }, i.meta + ' €'))),
-      h('p', null, 'Juntem ' + i.meta + ' € no mealheiro para ir ao festival de verão. Formem equipas e abram:'),
+      h('p', null, 'Objetivo: juntar ' + i.meta + ' € no mealheiro para ir ao festival de verão. Formem equipas e abram:'),
       h('p', { class: 'cartao', style: 'display:inline-block;font-weight:800' }, enderecoEquipa()));
   }
 
@@ -146,7 +146,7 @@
     return h('div', { class: 'mesa-centro', style: 'padding-top:24px' },
       h('div', { style: 'font-size:2.4em' }, '🎟️'),
       h('h1', null, 'Bilhete de saída'),
-      h('p', null, 'Respondam sozinhos às 5 perguntas da folha. Não é teste: serve para vermos o que aprendemos.'),
+      h('p', null, 'Respondam sozinhos às 5 perguntas da folha. Não é um teste: serve para vermos o que aprendemos.'),
       h('p', { class: 'discreto-mesa' }, 'Entreguem também o vosso alerta.'));
   }
 
@@ -154,7 +154,7 @@
     return h('div', { class: 'mesa-centro', style: 'padding-top:40px' },
       h('div', { style: 'font-size:3em' }, '📱✨'),
       h('h1', null, 'Antes de deslizar, pensa.'),
-      h('p', null, 'Urgência, "grátis", "garantido" e dinheiro fácil: agora já conhecem os truques.'),
+      h('p', null, 'Urgência, "grátis", "garantido" e dinheiro fácil: agora já conheces os truques.'),
       h('button', { type: 'button', class: 'botao botao--pequeno botao-claro', style: 'margin-top:48px', onclick: ctx.reiniciar }, 'Apagar resultados (nova turma)'));
   }
 

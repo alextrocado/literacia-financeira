@@ -39,7 +39,7 @@
   function rondaPorId(id) { return C.rondas.filter(function (r) { return r.id === id; })[0]; }
 
   function estrelas(n) {
-    var s = h('span', { class: 'estrelas', 'aria-label': n + ' estrelas em 5' });
+    var s = h('span', { class: 'estrelas', 'aria-label': n + (n === 1 ? ' estrela' : ' estrelas') + ' em 5' });
     for (var i = 1; i <= 5; i++) s.append(h('span', { class: i <= n ? '' : 'apagada' }, '★'));
     return s;
   }
@@ -124,7 +124,7 @@
           h('br'),
           h('span', null, 'Devolvem ' + eur(L.devolver(v, C.juro))),
           h('br'),
-          h('span', { class: 'discreto' }, 'O juro são ' + eur(LF.arred(v * C.juro))),
+          h('span', { class: 'discreto' }, 'O juro é de ' + eur(LF.arred(v * C.juro))),
         ], pl.emprestimo === v, function () {
           mudar(function (s) { s.plano.emprestimo = v; corrigirPlano(s); });
         });
@@ -188,7 +188,7 @@
     if (o.seguro) linha('Seguro', '−' + eur(o.seguro));
     linha(pl.quantidade + ' × ' + p.nome + ' (variável)', '−' + eur(o.variaveis));
     linha('Fica na caixa', eur(caixa), 'total');
-    if (pl.fundo) t.append(h('tr', null, h('td', { colspan: '2', class: 'discreto' }, 'Destes, ' + eur(pl.fundo) + ' são o fundo de emergência.')));
+    if (pl.fundo) t.append(h('tr', null, h('td', { colspan: '2', class: 'discreto' }, 'Deste dinheiro, ' + eur(pl.fundo) + ' são o fundo de emergência.')));
     grupo('Se venderem tudo');
     linha('Vendas: ' + pl.quantidade + ' × ' + eur(pl.preco), '+' + eur(o.rendimento), 'positivo');
     linha('Devolver ao banco', '−' + eur(L.devolver(pl.emprestimo, C.juro)));
@@ -232,7 +232,7 @@
     var j = S.jogo;
     return h('div', { class: 'estado-banca' },
       indicador('Dinheiro na caixa', eur(j.caixa)),
-      indicador('Produtos em stock', String(j.stock)),
+      indicador('Produtos por vender', String(j.stock)),
       indicador('Preço', eur(j.preco)),
       h('div', { class: 'indicador' }, h('span', { class: 'indicador__rotulo' }, 'Reputação'), estrelas(j.reputacao)),
       indicador('Rondas jogadas', j.rondasAplicadas.length + ' de 3'));
@@ -282,7 +282,7 @@
     if (r.id === 2) {
       var dan = Math.floor(j.stock / 4);
       var info = h('div', { class: 'cartao pilha' },
-        h('p', null, 'Estragaram-se ', h('strong', null, dan + ' produtos'), '.'),
+        h('p', null, 'Estragaram-se ', h('strong', null, dan + (dan === 1 ? ' produto' : ' produtos')), '.'),
         j.plano.seguro ? h('p', { class: 'aviso-ok' }, '🛡️ Têm seguro! Vão receber ' + eur(dan * p.custo) + ' pelo material estragado.')
           : h('p', { class: 'aviso-info' }, 'Não têm seguro: o material estragado é dinheiro perdido.'));
       var maxRepor = Math.min(Math.floor(LF.arred(j.plano.fundo / p.custo) + 1e-9), Math.floor(LF.arred(j.caixa / p.custo) + 1e-9));
@@ -340,7 +340,7 @@
       h('h3', null, 'Resultado da ronda ' + r.id),
       nums,
       op ? h('p', { class: op.honesta ? 'aviso-ok' : 'aviso-info' }, op.feedback) : null,
-      j.stock === 0 ? h('p', { class: 'aviso-ok' }, 'Esgotaram o stock! 🎉') : null,
+      j.stock === 0 ? h('p', { class: 'aviso-ok' }, 'Venderam tudo! 🎉') : null,
       h('button', { type: 'button', class: 'botao botao--banca botao--grande', onclick: function () {
         mudar(function (s) { s.ultimoResultado = null; if (ultima) s.passo = 'fecho'; });
       } }, ultima ? 'Fechar as contas →' : 'Continuar'));
@@ -355,7 +355,7 @@
         indicador('Dinheiro na caixa', eur(f.caixa)),
         indicador('Devolver ao banco', '−' + eur(f.devolver), 'negativo'),
         indicador('Fica', eur(f.lucro), f.lucro >= 0 ? 'positivo' : 'negativo')),
-      S.jogo.stock > 0 ? h('p', { class: 'discreto' }, 'Sobraram ' + S.jogo.stock + ' produtos por vender. Já não valem dinheiro: o material foi pago, mas ninguém os comprou.') : null);
+      S.jogo.stock > 0 ? h('p', { class: 'discreto' }, (S.jogo.stock === 1 ? 'Sobrou 1 produto por vender. Já não vale dinheiro: o material foi pago, mas ninguém o comprou.' : 'Sobraram ' + S.jogo.stock + ' produtos por vender. Já não valem dinheiro: o material foi pago, mas ninguém os comprou.')) : null);
 
     if (f.lucro <= 0) {
       var ta = h('textarea', { id: 'melhoria', rows: '3' }, S.melhoria);
@@ -417,12 +417,12 @@
         h('div', null, h('span', null, 'Lucro'), h('strong', { class: f.lucro >= 0 ? 'positivo' : 'negativo' }, eur(f.lucro))),
         h('div', null, h('span', null, 'Reputação'), h('strong', null, f.reputacaoFinal + ' ★')),
         h('div', null, h('span', null, 'Doado'), h('strong', null, eur(dist.doar)))),
-      S.jogo.penalizacaoFinal ? h('p', { class: 'aviso-info' }, 'Um cliente descobriu que o cartaz mentia: a reputação baixou ' + S.jogo.penalizacaoFinal + ' estrelas.') : null,
+      S.jogo.penalizacaoFinal ? h('p', { class: 'aviso-info' }, 'Um cliente descobriu que o cartaz mentia: a reputação baixou ' + S.jogo.penalizacaoFinal + (S.jogo.penalizacaoFinal === 1 ? ' estrela.' : ' estrelas.')) : null,
       h('table', null,
         h('tr', null, h('td', null, 'A vossa previsão (se vendessem tudo)'), h('td', { class: 'num' }, eur(S.previsao))),
         h('tr', null, h('td', null, 'As contas (se vendessem tudo)'), h('td', { class: 'num' }, eur(o.saldoPrevisto))),
         h('tr', { class: 'total' }, h('td', null, 'O que aconteceu mesmo'), h('td', { class: 'num' }, eur(f.lucro)))),
-      dist.poupar || dist.reinvestir ? h('p', { class: 'discreto' }, 'Pouparam ' + eur(dist.poupar) + ' e reinvestem ' + eur(dist.reinvestir) + '.') : null,
+      dist.poupar || dist.reinvestir ? h('p', { class: 'discreto' }, 'Pouparam ' + eur(dist.poupar) + ' e vão reinvestir ' + eur(dist.reinvestir) + '.') : null,
       S.melhoria ? h('p', null, h('strong', null, 'Para a próxima: '), S.melhoria) : null);
   }
 
@@ -441,14 +441,14 @@
   }
 
   document.getElementById('recomecar').addEventListener('click', function () {
-    if (!window.confirm('Recomeçar do início? Perdem todas as decisões desta equipa.')) return;
+    if (!window.confirm('Começar de novo? Perdem todas as decisões desta equipa.')) return;
     store.reset();
     S = store.get();
     render();
     window.scrollTo(0, 0);
   });
   if (!store.persistente) {
-    document.getElementById('aviso-memoria').textContent = 'Não fechem esta página: neste browser o progresso não fica guardado.';
+    document.getElementById('aviso-memoria').textContent = 'Não fechem esta página: neste navegador o progresso não fica guardado.';
   }
   render();
 })();

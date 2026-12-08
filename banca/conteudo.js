@@ -15,7 +15,7 @@
     produtos: [
       { id: 'postais', nome: 'Postais de Natal', emoji: '💌', custo: 0.40, sugerido: 1.00, atratividade: 1.0 },
       { id: 'pulseiras', nome: 'Pulseiras', emoji: '📿', custo: 0.80, sugerido: 2.00, atratividade: 1.1 },
-      { id: 'bolachas', nome: 'Bolachas decoradas (saco)', emoji: '🍪', custo: 1.00, sugerido: 2.50, atratividade: 1.2 },
+      { id: 'bolachas', nome: 'Saco de bolachas decoradas', emoji: '🍪', custo: 1.00, sugerido: 2.50, atratividade: 1.2 },
       { id: 'marcadores', nome: 'Marcadores de livros', emoji: '🔖', custo: 0.30, sugerido: 0.80, atratividade: 0.9 },
     ],
 
@@ -45,7 +45,7 @@
         explicacao: 'Comer é uma necessidade básica.',
         referencial: 'Compreender a diferença entre o necessário e o supérfluo' },
       { id: 'cinema', emoji: '🎬', texto: 'Um bilhete de cinema', resposta: 'quero',
-        explicacao: 'É um desejo, e pode ser um bom desejo! Cabe no orçamento depois das necessidades.',
+        explicacao: 'É um desejo, e pode ser um bom desejo! Pode caber no orçamento, depois de pagas as necessidades.',
         referencial: 'Distinguir consumos de satisfação imediata e de satisfação duradoura' },
       { id: 'medicamento', emoji: '💊', texto: 'Um medicamento receitado pelo médico', resposta: 'preciso',
         explicacao: 'A saúde vem primeiro. É uma necessidade.',
@@ -54,7 +54,7 @@
         explicacao: 'Depende! Se o teu se avariou e precisas dele, é uma necessidade. Se só queres o modelo mais recente, é um desejo.',
         referencial: 'Distinguir as necessidades de longo prazo das de curto prazo' },
       { id: 'avo', emoji: '🎁', texto: 'Um presente para a avó', resposta: 'depende',
-        explicacao: 'Não é uma necessidade, mas é importante para nós. Um presente feito por ti também conta e custa menos!',
+        explicacao: 'Depende: não é uma necessidade, mas pode ser importante para ti. Um presente feito por ti também conta e custa menos!',
         referencial: 'Viver de acordo com os seus meios' },
       { id: 'gomas', emoji: '🍬', texto: 'Gomas junto à caixa do supermercado', resposta: 'quero',
         explicacao: 'Estão ali de propósito para comprarmos sem pensar: chama-se compra por impulso.',
@@ -80,11 +80,11 @@
       },
       {
         id: 2, codigo: 'VENTO', fatorEvento: 1.0, emoji: '🌬️',
-        evento: 'Uma rajada de vento derrubou a banca e estragou ¼ dos vossos produtos!',
-        explicacaoSeguro: 'Quem tem seguro recebe o dinheiro do material estragado. Quem guardou um fundo de emergência pode comprar material para repor.',
+        evento: 'Uma rajada de vento derrubou a banca e estragou um quarto dos vossos produtos!',
+        explicacaoSeguro: 'Quem tem seguro recebe o dinheiro do material estragado. Quem guardou um fundo de emergência pode comprar material para fazer produtos novos.',
         referencial: 'Avaliar os riscos e a incerteza no plano financeiro',
         dilema: {
-          pergunta: '3 produtos ficaram com um pequeno defeito. O que fazem com eles?',
+          pergunta: 'Três produtos ficaram com um pequeno defeito. O que fazem com eles?',
           referencial: 'Identificar comportamentos corretos relacionados com o dinheiro',
           opcoes: [
             { id: 'esconder', texto: 'Vendemos ao preço normal sem dizer nada', honesta: false,
@@ -100,7 +100,7 @@
         id: 3, codigo: 'ESTRELA', fatorEvento: 0.9, emoji: '⭐',
         evento: 'Abriu outra banca ao lado a vender o mesmo, mais barato. Como reagem?',
         estrategias: [
-          { id: 'baixar', texto: 'Baixamos o preço 20%' },
+          { id: 'baixar', texto: 'Baixamos o preço em 20%' },
           { id: 'manter', texto: 'Mantemos o preço' },
           { id: 'cartaz', texto: 'Fazemos um cartaz mais bonito (custa 1 €)' },
         ],
@@ -127,7 +127,7 @@
     /* Fases da mesa do professor (minutos aproximados). */
     fases: [
       { id: 'titulo', titulo: 'Início', minutos: 2,
-        notas: 'Formem equipas de 3 a 5. Cada equipa abre o "Ecrã de equipa" num portátil e escolhe um nome. Expliquem: hoje cada equipa é uma pequena empresa com uma banca na feira de Natal.' },
+        notas: 'Forma equipas de 3 a 5 alunos. Cada equipa abre o "Ecrã de equipa" num portátil e escolhe um nome. Explica: hoje cada equipa é uma pequena empresa com uma banca na feira de Natal.' },
       { id: 'pq', titulo: 'Preciso ou quero?', minutos: 8,
         notas: 'Mostra cada carta. Os alunos levantam o cartão verde (preciso) ou vermelho (quero). Pergunta a um aluno de cada lado porquê, antes de revelar. Nos casos "depende", deixa discutir 30 segundos.' },
       { id: 'planear', titulo: 'Planear a banca', minutos: 20,
@@ -137,7 +137,7 @@
       { id: 'r2', titulo: 'Ronda 2', minutos: 9, ronda: 2,
         notas: 'Pergunta antes de darem o código: "Quem tem seguro? Quem tem fundo de emergência?". Depois da ronda, compara o que aconteceu às equipas com e sem seguro.' },
       { id: 'r3', titulo: 'Ronda 3', minutos: 8, ronda: 3,
-        notas: 'A concorrência obriga a decidir. Observa se as equipas discutem antes de escolher a mentira no cartaz.' },
+        notas: 'A concorrência obriga a decidir. Observa se as equipas discutem antes de decidirem o que escrever no cartaz.' },
       { id: 'fecho', titulo: 'Fecho de contas', minutos: 15,
         notas: 'As equipas devolvem o empréstimo e decidem o destino do lucro. Equipas com prejuízo: ajuda-as a perceber onde perderam dinheiro, sem culpas.' },
       { id: 'resultados', titulo: 'Resultados da turma', minutos: 10,

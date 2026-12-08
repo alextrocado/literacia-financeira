@@ -21,7 +21,7 @@
       h('div', { style: 'font-size:3em' }, '🎄'),
       h('h1', { style: 'font-size:2.6em' }, 'A Banca de Natal'),
       h('p', { style: 'font-size:1.1em;opacity:.85' }, 'Hoje cada equipa é uma pequena empresa com uma banca na feira de Natal.'),
-      h('p', null, 'Formem equipas de 3 a 5 e abram o ecrã de equipa:'),
+      h('p', null, 'Formem equipas de 3 a 5 alunos e abram o ecrã de equipa:'),
       h('p', { class: 'cartao', style: 'display:inline-block;font-weight:800' }, enderecoEquipa()));
   }
 
@@ -35,7 +35,7 @@
     function anterior() { ctx.mudar(function (s) { if (s.cartaAtual > 0) { s.cartaAtual--; s.revelada = false; } }); }
     ctx.espaco = S.revelada ? proxima : revelar;
     return h('div', null,
-      h('p', { class: 'centro', style: 'opacity:.8' }, 'Carta ' + (i + 1) + ' de ' + cartas.length + ' · Levantem o cartão: verde = preciso, vermelho = quero'),
+      h('p', { class: 'centro', style: 'opacity:.8' }, 'Carta ' + (i + 1) + ' de ' + cartas.length + ' · Levantem o cartão: verde = preciso, vermelho = quero · na dúvida, não levantem nenhum'),
       h('div', { class: 'cartao carta-pq' },
         h('div', { class: 'emoji', 'aria-hidden': 'true' }, c.emoji),
         h('h2', null, c.texto),
