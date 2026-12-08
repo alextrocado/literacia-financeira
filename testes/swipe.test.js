@@ -232,3 +232,13 @@ test('a reparação do ecrã é obrigatória: só há a opção reparar', () => 
   const s = L.situacao(C, 's12');
   assert.deepEqual(s.opcoes.map((o) => o.id), ['reparar']);
 });
+
+test('a penalização por atraso vem do conteúdo (editável)', () => {
+  const C2 = { ...C, penalizacao: 15 };
+  let e = L.iniciarMes(L.iniciarMes(L.iniciarMes(L.estadoInicial(C2), 1, C2), 2, C2), 3, C2);
+  e = { ...e, conta: 0, mealheiro: 0, divida: 40, perdido: 0, flags: { ...e.flags, prestacoesRestantes: 1 } };
+  e = L.iniciarMes(e, 4, C2);
+  quase(e.perdido, 15);
+  const pen = e.movimentos.find((m) => m.tipo === 'penalizacao');
+  assert.match(pen.nota, /15,00 €/);
+});

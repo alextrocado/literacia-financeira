@@ -61,9 +61,10 @@
     if (falta > 0) {
       e.divida = arred(e.divida + falta);
       if (opts.prestacao) {
-        e.divida = arred(e.divida + 10);
-        e.perdido = arred(e.perdido + 10);
-        movimento(e, 'PENALIZAÇÃO ATRASO', 0, { tipo: 'penalizacao', nota: '+10,00 € de penalização somados à dívida' });
+        var pen = opts.penalizacao || 0;
+        e.divida = arred(e.divida + pen);
+        e.perdido = arred(e.perdido + pen);
+        movimento(e, 'PENALIZAÇÃO ATRASO', 0, { tipo: 'penalizacao', nota: '+' + euros(pen) + ' de penalização somados à dívida' });
       }
     }
     return e;
@@ -101,7 +102,7 @@
     if (e.flags.prestacoesRestantes > 0 && n >= 4) {
       var k = c.prestacoes - e.flags.prestacoesRestantes + 1;
       e.flags.prestacoesRestantes -= 1;
-      pagarObrigatorioMut(e, c.prestacao, 'SNEAKZONE ' + k + '/' + c.prestacoes, { prestacao: true }, { tipo: 'prestacao' });
+      pagarObrigatorioMut(e, c.prestacao, 'SNEAKZONE ' + k + '/' + c.prestacoes, { prestacao: true, penalizacao: c.penalizacao }, { tipo: 'prestacao' });
     }
     return e;
   }
@@ -158,7 +159,7 @@
     }
     if (s.especial === 'bnpl' && opcaoId === 'comprar') {
       e.flags.prestacoesRestantes = c.prestacoes - 1;
-      pagarObrigatorioMut(e, c.prestacao, o.movimento, { prestacao: true }, { tipo: 'prestacao' });
+      pagarObrigatorioMut(e, c.prestacao, o.movimento, { prestacao: true, penalizacao: c.penalizacao }, { tipo: 'prestacao' });
     }
     if (s.especial === 'reparacao' && opcaoId === 'reparar') {
       var custo = e.flags.seguroEcra ? c.seguroEcra.franquia : c.seguroEcra.reparacao;
