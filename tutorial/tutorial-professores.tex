@@ -1,0 +1,724 @@
+% Tutorial para professores · Literacia Financeira no iPad
+% Compilar com: latexmk -xelatex tutorial-professores.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage[variant=portuguese]{portuguese}
+\setmainfont{Avenir Next}[BoldFont={Avenir Next Demi Bold}, ItalicFont={Avenir Next Italic}, BoldItalicFont={Avenir Next Demi Bold Italic}]
+\newfontfamily\titulos{Avenir Next Heavy}
+
+\usepackage[a4paper,top=22mm,bottom=24mm,left=22mm,right=22mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{newunicodechar}
+\usepackage{needspace}
+\newfontfamily\simb{Apple Symbols}
+\newunicodechar{▶}{{\simb ▶}}
+\newunicodechar{▦}{{\simb ▦}}
+\newunicodechar{←}{{\simb ←}}
+\newunicodechar{→}{{\simb →}}
+\usepackage{subcaption}
+
+% ---------- Cores (as mesmas da aplicação) ----------
+\definecolor{tinta}{HTML}{1C2740}
+\definecolor{suave}{HTML}{4A5672}
+\definecolor{banca}{HTML}{C8382B}
+\definecolor{swipe}{HTML}{5B3FD6}
+\definecolor{aos18}{HTML}{0B6E78}
+\definecolor{papel}{HTML}{FBF7F0}
+\definecolor{dourado}{HTML}{E9A825}
+\definecolor{linha}{HTML}{E4DED3}
+\color{tinta}
+
+\hypersetup{colorlinks=true,linkcolor=tinta,urlcolor=aos18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.08}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.4em}
+\captionsetup{font={small,color=suave},labelfont=bf,labelsep=period}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- Títulos ----------
+\newcommand{\cor}{tinta}
+\titleformat{\section}{\titulos\LARGE\color{\cor}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\bfseries\Large\color{\cor}}{}{0em}{}
+\titleformat{\subsubsection}{\bfseries\large}{}{0em}{}
+\titlespacing*{\section}{0pt}{6pt}{10pt}
+\titlespacing*{\subsection}{0pt}{14pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{suave}Literacia Financeira no iPad · Tutorial para professores}
+\fancyhead[R]{\small\color{suave}\thepage}
+\fancyfoot[C]{\footnotesize\color{suave}literacia-financeira.vercel.app}
+
+% ---------- Caixas ----------
+\newtcolorbox{caixa}[2][]{enhanced,colback=papel,colframe=#2,boxrule=0pt,leftrule=4pt,arc=3pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,fonttitle=\bfseries,coltitle=#2,colbacktitle=papel,
+  attach title to upper={\par\smallskip},#1}
+\newtcolorbox{aviso}[1][]{enhanced,colback=dourado!12,colframe=dourado,boxrule=0pt,leftrule=4pt,arc=3pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,#1}
+\newtcolorbox{objetivos}[1]{enhanced,colback=#1!6,colframe=#1,boxrule=0.6pt,arc=4pt,
+  left=10pt,right=10pt,top=8pt,bottom=8pt,title={No fim da aula, cada aluno é capaz de\ldots},
+  fonttitle=\bfseries,colbacktitle=#1,coltitle=white}
+
+\newcommand{\ecra}[2][0.95]{\includegraphics[width=#1\linewidth]{img/#2}}
+\newcommand{\botao}[1]{\tikz[baseline=(b.base)]\node[draw=tinta,rounded corners=6pt,inner sep=2pt,line width=0.5pt,font=\small\bfseries](b){#1};}
+\newcommand{\codigo}[1]{\texttt{\bfseries #1}}
+
+\begin{document}
+
+% =====================================================================
+% CAPA
+% =====================================================================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[tinta] (current page.north west) rectangle ([yshift=-11cm]current page.north east);
+  \fill[banca] ([yshift=-11cm]current page.north west) rectangle ([yshift=-11.5cm,xshift=7cm]current page.north west);
+  \fill[swipe] ([yshift=-11cm,xshift=7cm]current page.north west) rectangle ([yshift=-11.5cm,xshift=14cm]current page.north west);
+  \fill[aos18] ([yshift=-11cm,xshift=14cm]current page.north west) rectangle ([yshift=-11.5cm]current page.north east);
+  \node[anchor=north west,text width=16cm,text=white] at ([xshift=2.2cm,yshift=-3.2cm]current page.north west) {%
+    {\large Cidadania e Desenvolvimento · Literacia Financeira e Empreendedorismo}\par\vspace{14pt}
+    {\titulos\fontsize{40}{44}\selectfont Dinheiro em jogo}\par\vspace{8pt}
+    {\fontsize{20}{24}\selectfont Três aulas de 90 minutos no iPad}\par\vspace{18pt}
+    {\Large Tutorial para professores: como pôr em prática na sala de aula e o que os alunos aprendem}};
+\end{tikzpicture}
+\vspace*{10.6cm}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+{\color{banca}\titulos\Large A Banca de Natal} & {\color{swipe}\titulos\Large Swipe} & {\color{aos18}\titulos\Large Aos 18}\\
+2.º ciclo · 5.º e 6.º anos & 3.º ciclo · 7.º, 8.º e 9.º anos & Secundário · 10.º a 12.º anos\\
+\small Uma banca solidária: orçamento, empréstimo, seguro e ética &
+\small Um telemóvel simulado: burlas, custos escondidos e crédito &
+\small O primeiro ano depois do 12.º: salário, casa, crédito e investimento\\
+\end{tabularx}
+\end{center}
+
+\vfill
+\begin{center}
+\includegraphics[width=0.62\linewidth]{img/inicio.jpg}\par\medskip
+{\large\bfseries literacia-financeira.vercel.app}\par
+{\color{suave}Aulas de 9 a 15 de dezembro de 2026 · Conteúdos CC BY-SA 4.0}
+\end{center}
+\end{titlepage}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\vspace{8pt}
+\begin{caixa}{aos18}
+\textbf{Como usar este tutorial.} Se tem só 10 minutos, leia a secção~\ref{sec:resumo} (resumo) e a
+secção~\ref{sec:antes} (lista de verificação). Antes da aula, leia o capítulo da sua atividade: objetivos,
+minuto a minuto e frases-chave. Cada atividade tem também um \emph{Guia do professor} no site, com a
+mesma informação, para consultar no iPad.
+\end{caixa}
+
+\newpage
+% =====================================================================
+\section{Em resumo}\label{sec:resumo}
+% =====================================================================
+São três aulas, uma por ciclo. Cada uma dura 90 minutos e vive num só endereço:
+\textbf{literacia-financeira.vercel.app}. O professor projeta o seu iPad. Cada aluno lê um QR code com o seu
+iPad e joga no seu próprio ecrã, sentado com a equipa. As respostas da turma aparecem em gráficos no projetor
+e servem de ponto de partida para a discussão.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.6cm}XXX@{}}
+\toprule
+& {\color{banca}\bfseries A Banca de Natal} & {\color{swipe}\bfseries Swipe} & {\color{aos18}\bfseries Aos 18}\\
+\midrule
+Para quem & 2.º ciclo (5.º e 6.º) & 3.º ciclo (7.º a 9.º) & Secundário (10.º a 12.º)\\
+A história & A equipa é uma pequena empresa com uma banca solidária na feira de Natal &
+Um jovem de 15 anos gere a mesada durante 4 meses num telemóvel simulado &
+O primeiro ano depois do 12.º: trabalhar ou estudar, recibo, casa, imprevistos\\
+Temas & Preciso ou quero, orçamento, despesas fixas e variáveis, empréstimo e juro, seguro, honestidade &
+Burlas (SMS, falso familiar, mula de dinheiro), custos escondidos, moeda virtual, crédito, extrato &
+Bruto e líquido, IRS Jovem, orçamento, fundo de emergência, TAEG e MTIC, burlas de investimento, juro composto\\
+Produto final & Uma \emph{regra de ouro do dinheiro} & Um \emph{alerta} para os alunos do 5.º ano &
+Uma \emph{regra para o meu eu de 18 anos}\\
+Avaliação & \multicolumn{3}{l}{Formativa: rubrica de 4 níveis e pré/pós-teste de 5 perguntas (não conta para nota)}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{O que é preciso}
+\begin{itemize}
+\item \textbf{Professor:} um iPad ligado ao projetor (espelhamento ou cabo).
+\item \textbf{Alunos:} um iPad por aluno, na rede Wi-Fi da escola. Os alunos sentam-se em equipas de 3 a 5,
+e cada mesa tem um número (1 a 8).
+\item \textbf{Nada mais.} Não se imprime nada, ninguém cria contas e nada se instala. Não se recolhem nomes:
+cada aluno recebe uma alcunha (por exemplo, \emph{Lince Verde}).
+\end{itemize}
+
+\begin{caixa}{tinta}
+\textbf{A ideia pedagógica em três frases.} Os alunos \emph{decidem} primeiro, com dinheiro a fingir e
+consequências a sério no jogo. O projetor mostra o que a turma decidiu, sem nomes, e a discussão parte daí.
+No fim, cada aluno escreve uma regra ou um alerta pelas suas palavras: é isso que leva para casa.
+\end{caixa}
+
+% =====================================================================
+\section{Como funciona uma aula}
+% =====================================================================
+\subsection{Dois ecrãs: a mesa e o aluno}
+A aula tem dois ecrãs com papéis diferentes:
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[b]{0.6\linewidth}\centering\includegraphics[width=\linewidth]{img/b-mesa-entrar.jpg}
+\caption{A \textbf{mesa}, no projetor: QR, código da aula e alunos que já entraram, por equipa.}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.33\linewidth}\centering\includegraphics[width=\linewidth]{img/a18-aluno-entrar-escolhido.jpg}
+\caption{O \textbf{aluno}: recebe uma alcunha e toca no número da sua mesa.}\end{subfigure}
+\caption{Entrar na aula. Os alunos leem o QR com a câmara do iPad.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{A mesa do professor} (\emph{Começar a aula}) é o ecrã que se projeta. No topo tem as fases da
+aula. Em baixo tem os comandos: \botao{← Anterior}, o cronómetro com \botao{▶ Iniciar}, \botao{▦ QR},
+o contador de alunos, \botao{Notas} (o que fazer e dizer nesta fase) e \botao{Seguinte →}.
+\item \textbf{O ecrã do aluno} acompanha a fase que está no projetor: quando o professor avança, a fase
+seguinte abre sozinha nos iPads. O progresso fica guardado no próprio iPad: se um aluno fechar o separador ou
+recarregar a página, volta ao sítio onde estava.
+\end{itemize}
+
+\subsection{Comandos da mesa que vai usar}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.2cm}X@{}}
+\toprule
+Barra de fases (topo) & Salta para qualquer fase. A fase atual fica a amarelo. Também serve para voltar atrás.\\
+\botao{Seguinte →} & Avança uma fase. É o comando mais usado.\\
+\botao{▶ Iniciar} e cronómetro & Mostra o tempo previsto da fase. É só uma referência: nada fecha quando chega a zero.\\
+\botao{▦ QR} & Mostra o QR em ecrã inteiro, para quem chega atrasado. Toque em qualquer lado para fechar.\\
+Contador de alunos & Quantos iPads estão ligados (por exemplo, 27/28: um aluno perdeu a ligação).\\
+\botao{Notas} & O que fazer e dizer nesta fase. Abra antes de avançar, se tiver dúvidas.\\
+\botao{Revelar respostas} / \botao{Tapar} & Os gráficos chegam tapados, para os alunos não se influenciarem. Revele só depois de quase todos responderem.\\
+\botao{Ver}, \botao{Mostrar no mural}, \botao{Retirar} & Moderação dos textos dos alunos (ver secção~\ref{sec:mural}).\\
+\botao{Nova aula (QR novo)} & No fim, ou no início se a mesa ainda tiver a aula anterior: apaga os resultados e gera um QR novo para a turma seguinte.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=0.82\linewidth]{img/a18-mesa-mes6.jpg}
+\caption{Uma fase em curso (Aos 18, mês 6). À esquerda, o que se discute. À direita, as respostas da turma,
+já reveladas: a verde, a resposta certa. Em baixo: \emph{28 de 28 alunos já fecharam o mês 6} e o código
+para quem ficar sem rede.}
+\end{figure}
+
+\subsection{Com direto e sem direto}\label{sec:modos}
+A ligação entre a mesa e os iPads (o \emph{direto}) usa um serviço na Internet. A aula funciona de duas maneiras:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+\toprule
+\textbf{Com direto} (o normal) & \textbf{Sem direto} (plano B, sempre disponível)\\
+\midrule
+A mesa mostra o QR \emph{e} um código de aula com 4 letras (por exemplo, \codigo{QQNB}). &
+A mesa mostra o QR, que abre o ecrã do aluno, e a nota \emph{Sem direto}.\\
+As fases abrem sozinhas nos iPads quando o professor avança. &
+Cada fase tem uma palavra-código no projetor (por exemplo, \codigo{NEVE}). O aluno escreve-a para avançar.\\
+Gráficos, médias, mural e pré/pós-teste aparecem no projetor. &
+Não há gráficos: a turma responde de braço no ar e cada equipa dita os seus números.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+Não precisa de escolher: a mesa entra no modo certo sozinha. Se o direto falhar a meio, os alunos continuam com
+os códigos (ver secção~\ref{sec:problemas}). Os códigos de todas as fases estão no anexo~\ref{sec:codigos}.
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=0.58\linewidth]{img/b-mesa-semdireto.jpg}
+\caption{Sem direto, a mesa mostra na mesma o QR para os alunos abrirem o seu ecrã.}
+\end{figure}
+
+\subsection{Privacidade}
+\begin{itemize}
+\item Não se pedem nomes nem contas. Cada aluno recebe uma alcunha (animal + cor) e escolhe o número da mesa.
+\item Para a mesa vão apenas números (por exemplo, \emph{lucro} ou \emph{armadilhas evitadas}), as respostas
+de escolha múltipla e o texto final. Os textos chegam \emph{tapados} e só aparecem no projetor quando o professor
+decide.
+\item Os gráficos mostram totais da turma. Nunca se diz quem caiu numa armadilha.
+\item Os resultados ficam no iPad do professor até tocar em \botao{Nova aula}. Nada fica guardado num servidor.
+\end{itemize}
+
+\newpage
+% =====================================================================
+\section{Antes da aula}\label{sec:antes}
+% =====================================================================
+\begin{caixa}{aos18}
+\textbf{Uma vez por escola, uns dias antes.} Abra
+\textbf{literacia-financeira.vercel.app/teste-ligacao.html} no iPad do professor e em 2 ou 3 iPads de alunos,
+\emph{na rede da escola}. Se der verde em todos, o direto funciona na escola. Se der vermelho, a aula funciona
+na mesma, mas sem direto (secção~\ref{sec:modos}): fale com quem gere a rede e, entretanto, use os códigos.
+\end{caixa}
+
+\subsection*{Lista de verificação para o dia}
+\begin{enumerate}[label=\protect\fbox{\phantom{x}},leftmargin=2em,itemsep=4pt]
+\item Os iPads dos alunos estão carregados e ligados ao Wi-Fi da escola.
+\item O iPad do professor está a espelhar no projetor: \emph{Centro de Controlo → Espelhamento do ecrã}, ou cabo.
+Desative as notificações (modo \emph{Foco}) para não aparecerem mensagens no projetor.
+\item No site, toque na atividade do dia: \botao{▶ Começar a aula}. Para ler o guia antes, use \botao{Guia do professor}.
+\item As mesas têm um número à vista (1 a 8). As equipas têm 3 a 5 alunos.
+\item Se ensaiou a aula nesse iPad, toque em \emph{É outra turma? Nova aula (QR novo)} para começar do zero.
+\item Leia as \botao{Notas} das primeiras fases e as frases-chave do capítulo da sua atividade.
+\end{enumerate}
+
+\begin{aviso}
+\textbf{Ensaiar vale a pena (10 minutos).} Abra a mesa no seu iPad e o ecrã do aluno no telemóvel ou noutro
+iPad, leia o QR e percorra duas ou três fases. Depois toque em \botao{Nova aula}.
+\end{aviso}
+
+\subsection*{Onde está cada coisa}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{5cm}X@{}}
+\toprule
+Página inicial & literacia-financeira.vercel.app\\
+Mesa (para projetar) & \ldots/banca/mesa.html \quad \ldots/swipe/mesa.html \quad \ldots/aos18/mesa.html\\
+Ecrã do aluno (o QR abre-o) & \ldots/banca/aluno.html \quad \ldots/swipe/aluno.html \quad \ldots/aos18/aluno.html\\
+Guia do professor & \ldots/banca/guia.html \quad \ldots/swipe/guia.html \quad \ldots/aos18/guia.html\\
+Teste de ligação & \ldots/teste-ligacao.html\\
+\bottomrule
+\end{tabularx}\end{center}
+
+% =====================================================================
+\section{Durante a aula}
+% =====================================================================
+\subsection{Começar em 3 passos}
+\begin{enumerate}
+\item \textbf{Projetar.} Toque em \botao{▶ Começar a aula}. Aparece a fase de entrada com o QR.
+\item \textbf{Mostrar o QR.} Cada aluno lê o QR com a câmara do iPad, recebe uma alcunha e toca no número da
+mesa. O contador mostra quem já entrou, por equipa. Depois responde a 5 perguntas rápidas (o pré-teste).
+Avance quando quase todos tiverem entrado: quem chegar atrasado lê o QR do botão \botao{▦ QR}.
+\item \textbf{Avançar.} Toque em \botao{Seguinte →}. Os iPads acompanham a fase do projetor.
+\end{enumerate}
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[b]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{img/a18-aluno-preteste.jpg}
+\caption{Pré-teste: 5 perguntas, ao entrar.}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.64\linewidth}\centering\includegraphics[width=\linewidth]{img/a18-mesa-palpites-revelado.jpg}
+\caption{Uma votação revelada: a distribuição dos palpites e, só depois, o valor real.}\end{subfigure}
+\end{figure}
+
+\needspace{6cm}
+\subsection{O ciclo de cada fase}
+Quase todas as fases seguem o mesmo ritmo:
+\begin{center}
+\begin{tikzpicture}[node distance=6mm,
+  passo/.style={draw=tinta,rounded corners=8pt,fill=papel,minimum height=13mm,text width=27mm,align=center,font=\small},
+  seta/.style={-{Stealth[length=3mm]},thick,tinta}]
+\node[passo] (a) {\textbf{1. Lançar}\\ler o evento em voz alta};
+\node[passo,right=of a] (b) {\textbf{2. Decidir}\\na equipa, cada um no seu iPad};
+\node[passo,right=of b] (c) {\textbf{3. Revelar}\\o gráfico da turma};
+\node[passo,right=of c] (d) {\textbf{4. Discutir}\\porquê? quem explica?};
+\draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d);
+\draw[seta] (d.south) to[bend left=18] node[below,font=\small]{\botao{Seguinte →}} (a.south);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Boas práticas}
+\begin{itemize}
+\item \textbf{Circule pelas equipas.} Não decida por eles: pergunte \emph{porquê?} e \emph{quanto custa no total?}
+\item \textbf{Revele depois de votarem.} Os gráficos chegam tapados. Peça a dois alunos que expliquem a escolha
+antes de revelar.
+\item \textbf{Errar no jogo é bom:} aprende-se sem perder dinheiro a sério. Nunca nomeie quem caiu numa armadilha.
+Peça a quem a evitou que explique a pista.
+\item \textbf{O dinheiro não é o placar.} Os resultados mostram médias por equipa, sem classificação. Valorize
+a reputação, o dinheiro poupado e as armadilhas evitadas.
+\item \textbf{Respeite os tempos.} O minuto a minuto de cada atividade soma 90 minutos. Se o tempo apertar, encurte
+a discussão de uma fase e mantenha o fecho: é aí que fica a aprendizagem.
+\end{itemize}
+
+\subsection{Textos dos alunos e mural}\label{sec:mural}
+No fim, cada aluno escreve uma regra (ou um alerta, no Swipe). Os textos chegam à mesa \emph{tapados}:
+\begin{itemize}
+\item \botao{Ver} mostra o texto. Atenção: também aparece no projetor. Se quiser ler primeiro em privado,
+congele a imagem do projetor.
+\item \botao{Mostrar no mural} projeta-o no mural da turma, com a alcunha e a equipa.
+\item \botao{Retirar} tira-o do mural.
+\end{itemize}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=0.8\linewidth]{img/a18-mesa-fecho.jpg}
+\caption{O fecho: o mural com as regras escolhidas pelo professor e, à direita, a percentagem de acertos no
+pré-teste (antes) e no pós-teste (depois).}
+\end{figure}
+
+% =====================================================================
+\section{Depois da aula}
+% =====================================================================
+\begin{itemize}
+\item \textbf{Pré/pós-teste.} A tabela do fecho compara as 5 perguntas antes e depois. Tire uma fotografia ao
+ecrã se quiser guardar o resultado: ao tocar em \botao{Nova aula}, apaga-se.
+\item \textbf{Rubrica.} Cada capítulo tem uma rubrica de 4 níveis (\emph{1 Inicial, 2 Em desenvolvimento,
+3 Adequado, 4 Excelente}) com 4 critérios: participação, decisão fundamentada, colaboração ou planeamento, e
+produto final. A avaliação é formativa: serve para dar feedback, nunca para premiar quem ganhou mais dinheiro.
+\item \textbf{Turma seguinte.} Na última fase, toque em \botao{Nova aula (QR novo)}. Várias turmas podem jogar
+ao mesmo tempo em salas diferentes: cada mesa tem o seu código.
+\item \textbf{Ligar ao resto do ano.} Algumas ideias: na Banca, a turma pode levar a banca à feira da escola (o
+orçamento já está feito); no Swipe, os alertas podem ser apresentados a uma turma do 5.º ano; no Aos 18, a regra
+pode abrir uma conversa sobre o primeiro emprego de verão.
+\end{itemize}
+
+% =====================================================================
+\renewcommand{\cor}{banca}
+\newpage
+\section{A Banca de Natal · 2.º ciclo}
+% =====================================================================
+\textbf{A ideia.} Cada equipa é uma pequena empresa com uma banca solidária na feira de Natal. Pede um
+empréstimo ao \emph{Banco da Turma}, faz o orçamento, enfrenta imprevistos e dilemas éticos e decide o que fazer
+ao lucro. Cada aluno decide no seu iPad; a equipa conta pela média.
+
+\begin{objetivos}{banca}
+\begin{enumerate}
+\item Distinguir \textbf{necessidades} de \textbf{desejos} e explicar os casos que \emph{dependem}.
+\item Fazer um \textbf{orçamento} simples, separando \textbf{despesas fixas} (a decoração) de
+\textbf{despesas variáveis} (os materiais).
+\item Explicar o que é um \textbf{empréstimo} e calcular o \textbf{juro} (10\%) que se paga por ele.
+\item Explicar para que servem o \textbf{seguro} e o \textbf{fundo de emergência} perante um imprevisto.
+\item Prever o resultado e comparar a \textbf{previsão} com o que aconteceu.
+\item Reconhecer que a \textbf{honestidade} e a \textbf{reputação} também têm valor e justificar uma escolha ética.
+\item Decidir o destino do lucro: \textbf{doar}, \textbf{poupar} e \textbf{reinvestir}.
+\end{enumerate}
+\end{objetivos}
+
+\subsection{Minuto a minuto (90 minutos)}
+\begin{center}\small
+\begin{longtable}{@{}p{1.1cm}p{3.1cm}p{11cm}@{}}
+\toprule \textbf{Min.} & \textbf{Fase} & \textbf{O que fazer e dizer}\\ \midrule\endhead
+4 & Início & Equipas de 3 a 5 (o número da mesa é o número da equipa). QR, alcunha, equipa e 5 perguntas rápidas.\\
+8 & Preciso ou quero? & Uma carta de cada vez: cada aluno responde no iPad. Pergunte a dois alunos porquê, revele as respostas e só depois a carta. Nos casos \emph{depende}, 30 segundos de discussão.\\
+18 & Planear a banca & Escolhem o produto, o empréstimo (20, 30 ou 40 €), o seguro, o fundo de emergência, a quantidade e o preço. Circule: \emph{Quanto vão devolver ao banco? E se chover? Porquê esse preço?} Garanta que escrevem a previsão antes de verem as contas.\\
+8 & Ronda 1 & Leia o evento. Cada um responde ao dilema (o troco esquecido), depois de discutir na equipa, e toca em \emph{Vender!}\\
+9 & Ronda 2 & Antes: \emph{Quem tem seguro? E fundo de emergência?} Depois: compare quem tinha seguro com quem não tinha.\\
+8 & Ronda 3 & A concorrência obriga a decidir o preço. Observe se discutem antes de escrever o cartaz.\\
+15 & Fecho de contas & Devolvem o empréstimo e repartem o lucro. Equipas com prejuízo: ajude a ver onde perderam, sem culpas.\\
+8 & Resultados da turma & Médias por equipa: lucro, reputação, doado. Destaque a reputação, não só o lucro.\\
+5 & Reflexão & Uma pergunta de cada vez, em voz alta. Cada aluno escreve a sua \emph{regra de ouro do dinheiro}.\\
+5 & Regras e bilhete de saída & Modere o mural. Os iPads repetem as 5 perguntas do início; a tabela compara.\\
+2 & Fim & Se a turma quiser, a banca pode ir à feira da escola. Para a turma seguinte: \emph{Nova aula}.\\
+\bottomrule
+\end{longtable}\end{center}
+
+\subsection{O que os alunos veem}
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{img/b-aluno-planear-escolhido.jpg}
+\caption{Planear: produto, empréstimo e seguro.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{img/b-aluno-r1.jpg}
+\caption{Uma ronda: o evento e o dilema.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{img/b-aluno-cartao.jpg}
+\caption{O cartão final: lucro, reputação e doado.}\end{subfigure}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{img/b-mesa-r1.jpg}
+\caption{Ronda 1 na mesa: o que a turma decidiu.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{img/b-mesa-resultados.jpg}
+\caption{Resultados: médias por equipa, sem classificação.}\end{subfigure}
+\end{figure}
+
+\subsection{Frases-chave}
+\begin{itemize}
+\item \emph{Um empréstimo não é dinheiro vosso: é dinheiro que têm de devolver, com juro.}
+\item \emph{A decoração custa sempre o mesmo: é uma despesa fixa. Os materiais dependem de quantos fazem: são despesas variáveis.}
+\item \emph{O seguro e o fundo de emergência parecem dinheiro perdido\ldots{} até ao dia em que acontece um imprevisto.}
+\item \emph{Se ninguém comprar, o que sobrou já não vale dinheiro.}
+\item \emph{A reputação também é um tesouro: os clientes voltam a quem é honesto.}
+\end{itemize}
+
+\begin{caixa}{banca}
+\textbf{Antes da aula:} escolha com a turma a causa a que se doaria o lucro. \textbf{Valores do jogo:}
+empréstimos de 20, 30 ou 40 € com 10\% de juro; decoração 3 €; seguro 2 € (paga o material estragado na
+ronda 2). Produtos: postais (custam 0,40 €), pulseiras (0,80 €), bolachas (1,00 €) e marcadores (0,30 €).
+\end{caixa}
+
+\subsection{Alinhamento curricular}
+\begin{itemize}
+\item \textbf{ENEC 2025} (Resolução do Conselho de Ministros n.º 127/2025): \emph{Literacia Financeira e
+Empreendedorismo} é uma dimensão obrigatória em todos os anos de escolaridade.
+\item \textbf{Aprendizagens Essenciais de Cidadania e Desenvolvimento} (2.º ciclo): orçamento, poupança,
+planeamento, bancos e seguros, orçamento de um projeto empreendedor, valores éticos.
+\item \textbf{Referencial de Educação Financeira}: necessário e supérfluo; necessidades de curto e de longo
+prazo; compra por impulso; relacionar despesas e rendimentos; viver de acordo com os seus meios; riscos e
+incerteza; gravidade de um comportamento enganador.
+\item \textbf{Perfil dos Alunos}: pensamento crítico, decisão em equipa, comunicação.
+\end{itemize}
+
+\subsection{Rubrica}
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.3cm}XXXX@{}}
+\toprule
+Critério & 1 · Inicial & 2 · Em desenvolvimento & 3 · Adequado & 4 · Excelente\\\midrule
+Participação & Só participa quando lhe pedem. & Participa em parte das decisões. & Participa nas decisões e nas votações, dando opinião. & Participa sempre e ajuda os colegas a participar.\\
+Decisão fundamentada & Escolhe sem saber explicar porquê. & Explica algumas escolhas com uma razão simples. & Explica o preço, o empréstimo e o seguro com o orçamento. & Compara alternativas com números e prevê consequências (juro, risco, reputação).\\
+Colaboração & Trabalha sozinho ou deixa os outros decidir. & Ouve, mas impõe a sua ideia. & Ouve, discute e aceita as decisões da equipa. & Organiza a discussão para que todos decidam, incluindo nos dilemas.\\
+Regra de ouro & Não escreve, ou sem relação com o tema. & Regra vaga (\emph{poupar é bom}). & Regra clara ligada ao que aconteceu na banca. & Regra clara, justificada com um exemplo do jogo.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+% =====================================================================
+\renewcommand{\cor}{swipe}
+\newpage
+\section{Swipe · 3.º ciclo}
+% =====================================================================
+\textbf{A ideia.} Cada aluno gere o dinheiro de um jovem de 15 anos durante 4 meses, num telemóvel simulado
+no iPad: começa com 20 € na conta, recebe 40 € de mesada e quer juntar 250 € até junho para ir a um festival.
+Entre mensagens, anúncios, lojas e e-mails escondem-se \textbf{8 armadilhas reais}. No fim, a turma descobre
+quanto perdeu \emph{sem dar conta} e escreve alertas para os alunos mais novos.
+
+\begin{objetivos}{swipe}
+\begin{enumerate}
+\item Reconhecer os sinais de uma \textbf{burla}: urgência, \emph{grátis} ou \emph{garantido}, links estranhos,
+pedidos de dados ou de códigos.
+\item Agir perante uma suspeita: \textbf{não carregar}, verificar no site oficial e pedir ajuda a um adulto.
+\item Explicar o que é uma \textbf{mula de dinheiro} e porque é crime.
+\item \textbf{Converter em euros} o preço de moedas virtuais e descobrir \textbf{custos escondidos}
+(subscrições \emph{grátis}, comissões, prestações).
+\item Calcular a \textbf{taxa de esforço} de uma prestação e relacionar \textbf{rendimento e risco}.
+\item \textbf{Ler um extrato} bancário e encontrar movimentos que não reconhece.
+\item Comunicar um \textbf{alerta} claro e correto a alunos mais novos.
+\end{enumerate}
+\end{objetivos}
+
+\subsection{Minuto a minuto (90 minutos)}
+\begin{center}\small
+\begin{longtable}{@{}p{1.1cm}p{3.1cm}p{11cm}@{}}
+\toprule \textbf{Min.} & \textbf{Fase} & \textbf{O que fazer e dizer}\\ \midrule\endhead
+4 & Entrar & Equipas de 3 ou 4. QR, alcunha, equipa e pré-teste.\\
+5 & Gancho & Mostre o SMS da encomenda. Cada aluno vota: carregava no link? Dois alunos explicam o voto, revele as respostas e só depois as pistas. Ainda não diga que vai haver mais armadilhas.\\
+2 & A personagem & A meta: 250 € no mealheiro até junho. Cada um joga no seu iPad, mas a equipa discute antes de tocar.\\
+10 & Janeiro & O mês abre sozinho. Circule; não ajude a decidir, pergunte \emph{porquê?} No fim de cada mês, abrem o extrato.\\
+10 & Fevereiro & Observe quem investe na \emph{cripto} e quem aceita a StreamMax. No extrato há uma comissão: encontraram-na?\\
+10 & Março & O extrato mostra a cobrança da StreamMax a quem aceitou o teste \emph{grátis}. Quem a encontrar pode cancelar.\\
+10 & Abril & Último mês. No fim, cada aluno vê o ecrã final.\\
+4 & Resultados & Médias por equipa: \emph{perdido sem dar conta} e armadilhas evitadas. Sem classificação por dinheiro.\\
+10 & Revelação & Para cada armadilha: a turma adivinha quantos caíram, revele, um aluno que a evitou explica a pista e só então mostre o cartão.\\
+20 & Contra-ataque & A equipa escolhe uma armadilha; cada aluno escreve o alerta para o 5.º ano (título, pistas, o que fazer, frase-chave). Modere o mural e leia alguns em voz alta.\\
+5 & Bilhete de saída & As 5 perguntas do início; a tabela compara antes e depois.\\
+\bottomrule
+\end{longtable}\end{center}
+
+\subsection{O que os alunos veem}
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[t]{0.24\linewidth}\centering\includegraphics[width=\linewidth]{img/s-aluno-m2-n0.jpg}
+\caption{Uma notificação.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.24\linewidth}\centering\includegraphics[width=\linewidth]{img/s-aluno-m3-n1.jpg}
+\caption{O falso familiar.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.24\linewidth}\centering\includegraphics[width=\linewidth]{img/s-aluno-m4-extrato.jpg}
+\caption{O extrato do mês.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.24\linewidth}\centering\includegraphics[width=\linewidth]{img/s-aluno-contra.jpg}
+\caption{O alerta para o 5.º ano.}\end{subfigure}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{img/s-mesa-gancho-pistas.jpg}
+\caption{Gancho: as pistas do SMS falso.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{img/s-mesa-contra.jpg}
+\caption{Contra-ataque: o mural de alertas.}\end{subfigure}
+\end{figure}
+
+\subsection{Frases-chave}
+\begin{itemize}
+\item \emph{Se é urgente, grátis ou garantido, desconfia.}
+\item \emph{Nenhuma empresa séria pede pagamentos ou códigos por SMS ou e-mail.}
+\item \emph{Converte sempre para euros: a moeda virtual esconde o preço.}
+\item \emph{Rendimento alto quer dizer risco alto. Garantido, só o juro de um depósito.}
+\item \emph{Paga-te primeiro: poupa no início do mês, não no fim.}
+\item \emph{Ler o extrato todos os meses é a forma mais barata de apanhar uma fraude.}
+\end{itemize}
+
+\begin{aviso}
+\textbf{Na revelação:} cair no jogo é bom, porque se aprende sem perder dinheiro a sério. Nunca nomeie quem
+caiu. Os alunos não usam o telemóvel pessoal: o telemóvel é simulado no iPad da escola.
+\end{aviso}
+
+\subsection{Alinhamento curricular}
+\begin{itemize}
+\item \textbf{ENEC 2025}: \emph{Literacia Financeira e Empreendedorismo}, dimensão obrigatória.
+\item \textbf{Aprendizagens Essenciais de Cidadania e Desenvolvimento} (3.º ciclo): orçamento, poupança e
+juros, planeamento, responsabilidades perante bancos e seguros, valores éticos.
+\item \textbf{Referencial de Educação Financeira}: tipos de fraude e como se acautelar; proteger dados
+pessoais e códigos; riscos do comércio eletrónico; converter outras moedas em euros; vantagens e
+responsabilidades do crédito; remuneração, risco e liquidez; depósito a prazo; fundo de emergência; preço do
+seguro e risco.
+\item \textbf{Perfil dos Alunos}: pensamento crítico, decisão em equipa, comunicação e segurança digital.
+\end{itemize}
+
+\subsection{Rubrica}
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.3cm}XXXX@{}}
+\toprule
+Critério & 1 · Inicial & 2 · Em desenvolvimento & 3 · Adequado & 4 · Excelente\\\midrule
+Participação & Só participa quando lhe pedem. & Participa em parte das decisões. & Participa nas decisões e na revelação. & Participa sempre e explica à turma as pistas que encontrou.\\
+Decisão fundamentada & Carrega e compra sem pensar. & Desconfia de algumas mensagens, sem saber dizer porquê. & Aponta pistas (urgência, link estranho, \emph{garantido}) e faz contas em euros. & Aponta pistas, faz contas (taxa de esforço, preço real) e verifica em fontes oficiais.\\
+Colaboração & Trabalha sozinho ou deixa os outros decidir. & Ouve, mas impõe a sua ideia. & Ouve, discute e aceita as decisões da equipa. & Organiza a discussão para que todos decidam e leiam o extrato.\\
+Alerta para o 5.º ano & Incompleto ou incorreto. & Identifica a armadilha, mas pistas ou conselho vagos. & Armadilha, 2 ou 3 pistas corretas e o que fazer. & Claro, correto e adequado a mais novos, com frase-chave e um contacto de ajuda real.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+% =====================================================================
+\renewcommand{\cor}{aos18}
+\newpage
+\section{Aos 18 · Ensino secundário}
+% =====================================================================
+\textbf{A ideia.} Cada aluno vive o primeiro ano depois do 12.º ano: escolhe trabalhar ou estudar, lê o
+primeiro recibo de vencimento, arranja casa e fecha um orçamento. Ao longo do ano surgem um imprevisto, duas
+propostas de crédito \emph{sem entrada} (uma delas ilegal) e um \emph{finfluencer} com ganhos garantidos. No
+fim, a máquina do tempo mostra quanto vale começar a poupar cedo.
+
+\begin{objetivos}{aos18}
+\begin{enumerate}
+\item Distinguir \textbf{salário bruto} de \textbf{líquido} e calcular a Segurança Social (11\%) e a retenção
+de IRS; saber o que é o \textbf{IRS Jovem}.
+\item Fazer um \textbf{orçamento mensal} que fecha a zero, com despesas fixas e variáveis e \textbf{poupança}.
+\item Explicar para que serve um \textbf{fundo de emergência} e comparar o custo total das formas de pagar um
+imprevisto.
+\item Comparar propostas de crédito pela \textbf{TAEG} e pelo \textbf{MTIC}, e não pela prestação; calcular a
+\textbf{taxa de esforço}; reconhecer uma TAEG acima do \textbf{máximo legal}.
+\item Reconhecer sinais de \textbf{burla de investimento} e verificar se uma entidade está autorizada
+(CMVM, Banco de Portugal).
+\item Explicar o efeito do \textbf{juro composto} e do tempo, e a relação entre \textbf{risco e rendimento}.
+\item Saber onde \textbf{reclamar} e pedir ajuda (Portal do Cliente Bancário, Livro de Reclamações, DECO).
+\end{enumerate}
+\end{objetivos}
+
+\subsection{Minuto a minuto (90 minutos)}
+\begin{center}\small
+\begin{longtable}{@{}p{1.1cm}p{3.1cm}p{11cm}@{}}
+\toprule \textbf{Min.} & \textbf{Fase} & \textbf{O que fazer e dizer}\\ \midrule\endhead
+5 & Entrar & QR, alcunha, equipa e 5 perguntas rápidas. Não conta para nota.\\
+7 & Gancho & Dois palpites: quanto recebe quem ganha o salário mínimo e quanto custa um quarto em Lisboa. Mostre a distribuição e só depois revele: 818,80 € e 602 €. \emph{Então, dá para viver sozinho em Lisboa com o salário mínimo?}\\
+3 & O teu caminho & Trabalhar (contrato ou estágio) ou estudar (licenciatura longe de casa). A equipa pode ter caminhos diferentes: é bom para comparar.\\
+15 & Mês 1 · Recibo e casa & O aluno completa a SS e o IRS do recibo e decide se pede o IRS Jovem. Depois escolhe onde viver e faz o orçamento, que tem de fechar a zero. \emph{Quem pôs alguma coisa na poupança?}\\
+10 & Mês 3 · O imprevisto & O portátil avaria: 400 €. Cada opção mostra quanto custa no total. Revele e compare: quem tinha fundo de emergência não pagou juros.\\
+12 & Mês 6 · Crédito & Duas propostas \emph{sem entrada}; uma tem TAEG acima do máximo legal. \emph{Qual é mais barata no total? Qual tem a prestação mais baixa? São a mesma?}\\
+10 & Mês 12 · O finfluencer & \emph{20\% por mês, garantido} é sinal de burla. Quem verificar vê \emph{não autorizado} (simulação da lista da CMVM).\\
+10 & Máquina do tempo & 50 €/mês desde os 18 ou desde os 30, a 3\% ao ano (hipótese, não promessa). E a média da turma aos 40.\\
+13 & Fecho & As 5 perguntas do início e a regra \emph{para o meu eu de 18 anos}. Modere o mural.\\
+5 & Saída & Contactos úteis. Para a turma seguinte: \emph{Nova aula}.\\
+\bottomrule
+\end{longtable}\end{center}
+
+\subsection{O que os alunos veem}
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[t]{0.24\linewidth}\centering\includegraphics[width=\linewidth]{img/a18-aluno-recibo-irs.jpg}
+\caption{O primeiro recibo.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.24\linewidth}\centering\includegraphics[width=\linewidth]{img/a18-aluno-orcamento-fecha.jpg}
+\caption{O orçamento que fecha.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.24\linewidth}\centering\includegraphics[width=\linewidth]{img/a18-aluno-mes6-alerta.jpg}
+\caption{A TAEG ilegal.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.24\linewidth}\centering\includegraphics[width=\linewidth]{img/a18-aluno-mes12-cmvm.jpg}
+\caption{Verificar na CMVM.}\end{subfigure}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{img/a18-mesa-mes1.jpg}
+\caption{Mês 1 na mesa: IRS Jovem, onde vivem e quanto pouparam.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{img/a18-mesa-maquina.jpg}
+\caption{A máquina do tempo e a média da turma aos 40.}\end{subfigure}
+\end{figure}
+
+\subsection{Frases-chave}
+\begin{itemize}
+\item \emph{O ordenado que se combina é bruto. O que chega à conta é o líquido.}
+\item \emph{Primeiro paga-te a ti: a poupança sai no dia em que recebes, não no fim do mês.}
+\item \emph{Um fundo de emergência de 3 a 6 meses de despesas transforma um imprevisto num incómodo.}
+\item \emph{Compara pela TAEG e pelo MTIC, nunca pela prestação.}
+\item \emph{Se a TAEG passa o máximo do Banco de Portugal, a proposta é ilegal.}
+\item \emph{Ganhos garantidos e pressa para decidir são os dois sinais de burla. Antes de investir: a entidade está autorizada?}
+\item \emph{O juro composto precisa de tempo: quem começa aos 18 trabalha menos para o mesmo resultado.}
+\end{itemize}
+
+\begin{caixa}{aos18}
+\textbf{Valores reais de 2026.} Salário mínimo de 920 € brutos; Segurança Social de 11\%; tabelas de retenção
+de IRS de 2026; TAEG máximas do Banco de Portugal para o 4.º trimestre de 2026 (crédito pessoal 15\%, carro usado
+14,3\%, cartões 18,5\%); quartos (mediana do 3.º trimestre): Lisboa 602 €, Porto 479 €, Coimbra 335 €. O contrato de
+trabalho, o trabalho ao fim de semana e a ajuda da família são \emph{cenários}. As TAEG máximas mudam a cada
+trimestre: o \emph{Guia do professor} explica como as atualizar.
+\end{caixa}
+
+\subsection{Alinhamento curricular}
+\begin{itemize}
+\item \textbf{ENEC 2025}: \emph{Literacia Financeira e Empreendedorismo} é obrigatória no 10.º, 11.º e 12.º anos.
+\item \textbf{Referencial de Educação Financeira} (ensino secundário): rendimento bruto e líquido; orçamento
+pessoal; fundo de emergência; crédito (TAEG, MTIC, taxa de esforço, TAEG máximas); juro composto; risco e
+rendimento; prevenção da fraude e entidades autorizadas; reclamações e reguladores.
+\item \textbf{Perfil dos Alunos}: pensamento crítico, raciocínio e resolução de problemas, decisão informada.
+\end{itemize}
+
+\subsection{Rubrica}
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.3cm}XXXX@{}}
+\toprule
+Critério & 1 · Inicial & 2 · Em desenvolvimento & 3 · Adequado & 4 · Excelente\\\midrule
+Participação & Só participa quando lhe pedem. & Participa em parte das decisões. & Participa nas decisões e nas discussões de cada mês. & Participa sempre e compara as escolhas com a equipa.\\
+Decisão fundamentada & Escolhe sem fazer contas. & Faz contas, mas decide pela prestação mais baixa. & Usa o líquido, o orçamento, a TAEG e o MTIC. & Compara com números (taxa de esforço, custo total, juro composto) e verifica a entidade.\\
+Planeamento & O orçamento não fecha ou fica sem poupança. & Fecha, mas sem margem para imprevistos. & Fecha com poupança e começa um fundo de emergência. & Ajusta a cada mês e justifica o equilíbrio entre gastos, poupança e dívida.\\
+Regra para os 18 & Não escreve, ou sem relação com o tema. & Regra vaga (\emph{poupar é bom}). & Regra clara ligada a um momento do jogo. & Regra clara e acionável, justificada com números do seu ano.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+% =====================================================================
+\renewcommand{\cor}{tinta}
+\newpage
+\section{Se algo correr mal}\label{sec:problemas}
+% =====================================================================
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{5.2cm}X@{}}
+\toprule
+O que acontece & O que fazer\\\midrule
+O QR não abre nada & Confirme que a câmara do iPad está a ler o QR (aparece um aviso amarelo no topo). Em alternativa, os alunos escrevem o endereço que está por baixo do QR no Safari.\\
+Um aluno chegou atrasado & \botao{▦ QR} no rodapé. Entra na fase atual.\\
+Um aluno fechou o separador ou recarregou & Volta a ler o QR: retoma onde estava, com a mesma alcunha.\\
+O contador mostra 27/28 & Um iPad perdeu a ligação. Se não voltar em 10 segundos, esse aluno vê um campo para escrever o código da fase.\\
+A mesa diz \emph{Sem direto} & A aula continua com os códigos (anexo~\ref{sec:codigos}): o código de cada fase aparece no projetor. As discussões fazem-se de braço no ar.\\
+Os gráficos não enchem & Ainda não responderam todos (veja \emph{x de y já responderam}). Se o direto caiu, use os códigos.\\
+Tocou numa fase por engano & Toque na fase certa, na barra do topo. As respostas já dadas não se perdem.\\
+A mesa abriu com a aula de outra turma & Toque em \emph{É outra turma? Nova aula (QR novo)}, no ecrã de entrada. Uma aula também expira sozinha ao fim de 4 horas.\\
+Um texto impróprio no mural & Não toque em \emph{Mostrar no mural}; se já estiver, \botao{Retirar}.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+% =====================================================================
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{Códigos das fases (sem rede)}\label{sec:codigos}
+% =====================================================================
+Os códigos aparecem no projetor em cada fase (\emph{Sem rede? Código: \ldots}). Servem para um aluno que perdeu
+a ligação, ou para a turma toda quando a aula corre sem direto. Maiúsculas e acentos não contam.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}XXX@{}}
+\toprule
+{\color{banca}\bfseries A Banca de Natal} & {\color{swipe}\bfseries Swipe} & {\color{aos18}\bfseries Aos 18}\\\midrule
+Ronda 1: \codigo{NEVE} & Janeiro: \codigo{GELO} & O teu caminho: \codigo{CAMINHO}\\
+Ronda 2: \codigo{VENTO} & Fevereiro: \codigo{CHUVA} & Mês 1: \codigo{RECIBO}\\
+Ronda 3: \codigo{ESTRELA} & Março: \codigo{SOL} & Mês 3: \codigo{PORTATIL}\\
+ & Abril: \codigo{FLOR} & Mês 6: \codigo{CREDITO}\\
+ & & Mês 12: \codigo{CRIPTO}\\
+ & & Máquina do tempo: \codigo{FUTURO}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Os créditos}
+Simulação com empresas, bancos e influencers fictícios. Valores reais de 2026, salvo os marcados como cenário,
+com fonte e data indicadas no próprio código. Conteúdos sob licença CC BY-SA 4.0; código sob licença MIT.
+
+\end{document}
