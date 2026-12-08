@@ -134,9 +134,12 @@
       var caixa = h('div', { class: 'qr-caixa', style: 'width:' + (tamanho || 320) + 'px' });
       return vivo(caixa, function () {
         if (!aula.ativa) {
-          caixa.replaceChildren(h('p', { class: 'aviso-info' }, aula.erro
-            ? 'O direto não está disponível (' + aula.erro + '). Os alunos usam os códigos no quadro.'
-            : 'O direto não está configurado. Os alunos abrem ' + aula.urlCurta + ' e usam os códigos no quadro.'));
+          /* Sem direto, o QR leva na mesma ao ecrã do aluno; as fases abrem-se com os códigos do quadro. */
+          var nota = h('p', { class: 'qr-nota' }, aula.erro
+            ? 'Direto indisponível (' + aula.erro + '): os alunos avançam com os códigos do quadro.'
+            : 'Sem direto: os alunos avançam com os códigos do quadro.');
+          if (/^https?:/.test(base)) trocar(caixa, h('div', { class: 'qr', html: svgQR(base), role: 'img', 'aria-label': 'QR code para abrir o ecrã do aluno' }), nota);
+          else trocar(caixa, nota);
           return;
         }
         if (!aula.url) { caixa.replaceChildren(h('p', null, 'A preparar o QR…')); return; }
@@ -242,7 +245,7 @@
 
     /* Média por equipa de um indicador do resumo dos alunos. formato: function (n) -> texto */
     aula.medias = function (campo, rotulo, formato) {
-      var el = h('div', { class: 'painel-direto cartao' });
+      var el = h('div', { class: 'painel-direto cartao painel-medias' });
       formato = formato || function (n) { return String(Math.round(n * 10) / 10).replace('.', ','); };
       return vivo(el, function () {
         if (!aula.mesa) { el.classList.add('escondido'); return; }
@@ -250,10 +253,12 @@
         var m = aula.mesa.medias(campo);
         var equipas = Object.keys(m.porEquipa).sort(function (a, b) { return a - b; });
         el.replaceChildren(h('div', { class: 'painel-titulo' }, rotulo),
-          m.n ? h('table', { class: 'tabela-mesa' },
-            h('tbody', null, equipas.map(function (e) {
-              return h('tr', null, h('td', null, 'Equipa ' + e), h('td', { class: 'num' }, formato(m.porEquipa[e])));
-            }), h('tr', { class: 'total' }, h('td', null, 'Turma'), h('td', { class: 'num' }, formato(m.turma)))))
+          /* Grelha compacta: 8 equipas cabem num painel sem passar para trás do rodapé. */
+          m.n ? h('div', null,
+            h('div', { class: 'medias-grelha' }, equipas.map(function (e) {
+              return h('div', { class: 'media-equipa' }, h('span', null, 'Equipa ' + e), h('strong', null, formato(m.porEquipa[e])));
+            })),
+            h('div', { class: 'media-turma' }, h('span', null, 'Turma'), h('strong', null, formato(m.turma))))
             : h('p', { class: 'discreto' }, 'Ainda sem resultados.'));
       });
     };

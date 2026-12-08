@@ -45,7 +45,8 @@
       h('div', { style: 'font-size:3em' }, '🎄'),
       h('h1', { style: 'font-size:2.6em' }, 'A Banca de Natal'),
       h('p', { style: 'font-size:1.1em;opacity:.85' }, 'Hoje cada equipa é uma pequena empresa com uma banca na feira de Natal.'),
-      h('p', null, 'Formem equipas de 3 a 5 alunos e abram o ecrã de equipa:'),
+      h('p', null, 'Sentem-se em equipas de 3 a 5. Cada um lê o QR com o iPad:'),
+      (ctx.aula ? ctx.aula.qr(240) : null),
       h('p', { class: 'cartao', style: 'display:inline-block;font-weight:800' }, enderecoEquipa()));
   }
 

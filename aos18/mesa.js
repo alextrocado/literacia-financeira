@@ -50,7 +50,7 @@
   function entrar(ctx) {
     return h('div', null, h('h1', null, '🧭 Aos 18 · entrem na aula'),
       h('p', null, 'Hoje vão viver o primeiro ano depois do 12.º ano: o primeiro salário, a casa, os imprevistos e as tentações.'),
-      direto(ctx) ? ctx.aula.entrada() : h('p', { class: 'cartao', style: 'display:inline-block;font-weight:800' }, enderecoAluno()));
+      direto(ctx) ? ctx.aula.entrada() : h('div', { class: 'centro' }, (ctx.aula ? ctx.aula.qr(240) : null), h('p', { class: 'cartao', style: 'display:inline-block;font-weight:800' }, enderecoAluno())));
   }
 
   /* ---------- Gancho: dois palpites ---------- */

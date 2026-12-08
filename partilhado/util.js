@@ -10,7 +10,10 @@
   function euros(n) {
     var v = arred(n);
     var sinal = v < 0 ? '−' : '';
-    return sinal + Math.abs(v).toFixed(2).replace('.', ',') + ' €';
+    var partes = Math.abs(v).toFixed(2).split('.');
+    /* Norma portuguesa: a partir de 5 algarismos, grupos de 3 separados por espaço (que não quebra). */
+    if (partes[0].length > 4) partes[0] = partes[0].replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+    return sinal + partes[0] + ',' + partes[1] + ' €';
   }
 
   function normalizarCodigo(s) {

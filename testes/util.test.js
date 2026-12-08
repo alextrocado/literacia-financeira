@@ -12,6 +12,8 @@ test('euros formata em português europeu', () => {
   assert.equal(LF.euros(-3), '−3,00 €');
   assert.equal(LF.euros(0), '0,00 €');
   assert.equal(LF.euros(1234.5), '1234,50 €');
+  assert.equal(LF.euros(18572.65), '18\u00a0572,65 €');
+  assert.equal(LF.euros(-1250000), '−1\u00a0250\u00a0000,00 €');
 });
 
 test('normalizarCodigo ignora maiúsculas, acentos e espaços', () => {
