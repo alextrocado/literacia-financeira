@@ -1,0 +1,99 @@
+/* Estilos próprios de "Aos 18" (secundário) */
+:root { --aos18: #0b6e78; --aos18-escuro: #07434a; --aos18-claro: #dff1f2; }
+
+.botao--aos18 { background: var(--aos18); border-color: var(--aos18); color: #fff; }
+.botao--texto { background: transparent; border-color: transparent; text-decoration: underline; }
+.positivo { color: var(--verde); }
+.negativo { color: var(--erro); }
+
+/* Aluno */
+.aos18-topo {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 24px; background: var(--aos18); color: #fff;
+}
+.aos18-topo h1 { font-size: 1.2em; margin: 0; }
+.aos18-topo .passos { display: flex; gap: 6px; font-size: .8em; flex-wrap: wrap; }
+.aos18-topo .passos span { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.15); }
+.aos18-topo .passos span[aria-current="step"] { background: #fff; color: var(--aos18); font-weight: 700; }
+.indicadores-aos18 { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 24px 0; max-width: 1040px; margin: 0 auto; }
+.indicadores-aos18:empty { display: none; }
+.indicadores-aos18 .indicador { padding: 6px 10px; flex: 1 1 100px; min-width: 0; }
+.indicadores-aos18 .indicador__valor { font-size: 1.1em; }
+.indicadores-aos18 .indicador__rotulo { font-size: .7em; }
+
+.etiqueta-cenario { display: inline-block; font-size: .7em; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--ouro-claro); color: #7a5600; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; align-self: flex-start; }
+.opcoes-caminho { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.opcoes-caminho .cartao--escolha { display: flex; flex-direction: column; gap: 6px; padding: 18px; }
+.opcoes-caminho .emoji { font-size: 2.2em; line-height: 1; }
+.opcoes-caminho .preco { font-size: 1.3em; font-weight: 800; }
+.espera-momento { max-width: 560px; margin: 32px auto; }
+.emoji-grande { font-size: 3em; line-height: 1; }
+
+.recibo { border-top: 10px solid var(--aos18); max-width: 720px; }
+.recibo-topo { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px dashed var(--linha); padding-bottom: 10px; }
+.recibo-linha { display: flex; justify-content: space-between; gap: 12px; font-size: 1.1em; }
+.campo-recibo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.campo-recibo label { flex: 1 1 220px; font-weight: 600; }
+.campo-recibo input { width: 150px; font-size: 1.2em; text-align: right; }
+.campo-recibo .certo { color: var(--verde); font-size: 1.4em; font-weight: 800; }
+
+.orcamento-grelha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .orcamento-grelha { grid-template-columns: 1fr; } }
+.tabela-simples { width: 100%; border-collapse: collapse; }
+.tabela-simples td { padding: 6px 4px; border-bottom: 1px solid var(--linha); }
+.tabela-simples .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabela-simples .total td { font-weight: 800; border-bottom: none; }
+.barra-orcamento { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: #eef0f4; }
+.barra-orcamento span { display: block; height: 100%; transition: width .2s ease; }
+.linha-orcamento label { font-weight: 600; display: block; margin-bottom: 4px; }
+.controlo-orcamento { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px 96px; gap: 8px; align-items: center; }
+.controlo-orcamento input[type="range"] { width: 100%; height: 44px; }
+.botao-passo { width: 48px; padding: 0; font-size: 1.3em; }
+.valor-orcamento { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+
+.evento-aos18 { border-left: 10px solid var(--aos18); }
+.opcoes-imprevisto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.opcoes-imprevisto .cartao--escolha { display: flex; flex-direction: column; gap: 6px; padding: 16px; }
+.opcoes-imprevisto .cartao--escolha[disabled] { opacity: .55; cursor: not-allowed; transform: none; }
+.custo-total { font-size: 1.2em; font-weight: 800; }
+
+.propostas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .propostas { grid-template-columns: 1fr; } }
+.proposta { position: relative; padding-top: 18px; }
+.proposta-letra { position: absolute; top: -14px; left: 16px; width: 36px; height: 36px; border-radius: 50%; background: var(--aos18); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.slogan { font-size: 1.15em; font-weight: 800; color: var(--banca); margin: 6px 0; }
+.taeg-max { background: var(--aos18-claro); }
+.taeg-max ul { margin: 6px 0 0; }
+
+.post { max-width: 560px; border: 2px solid #d9d9e3; }
+.post-topo { display: flex; gap: 8px; align-items: center; }
+.avatar { font-size: 1.6em; }
+.post-texto { font-size: 1.15em; margin: 10px 0; }
+.post-contagem { font-weight: 800; color: var(--erro); }
+.resultado-cmvm { border-left: 10px solid var(--erro); }
+
+.maquina-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; }
+.maquina-numeros div { background: var(--papel); border-radius: var(--raio); padding: 14px 8px; display: flex; flex-direction: column; gap: 4px; }
+.maquina-numeros strong { font-size: 1.8em; font-variant-numeric: tabular-nums; }
+.lista-ano { margin: 0; line-height: 1.8; }
+.rodape-equipa { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 24px; }
+
+/* Mesa */
+.modo-mesa.aos18-mesa { background: var(--aos18-escuro); }
+.lado-a-lado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .lado-a-lado { grid-template-columns: 1fr; } }
+.lado-a-lado h1 { font-size: 1.4em; }
+.lado-a-lado ul, .lado-a-lado ol { font-size: .8em; line-height: 1.5; padding-left: 1.2em; }
+.pergunta-gancho { font-size: 1.3em; font-weight: 800; }
+.revelado { font-size: 2.4em; font-weight: 800; color: var(--ouro); }
+.tabela-mesa-clara { width: 100%; font-size: 18px; border-collapse: collapse; }
+.tabela-mesa-clara td, .tabela-mesa-clara th { padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,.2); text-align: left; }
+.tabela-mesa-clara .num { text-align: right; font-variant-numeric: tabular-nums; }
+.post-mesa { background: #fff; color: var(--tinta); border-radius: var(--raio-grande); padding: 16px 20px; font-size: .8em; }
+.comparar-maquina { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: center; margin: 16px 0; }
+.comparar-maquina .cartao strong { display: block; font-size: 2em; font-variant-numeric: tabular-nums; }
+.contactos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: .7em; }
+.contactos .cartao strong { display: block; font-size: 1.15em; }
+.total-mesa { font-size: 1.6em; font-weight: 800; }
+.aos18-mesa .codigo-gigante { font-size: 80px; text-align: left; }
+.mesa-centro { max-width: 1150px; margin: 0 auto; text-align: center; }

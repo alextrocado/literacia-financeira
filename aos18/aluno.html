@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Aos 18 · Aluno</title>
+  <link rel="stylesheet" href="../partilhado/estilo.css">
+  <link rel="stylesheet" href="aos18.css">
+</head>
+<body class="aos18">
+  <header class="aos18-topo">
+    <h1>🧭 Aos 18</h1>
+    <div class="passos" id="passos" aria-label="Momentos do ano"></div>
+  </header>
+  <div id="indicadores" class="indicadores-aos18" aria-live="polite"></div>
+  <main class="contentor" id="app"></main>
+  <footer class="rodape-equipa">
+    <span id="aviso-memoria" class="discreto"></span>
+    <button class="botao botao--pequeno" id="recomecar" type="button">Recomeçar</button>
+  </footer>
+  <footer class="rodape-licenca">Código MIT · Conteúdos CC BY-SA 4.0 · Simulação: empresas, bancos e influencers são fictícios. Valores reais de 2026, salvo os marcados como cenário.</footer>
+
+  <script src="../partilhado/util.js"></script>
+  <script src="conteudo.js"></script>
+  <script src="logica.js"></script>
+  <script src="../partilhado/vendor/supabase.js"></script>
+  <script src="../partilhado/direto-config.js"></script>
+  <script src="../partilhado/direto.js"></script>
+  <script src="../partilhado/aula-aluno.js"></script>
+  <script>
+    LF.aulaAluno.iniciar({ atividade: 'aos18', titulo: '🧭 Aos 18', teste: AOS18_CONTEUDO.teste, texto: AOS18_CONTEUDO.regra });
+  </script>
+  <script src="aluno.js"></script>
+</body>
+</html>

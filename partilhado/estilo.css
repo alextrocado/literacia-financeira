@@ -147,6 +147,21 @@ body.ver-notas .notas-professor { display: block; }
 .zona-totais .grelha { grid-template-columns: 1fr; gap: 12px; }
 .zona-totais .cartao { padding: 12px 16px; font-size: 20px; }
 .total-destaque { font-size: 2em !important; }
+.histograma { display: grid; gap: 4px; height: 170px; align-items: end; margin: 8px 0; }
+.hist-coluna { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; }
+.hist-barra { background: var(--tinta-suave); border-radius: 6px 6px 0 0; min-height: 2px; transition: height .4s ease; }
+.hist-certa .hist-barra { background: var(--verde); }
+.hist-certa .hist-rotulo { color: var(--verde); font-weight: 800; }
+.hist-n { font-size: 14px; font-weight: 800; min-height: 18px; }
+.hist-rotulo { font-size: 12px; color: var(--tinta-suave); margin-top: 4px; white-space: nowrap; }
+/* Painéis pequenos em grelha (várias decisões no mesmo ecrã) */
+.paineis-compactos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.paineis-compactos .painel-direto { padding: 12px; font-size: 16px; }
+.paineis-compactos .painel-info { font-size: 13px; margin-bottom: 4px; }
+.paineis-compactos .barra-linha { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 82px; gap: 6px; margin: 4px 0; }
+.paineis-compactos .barra-rotulo, .paineis-compactos .barra-n { font-size: 14px; }
+.paineis-compactos .barra-fundo { height: 16px; }
+.paineis-compactos .botao { min-height: 40px; font-size: 14px; padding: 6px 12px; }
 .botao-claro { color: #fff !important; border-color: #fff !important; background: transparent !important; }
 .grelha-paineis { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
 .grelha-paineis .cartao { padding: 14px; }

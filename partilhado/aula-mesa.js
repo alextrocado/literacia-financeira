@@ -44,6 +44,8 @@
       vivos.forEach(function (v) { v.pintar(); });
     }
     function vivo(el, pintar) { vivos.push({ el: el, pintar: pintar }); pintar(); return el; }
+    /* Como replaceChildren, mas ignora filhos nulos (replaceChildren(null) escreveria "null"). */
+    function trocar(el) { el.replaceChildren.apply(el, [].slice.call(arguments, 1).filter(function (x) { return x != null && x !== false; })); }
 
     var base = location.href.replace(/[?#].*$/, '').replace(/mesa\.html$/, 'aluno.html');
     aula.urlCurta = base.replace(/^https?:\/\//, '');
@@ -187,6 +189,47 @@
       return vivo(el, pintar);
     };
 
+    /* Palpites numéricos (pergunta tipo 'numero'): histograma por intervalos, tapado até "Revelar".
+     * o: { titulo, min, max, intervalo, formato, certo, mostrarCerto } */
+    aula.palpites = function (decisao, o) {
+      var fmt = o.formato || function (n) { return String(Math.round(n)); };
+      var n = Math.max(1, Math.ceil((o.max - o.min) / o.intervalo));
+      var el = h('div', { class: 'painel-direto cartao' });
+      var botao = h('button', { type: 'button', class: 'botao botao--pequeno painel-revelar', onclick: function () {
+        revelados[decisao] = !revelados[decisao]; pintar();
+      } });
+      function indice(x) { return Math.min(n - 1, Math.max(0, Math.floor((x - o.min) / o.intervalo))); }
+      function pintar() {
+        if (!aula.mesa) { el.classList.add('escondido'); return; }
+        el.classList.remove('escondido');
+        var c = aula.mesa.contagem(decisao);
+        var caixas = [], soma = 0, k = 0, i;
+        for (i = 0; i < n; i++) caixas.push(0);
+        Object.keys(c.porValor).forEach(function (v) {
+          var x = Number(v);
+          if (isNaN(x)) return;
+          caixas[indice(x)] += c.porValor[v];
+          soma += x * c.porValor[v]; k += c.porValor[v];
+        });
+        var aberto = !!revelados[decisao];
+        var max = Math.max.apply(null, [1].concat(caixas));
+        var certo = o.mostrarCerto && o.certo !== undefined ? indice(o.certo) : -1;
+        botao.textContent = aberto ? 'Tapar' : 'Revelar palpites';
+        trocar(el,
+          o.titulo ? h('div', { class: 'painel-titulo' }, o.titulo) : null,
+          h('div', { class: 'painel-info' }, c.responderam + ' de ' + c.total + ' já deram o palpite'),
+          h('div', { class: 'histograma', style: 'grid-template-columns:repeat(' + n + ',minmax(0,1fr))' }, caixas.map(function (q, j) {
+            return h('div', { class: 'hist-coluna' + (j === certo ? ' hist-certa' : '') },
+              h('div', { class: 'hist-n' }, aberto && q ? String(q) : ''),
+              h('div', { class: 'hist-barra', style: 'height:' + (aberto ? Math.round(100 * q / max) : 0) + '%' }),
+              h('div', { class: 'hist-rotulo' }, fmt(o.min + j * o.intervalo)));
+          })),
+          aberto && k ? h('p', { class: 'painel-info', style: 'margin:8px 0 0' }, 'Média dos palpites: ' + fmt(soma / k)) : null,
+          botao);
+      }
+      return vivo(el, pintar);
+    };
+
     /* Média por equipa de um indicador do resumo dos alunos. formato: function (n) -> texto */
     aula.medias = function (campo, rotulo, formato) {
       var el = h('div', { class: 'painel-direto cartao' });
@@ -231,7 +274,7 @@
         var t = aula.mesa.textos();
         var mostrados = t.filter(function (x) { return x.aprovado; });
         var porVer = t.filter(function (x) { return !x.aprovado; });
-        el.replaceChildren(
+        trocar(el,
           h('h2', null, titulo || 'Mural'),
           h('div', { class: 'mural-grelha' }, mostrados.length ? mostrados.map(function (x) {
             return h('div', { class: 'mural-nota' }, h('div', { html: escapar(x.texto).replace(/\n/g, '<br>') }),

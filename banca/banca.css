@@ -46,13 +46,6 @@
 .planear-direto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; align-items: start; }
 .planear-direto h1 { font-size: 1.4em; }
 .planear-direto ol { font-size: .85em; }
-.paineis-compactos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.paineis-compactos .painel-direto { padding: 12px; font-size: 16px; }
-.paineis-compactos .painel-info { font-size: 13px; margin-bottom: 4px; }
-.paineis-compactos .barra-linha { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 82px; gap: 6px; margin: 4px 0; }
-.paineis-compactos .barra-rotulo, .paineis-compactos .barra-n { font-size: 14px; }
-.paineis-compactos .barra-fundo { height: 16px; }
-.paineis-compactos .botao { min-height: 40px; font-size: 14px; padding: 6px 12px; }
 @media (max-width: 900px) { .planear-direto { grid-template-columns: 1fr; } }
 .ronda-direto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .ronda-direto .emoji { font-size: 2.2em; line-height: 1.1; }

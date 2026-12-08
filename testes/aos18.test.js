@@ -149,6 +149,7 @@ test('burla: quem investe no "Cripto X" perde o valor investido', () => {
   const e = L.finfluencer(estadoComFundo(600, 50), 'investir', C);
   assert.equal(e.fundo, 100);
   assert.equal(e.perdido, 500);
+  assert.equal(e.burla, 500);
 });
 
 test('burla: com menos de 500 € perde tudo o que tinha, e verificar não custa nada', () => {

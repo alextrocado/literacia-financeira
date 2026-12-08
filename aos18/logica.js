@@ -58,6 +58,7 @@
       dividas: [],
       perdido: 0,
       jurosPagos: 0,
+      burla: 0,
       decisoes: {},
       verificou: false,
     };
@@ -176,7 +177,11 @@
   /* opcao: 'investir' (burla: perde o investido), 'verificar', 'fundoAutorizado' ou 'nada'. */
   function finfluencer(estado, opcao, C) {
     var e = copia(estado);
-    if (opcao === 'investir') e.perdido = arred(e.perdido + tirar(e, C.finfluencer.valor));
+    if (opcao === 'investir') {
+      var perdeu = tirar(e, C.finfluencer.valor);
+      e.burla = arred((e.burla || 0) + perdeu);
+      e.perdido = arred(e.perdido + perdeu);
+    }
     if (opcao === 'verificar') e.verificou = true;
     if (opcao === 'fundoAutorizado') e.investeMensal = C.finfluencer.mensalFundo;
     e.decisoes.finfluencer = opcao;

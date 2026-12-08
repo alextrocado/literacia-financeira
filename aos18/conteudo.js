@@ -145,7 +145,7 @@
       notas: 'Cada aluno lê o QR com a câmara do iPad, fica com uma alcunha, escolhe a equipa (o número da mesa) e responde a 5 perguntas rápidas. Não conta para nota.' },
     { id: 'gancho', titulo: 'Gancho', minutos: 7,
       notas: 'Dois palpites no iPad: quanto recebe por mês quem ganha o salário mínimo e quanto custa um quarto em Lisboa. Mostra a distribuição e só depois revela: 818,80 € e 602 €. Pergunta: "Então, dá para viver sozinho em Lisboa com o salário mínimo?"' },
-    { id: 'caminho', titulo: 'O teu caminho', minutos: 3,
+    { id: 'caminho', titulo: 'O teu caminho', minutos: 3, codigo: 'CAMINHO',
       notas: 'Cada aluno escolhe: Trabalhar (contrato ou estágio) ou Estudar (licenciatura longe de casa). A equipa pode ter caminhos diferentes: é bom para comparar.' },
     { id: 'mes1', titulo: 'Mês 1 · Recibo e casa', minutos: 15, codigo: 'RECIBO',
       notas: 'O recibo: o aluno completa a SS (11%) e a retenção de IRS, e decide se pede o IRS Jovem. Depois escolhe onde viver e faz o orçamento, que tem de fechar a zero. Pergunta: "Quem pôs alguma coisa na poupança?"' },
