@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartões · A Banca de Natal</title>
+  <link rel="stylesheet" href="../partilhado/estilo.css">
+  <link rel="stylesheet" href="kit.css">
+</head>
+<body class="kit">
+  <div id="kit"></div>
+  <script src="../partilhado/util.js"></script>
+  <script src="../banca/conteudo.js"></script>
+  <script src="kit.js"></script>
+  <script>
+  (function () {
+    var C = window.BANCA_CONTEUDO, h = LF.h;
+    var RESP = { preciso: '✔ Preciso', quero: '✘ Quero', depende: '≈ Depende' };
+    var cores = [
+      { cor: 'verde', texto: '✔ PRECISO' }, { cor: 'vermelho', texto: '✘ QUERO' },
+      { cor: 'verde', texto: '✔ PRECISO' }, { cor: 'vermelho', texto: '✘ QUERO' },
+    ];
+    var kit = document.getElementById('kit');
+    kit.append(LF.kit.barra('Cartões · A Banca de Natal'));
+    LF.kit.renderCartoes(cores, function (c) {
+      return { classe: 'cartao-cor cartao-cor--' + c.cor, conteudo: [h('div', null, c.texto)] };
+    }, 'Cartões de votação (imprimir as vezes necessárias)').forEach(function (f) { kit.append(f); });
+    LF.kit.renderCartoes(C.precisoOuQuero, function (c) {
+      return { conteudo: [
+        h('div', { class: 'emoji' }, c.emoji),
+        h('div', { class: 'titulo' }, c.texto),
+        h('div', { class: 'verso' }, h('strong', null, RESP[c.resposta] + ': '), c.explicacao),
+      ] };
+    }, 'Preciso ou quero?').forEach(function (f) { kit.append(f); });
+    var rondas = [];
+    C.rondas.forEach(function (r) { rondas.push({ tipo: 'evento', r: r }); rondas.push({ tipo: 'dilema', r: r }); });
+    LF.kit.renderCartoes(rondas, function (x) {
+      var r = x.r;
+      if (x.tipo === 'evento') {
+        return { conteudo: [
+          h('div', { class: 'pequeno', style: 'margin:0' }, 'Ronda ' + r.id),
+          h('div', { class: 'emoji' }, r.emoji),
+          h('div', { class: 'titulo' }, r.evento),
+          r.explicacaoSeguro ? h('p', null, r.explicacaoSeguro) : null,
+          r.estrategias ? h('ul', { class: 'opcoes' }, r.estrategias.map(function (e) { return h('li', null, e.texto); })) : null,
+          h('div', { class: 'codigo' }, r.codigo),
+        ] };
+      }
+      return { conteudo: [
+        h('div', { class: 'pequeno', style: 'margin:0' }, 'Dilema da ronda ' + r.id),
+        h('div', { class: 'titulo', style: 'font-size:13pt' }, r.dilema.pergunta),
+        h('ul', { class: 'opcoes' }, r.dilema.opcoes.map(function (o) { return h('li', null, o.texto); })),
+      ] };
+    }, 'Rondas e dilemas (plano B em papel)').forEach(function (f) { kit.append(f); });
+  })();
+  </script>
+</body>
+</html>
