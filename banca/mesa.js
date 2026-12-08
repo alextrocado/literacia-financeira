@@ -31,8 +31,8 @@
   }
 
   function enderecoEquipa() {
-    var url = location.href.replace(/mesa\.html.*$/, 'equipa.html');
-    return url.indexOf('file:') === 0 ? 'Abram o ficheiro banca/equipa.html' : url.replace(/^https?:\/\//, '');
+    var url = location.href.replace(/mesa\.html.*$/, 'aluno.html');
+    return url.indexOf('file:') === 0 ? 'Abram o ficheiro banca/aluno.html' : url.replace(/^https?:\/\//, '');
   }
 
   function titulo(ctx) {

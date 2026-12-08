@@ -1,49 +1,44 @@
 # Literacia Financeira em 90 minutos
 
-Duas atividades interativas de literacia financeira para Cidadania e Desenvolvimento, prontas a usar numa aula de 90 minutos:
+Três atividades interativas de literacia financeira para Cidadania e Desenvolvimento, prontas a usar numa aula de 90 minutos, feitas para iPad:
 
 | Atividade | Ciclo | Em resumo |
 |---|---|---|
 | 🎄 **A Banca de Natal** | 2.º ciclo | Cada equipa é uma pequena empresa com uma banca solidária. Pede um empréstimo, faz o orçamento, enfrenta imprevistos e dilemas éticos, e decide o que fazer ao lucro. |
-| 📱 **Swipe** | 3.º ciclo | Cada equipa gere o dinheiro de um jovem de 15 anos durante 4 meses, num telemóvel simulado. Entre mensagens, anúncios e lojas escondem-se 8 armadilhas reais. No fim, a turma cria alertas para os alunos mais novos. |
+| 📱 **Swipe** | 3.º ciclo | Cada aluno gere o dinheiro de um jovem de 15 anos durante 4 meses, num telemóvel simulado. Entre mensagens, anúncios e lojas escondem-se 8 armadilhas reais. No fim, a turma escreve alertas para os alunos mais novos. |
+| 🧭 **Aos 18** | Secundário | O primeiro ano depois do 12.º: o primeiro recibo de vencimento, a casa, o orçamento, um imprevisto, uma proposta de crédito ilegal, um finfluencer e a máquina do tempo. |
 
-Não há exposição longa. O professor conduz a aula a partir da **mesa** (projetor). As equipas decidem no **ecrã de equipa**, um portátil por equipa, ou em papel. Os alunos não precisam do telemóvel pessoal.
+O professor projeta o seu iPad (a **mesa**). Cada aluno lê o QR com a câmara do seu iPad e joga no **ecrã do aluno**; os alunos sentam-se em equipas e a equipa conta pela média. As respostas aparecem no projetor em direto. Não há nada para imprimir.
 
 ## Como usar numa aula (3 passos)
 
-1. **Antes da aula:** abrir o **Kit do professor** e imprimir o guião, o pré/pós-teste e, no Swipe, o modelo de alerta. Ler o guião minuto a minuto, que tem 2 páginas.
-2. **No projetor:** abrir a mesa do professor (`banca/mesa.html` ou `swipe/mesa.html`).
-   - **→ / ←** mudam de fase.
-   - **Espaço** revela o passo seguinte ou inicia o temporizador.
-   - **N** mostra as notas do professor.
-3. **Em cada portátil:** abrir o ecrã de equipa (`banca/equipa.html` ou `swipe/equipa.html`). As equipas avançam com os códigos que aparecem no projetor.
+1. **Projetar:** na página inicial, tocar em **Começar a aula (projetar este ecrã)** e espelhar o iPad no projetor.
+2. **Mostrar o QR:** cada aluno lê o QR, fica com uma alcunha e escolhe a equipa (o número da mesa).
+3. **Tocar ▶:** avançar com **Seguinte →**. Os iPads dos alunos acompanham a fase que está no projetor.
 
-Sem portáteis? O kit tem um **plano B em papel** completo: cartões, fichas, extratos, folha de registo e a chave do professor.
+Cada atividade tem um **Guia do professor** (`*/guia.html`) para ler no iPad antes da aula, em 10 minutos: minuto a minuto, frases-chave, valores do jogo, rubrica e alinhamento curricular.
 
-## Funciona sem internet
+**Uma vez por escola, uns dias antes:** abrir `teste-ligacao.html` no iPad do professor e no de um aluno, na rede da escola, para confirmar que as mensagens em direto passam.
 
-São páginas HTML simples, sem servidor e sem instalação.
+**Se a rede falhar:** a aula continua. O código de cada fase aparece no projetor e os alunos escrevem-no no iPad para avançar. Se um aluno recarregar a página, volta onde estava (o progresso fica guardado no próprio iPad).
 
-1. Descarregar o ZIP do repositório (botão **Code → Download ZIP** no GitHub).
-2. Descompactar numa pen ou no computador.
-3. Abrir `index.html` no browser.
+## Privacidade
 
-O progresso de cada equipa fica guardado no próprio browser (`localStorage`). Se a página for recarregada a meio, a equipa continua onde estava. Para começar de novo, usar o botão **Recomeçar** no ecrã de equipa, ou **Apagar resultados** na última fase da mesa.
+- Não há contas nem inscrições. Não se recolhem nomes: cada aluno recebe uma alcunha ("Lontra Azul") e escolhe o número da equipa.
+- O direto usa o **Supabase Realtime** (canais Broadcast e Presence), alojado na UE. As respostas passam pelo canal da aula até ao iPad do professor e **não ficam guardadas em nenhum servidor**: o projeto não tem tabelas.
+- O que o aluno envia: a alcunha, o número da equipa, as escolhas de cada fase, um resumo numérico do jogo, as respostas ao pré/pós-teste e o texto final (que fica tapado até o professor o mostrar).
+- As mensagens da mesa são assinadas: um aluno não consegue fazer-se passar pelo professor.
+- Os resultados da aula ficam só no iPad do professor (`localStorage`); **Nova aula** apaga-os.
+- Sem estatísticas de utilização, cookies de terceiros nem tipos de letra externos. A biblioteca do Supabase está incluída no site (`partilhado/vendor/`).
+- As marcas, pessoas e valores do jogo são fictícios. As entidades de apoio reais (Banco de Portugal, CMVM, DECO, PSP, Linha Internet Segura) são referidas pelo nome, nunca imitadas.
 
 ## Como alterar valores e textos
 
-Todo o conteúdo editável está em dois ficheiros:
+Todo o conteúdo editável está nos ficheiros `conteudo.js` de cada atividade (`banca/`, `swipe/`, `aos18/`). A mesa, o ecrã do aluno e o guia do professor leem destes ficheiros, por isso tudo se atualiza junto.
 
-- `banca/conteudo.js`: produtos, preços, empréstimos, juro, rondas, dilemas, cartas "Preciso ou quero?", perguntas de reflexão e notas do professor;
-- `swipe/conteudo.js`: mesada, meta, situações, opções, custos, códigos dos meses, cartões da revelação e notas do professor.
+Em **Aos 18**, cada valor real tem a fonte e a data num comentário. As TAEG máximas mudam a cada trimestre (Banco de Portugal); o salário mínimo, o IAS, as tabelas de retenção de IRS, as propinas e as bolsas, uma vez por ano. O guia do professor diz onde mexer.
 
-Exemplo: para passar a meta do Swipe de 250 € para 300 €, alterar em `swipe/conteudo.js`:
-
-```js
-inicio: { conta: 20, mesada: 40, explicacoes: 30, meta: 300 },
-```
-
-O jogo, a mesa e o kit imprimível leem estes ficheiros, por isso tudo se atualiza junto. Depois de alterar, convém correr os testes (é preciso ter o Node.js instalado):
+Depois de alterar, correr os testes (é preciso o Node.js 18 ou mais recente):
 
 ```bash
 npm test
@@ -52,35 +47,35 @@ npm test
 ## Publicar a sua própria cópia
 
 1. Fazer **fork** deste repositório no GitHub.
-2. Em [vercel.com](https://vercel.com), escolher **Add New → Project** e importar o fork. Não há passo de build: o preset é **Other** e a pasta de saída é a raiz do repositório.
-3. Cada alteração enviada para o GitHub fica publicada automaticamente.
+2. Em [vercel.com](https://vercel.com), escolher **Add New → Project** e importar o fork. Não há passo de build: o preset é **Other**.
+3. Criar o serviço em direto (gratuito):
+   1. Em [supabase.com](https://supabase.com), criar um projeto novo na região **Europe (Frankfurt)**. Não é preciso criar tabelas.
+   2. Em **Project Settings → API**, copiar o **Project URL** e a chave **publishable** (ou "anon").
+   3. Colá-los em `partilhado/direto-config.js`. Esta chave é pública por natureza. **Nunca** pôr ali a chave *secret* / *service_role*.
+4. Cada alteração enviada para o GitHub fica publicada automaticamente.
 
-Também funciona com o GitHub Pages ou com qualquer alojamento de páginas estáticas.
+Os projetos Supabase gratuitos pausam ao fim de uma semana sem uso. Para o evitar, o Vercel chama `api/acordar.js` uma vez por dia (`vercel.json`), que faz um pedido ao projeto. Se mesmo assim o projeto pausar, reativa-se no painel do Supabase (**Restore project**); entretanto a aula funciona com os códigos.
 
-## Privacidade
-
-- Não há contas, inscrições nem recolha de dados.
-- Nada sai do browser: não há servidor, estatísticas de utilização, cookies de terceiros nem tipos de letra externos.
-- Os nomes das equipas ficam apenas no computador onde foram escritos.
-- As marcas, pessoas e valores são fictícios. As entidades de apoio reais (Banco de Portugal, CMVM, DECO, PSP, Linha Internet Segura) são referidas pelo nome, nunca imitadas.
+Sem o passo 3, o site funciona na mesma, sem direto: os alunos abrem o ecrã do aluno e avançam com os códigos do projetor.
 
 ## Alinhamento curricular
 
-- **ENEC 2025:** Estratégia Nacional de Educação para a Cidadania, Resolução do Conselho de Ministros n.º 127/2025. "Literacia Financeira e Empreendedorismo" é obrigatória em todos os anos.
+- **ENEC 2025:** Estratégia Nacional de Educação para a Cidadania, Resolução do Conselho de Ministros n.º 127/2025. "Literacia Financeira e Empreendedorismo" é obrigatória em todos os anos, incluindo o secundário.
 - **Aprendizagens Essenciais de Cidadania e Desenvolvimento** (2.º e 3.º ciclos).
-- **Referencial de Educação Financeira** (2013). Cada situação e carta no `conteudo.js` indica o descritor que trabalha.
+- **Referencial de Educação Financeira** (2013). Nos 2.º e 3.º ciclos, cada situação no `conteudo.js` indica o descritor que trabalha.
 
-A tabela completa está no kit: **Kit do professor → Alinhamento curricular**. O kit inclui também uma rubrica de avaliação (4 critérios × 4 níveis, por ciclo) e um pré/pós-teste com folha de contagem.
+O guia de cada atividade tem o alinhamento e uma rubrica de avaliação (4 critérios × 4 níveis). O pré/pós-teste faz-se no iPad do aluno e o resultado aparece no projetor.
 
 ## Para quem desenvolve
 
-- HTML, CSS e JavaScript simples, sem dependências nem build.
-- Toda a lógica dos jogos está em `banca/logica.js` e `swipe/logica.js`, coberta por testes em `testes/`, que se correm com `npm test` (Node 18 ou mais recente).
-- Os ficheiros partilhados estão em `partilhado/`. O kit imprimível está em `kit/`.
+- HTML, CSS e JavaScript simples, sem build. A única dependência é a biblioteca do Supabase, incluída em `partilhado/vendor/`.
+- A lógica dos jogos está em `*/logica.js`, coberta por testes em `testes/` (`npm test`).
+- `partilhado/direto.js` é o núcleo do direto (mensagens assinadas, presença); `aula-mesa.js` e `aula-aluno.js` são as peças da mesa e do ecrã do aluno.
+- Para testar o direto sem Supabase, num só browser: abrir `*/mesa.html?direto=local` e o QR noutro separador.
 
 ## Licenças
 
 - **Código:** MIT (ver [LICENSE](LICENSE)).
-- **Conteúdos** (textos, situações, cartões, guiões e fichas): Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional, CC BY-SA 4.0 (ver [LICENSE-CONTEUDOS.md](LICENSE-CONTEUDOS.md)).
+- **Conteúdos** (textos, situações, cartões e guias do professor): Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional, CC BY-SA 4.0 (ver [LICENSE-CONTEUDOS.md](LICENSE-CONTEUDOS.md)).
 
 Pode copiar, adaptar e partilhar, desde que indique a origem e partilhe as adaptações com a mesma licença.

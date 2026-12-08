@@ -3,7 +3,7 @@
  *
  * Professor: podes alterar valores e textos aqui. Mantém as aspas e as
  * vírgulas. Os valores em euros usam ponto decimal (0.40 = 40 cêntimos).
- * Os cartões imprimíveis do kit leem deste mesmo ficheiro.
+ * A mesa, o ecrã do aluno e o guia do professor leem deste mesmo ficheiro.
  * ========================================================================== */
 (function (root) {
   'use strict';

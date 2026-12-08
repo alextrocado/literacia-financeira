@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guia do professor · Swipe</title>
+  <link rel="stylesheet" href="../partilhado/estilo.css">
+</head>
+<body class="guia">
+  <main class="contentor" id="guia"></main>
+  <script src="../partilhado/util.js"></script>
+  <script src="conteudo.js"></script>
+  <script src="../partilhado/guia.js"></script>
+  <script>
+  (function () {
+    var C = window.SWIPE_CONTEUDO, eur = LF.euros;
+    LF.guia.montar({
+      conteudo: C, cor: 'var(--swipe)', ciclo: '3.º ciclo · 7.º, 8.º e 9.º anos', titulo: '📱 Swipe: o algoritmo quer o teu dinheiro',
+      ideia: 'Cada aluno gere o dinheiro de um jovem de 15 anos durante 4 meses, num telemóvel simulado no iPad. Entre mensagens, anúncios, lojas e emails escondem-se 8 armadilhas reais (burlas, crédito, publicidade enganosa). No fim, a turma descobre quanto perdeu "sem dar conta" e escreve alertas para os alunos mais novos.',
+      antes: ['Os alunos não usam o telemóvel pessoal: o telemóvel é simulado no iPad da escola.'],
+      frases: [
+        '"Se é urgente, grátis ou garantido, desconfia."',
+        '"Nenhuma empresa séria pede pagamentos ou códigos por SMS ou email."',
+        '"Converte sempre para euros: a moeda virtual esconde o preço."',
+        '"Rendimento alto quer dizer risco alto. Garantido, só o juro de um depósito."',
+        '"Paga-te primeiro: poupa no início do mês, não no fim."',
+        '"Ler o extrato todos os meses é a forma mais barata de apanhar uma fraude."',
+        'Na revelação: primeiro a turma adivinha quantos caíram, depois um aluno que evitou a armadilha explica a pista. Cair no jogo é bom: aprende-se sem perder dinheiro a sério. Nunca nomear quem caiu.',
+      ],
+      valores: [
+        ['Início', eur(C.inicio.conta) + ' na conta, mesada de ' + eur(C.inicio.mesada) + '/mês, meta de ' + C.inicio.meta + ' € no mealheiro até junho'],
+        ['Códigos dos meses', C.meses.map(function (m) { return m.nome + ' = ' + m.codigo; }).join(' · ')],
+        ['Custos escondidos', 'StreamMax ' + eur(C.stream) + '/mês depois do "grátis"; comissão de manutenção ' + eur(C.comissao) + ' em fevereiro; prestação de ' + eur(C.prestacao) + ' durante ' + C.prestacoes + ' meses'],
+        ['"Perdido sem dar conta"', 'Dinheiro que foi para burlas, para V-moedas que sobraram, para subscrições esquecidas e para penalizações. Não é um ranking.'],
+      ],
+      rubrica: [
+        ['Participação', 'Só participa quando lhe pedem.', 'Participa em parte das decisões.', 'Participa nas decisões e na revelação.', 'Participa sempre e explica à turma as pistas que encontrou.'],
+        ['Decisão fundamentada', 'Carrega e compra sem pensar.', 'Desconfia de algumas mensagens, mas não sabe dizer porquê.', 'Aponta pistas (urgência, link estranho, "garantido") e faz contas em euros.', 'Aponta pistas, faz contas (taxa de esforço, preço real) e verifica em fontes oficiais.'],
+        ['Colaboração', 'Trabalha sozinho ou deixa os outros decidir.', 'Ouve os colegas, mas impõe a sua ideia.', 'Ouve, discute e aceita as decisões da equipa.', 'Organiza a discussão para que todos decidam juntos e leiam o extrato.'],
+        ['Produto final: alerta para o 5.º ano', 'O alerta está incompleto ou incorreto.', 'Identifica a armadilha, mas as pistas ou o conselho são vagos.', 'Identifica a armadilha, 2 ou 3 pistas corretas e o que fazer.', 'Alerta claro, correto e adequado a alunos mais novos, com frase-chave e um contacto de ajuda real.'],
+      ],
+      documentos: [
+        'ENEC 2025 (Resolução do Conselho de Ministros n.º 127/2025): "Literacia Financeira e Empreendedorismo" é uma dimensão obrigatória em todos os anos de escolaridade.',
+        'Aprendizagens Essenciais de Cidadania e Desenvolvimento (3.º ciclo): orçamento, poupança e juros, planeamento, responsabilidades perante bancos e seguros, valores éticos.',
+        'Perfil dos Alunos à Saída da Escolaridade Obrigatória: pensamento crítico, decisão em equipa, comunicação e segurança digital.',
+      ],
+    });
+  })();
+  </script>
+</body>
+</html>

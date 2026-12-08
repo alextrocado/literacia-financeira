@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guia do professor · A Banca de Natal</title>
+  <link rel="stylesheet" href="../partilhado/estilo.css">
+</head>
+<body class="guia">
+  <main class="contentor" id="guia"></main>
+  <script src="../partilhado/util.js"></script>
+  <script src="conteudo.js"></script>
+  <script src="../partilhado/guia.js"></script>
+  <script>
+  (function () {
+    var C = window.BANCA_CONTEUDO, eur = LF.euros;
+    LF.guia.montar({
+      conteudo: C, cor: 'var(--banca)', ciclo: '2.º ciclo · 5.º e 6.º anos', titulo: '🎄 A Banca de Natal',
+      ideia: 'Cada equipa é uma pequena empresa com uma banca solidária na feira de Natal. Pede um empréstimo, faz o orçamento, enfrenta imprevistos e dilemas éticos, e decide o que fazer ao lucro. Cada aluno decide no seu iPad; a equipa conta pela média.',
+      antes: ['Escolher com a turma, no início, a causa a que se doaria o lucro.'],
+      frases: [
+        '"Um empréstimo não é dinheiro vosso: é dinheiro que têm de devolver, com juro."',
+        '"A decoração custa sempre o mesmo: é uma despesa fixa. Os materiais dependem de quantos fazem: são despesas variáveis."',
+        '"O seguro e o fundo de emergência parecem dinheiro perdido… até ao dia em que acontece um imprevisto."',
+        '"Se ninguém comprar, o que sobrou já não vale dinheiro."',
+        '"A reputação também é um tesouro: os clientes voltam a quem é honesto."',
+      ],
+      valores: [
+        ['Empréstimos possíveis', C.emprestimos.map(eur).join(' · ') + ' com ' + Math.round(C.juro * 100) + '% de juro'],
+        ['Despesa fixa (decoração)', eur(C.decoracao)],
+        ['Seguro', eur(C.seguro) + ' (paga o material estragado na ronda 2)'],
+        ['Produtos', C.produtos.map(function (p) { return p.nome + ': custa ' + eur(p.custo) + ', preço normal ' + eur(p.sugerido); }).join('; ')],
+        ['Códigos das rondas', C.rondas.map(function (r) { return r.id + ' = ' + r.codigo; }).join(' · ')],
+      ],
+      rubrica: [
+        ['Participação', 'Só participa quando lhe pedem.', 'Participa em parte das decisões.', 'Participa nas decisões e nas votações, dando a sua opinião.', 'Participa sempre e ajuda os colegas a participar.'],
+        ['Decisão fundamentada', 'Escolhe sem saber explicar porquê.', 'Explica algumas escolhas com uma razão simples ("é mais barato").', 'Explica o preço, o empréstimo e o seguro usando o orçamento.', 'Compara alternativas com números e prevê consequências (juro, risco, reputação).'],
+        ['Colaboração', 'Trabalha sozinho ou deixa os outros decidir.', 'Ouve os colegas, mas impõe a sua ideia.', 'Ouve, discute e aceita as decisões da equipa.', 'Organiza a discussão para que todos decidam juntos, incluindo nos dilemas.'],
+        ['Produto final: regra de ouro do dinheiro', 'Não escreve, ou escreve algo sem relação com o tema.', 'Escreve uma regra vaga ("poupar é bom").', 'Escreve uma regra clara ligada ao que aconteceu na banca.', 'Escreve uma regra clara, justificada com um exemplo do jogo (empréstimo, seguro, honestidade).'],
+      ],
+      documentos: [
+        'ENEC 2025 (Resolução do Conselho de Ministros n.º 127/2025): "Literacia Financeira e Empreendedorismo" é uma dimensão obrigatória em todos os anos de escolaridade.',
+        'Aprendizagens Essenciais de Cidadania e Desenvolvimento (2.º ciclo): orçamento, poupança, planeamento, bancos e seguros, orçamento de um projeto empreendedor e valores éticos.',
+        'Perfil dos Alunos à Saída da Escolaridade Obrigatória: pensamento crítico, decisão em equipa, comunicação.',
+      ],
+    });
+  })();
+  </script>
+</body>
+</html>

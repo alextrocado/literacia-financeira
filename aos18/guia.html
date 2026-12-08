@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guia do professor · Aos 18</title>
+  <link rel="stylesheet" href="../partilhado/estilo.css">
+</head>
+<body class="guia">
+  <main class="contentor" id="guia"></main>
+  <script src="../partilhado/util.js"></script>
+  <script src="conteudo.js"></script>
+  <script src="../partilhado/guia.js"></script>
+  <script>
+  (function () {
+    var C = window.AOS18_CONTEUDO, eur = LF.euros;
+    function pct(x) { return String(Math.round(x * 1000) / 10).replace('.', ',') + '%'; }
+    LF.guia.montar({
+      conteudo: C, cor: 'var(--aos18)', ciclo: 'Ensino secundário · 10.º, 11.º e 12.º anos', titulo: '🧭 Aos 18',
+      ideia: 'Cada aluno vive o primeiro ano depois do 12.º: escolhe trabalhar ou estudar, lê o primeiro recibo de vencimento, arranja casa e fecha um orçamento. Ao longo do ano surgem um imprevisto, uma proposta de crédito "sem entrada" (uma delas ilegal) e um finfluencer com ganhos "garantidos". No fim, a máquina do tempo mostra o que vale começar a poupar cedo.',
+      antes: ['Na mesma equipa os alunos podem escolher caminhos diferentes: é bom para comparar no fim de cada mês.', 'Ter à mão uma calculadora (a do iPad serve) para o recibo de vencimento.'],
+      frases: [
+        '"O ordenado que se combina é bruto. O que chega à conta é o líquido."',
+        '"Primeiro paga-te a ti: a poupança sai no dia em que recebes, não no fim do mês."',
+        '"Um fundo de emergência de 3 a 6 meses de despesas transforma um imprevisto num incómodo."',
+        '"Compara pela TAEG e pelo MTIC, nunca pela prestação."',
+        '"Se a TAEG passa o máximo do Banco de Portugal, a proposta é ilegal."',
+        '"Ganhos garantidos e pressa para decidir são os dois sinais de burla. Antes de investir: a entidade está autorizada?"',
+        '"O juro composto precisa de tempo: quem começa aos 18 trabalha menos para o mesmo resultado."',
+      ],
+      valores: [
+        ['Salário mínimo 2026', eur(C.salarioMinimo) + ' brutos (DL 139/2025)'],
+        ['Segurança Social do trabalhador', pct(C.taxaSS) + ' do bruto'],
+        ['Retenção de IRS', 'Tabelas de retenção de 2026, tabela I (não casado, sem dependentes). IRS Jovem: isenção no 1.º ano.'],
+        ['Trabalhar', 'Contrato a ' + eur(C.empregos.contrato.bruto) + ' brutos (cenário) ou estágio INICIAR a ' + eur(C.empregos.estagio.bruto)],
+        ['Estudar', 'Propina ' + eur(C.estudar.propinaAnual) + '/ano; bolsa ' + eur(C.estudar.bolsaAnual) + '/ano; complemento de alojamento ' + eur(C.estudar.complementoAlojamento) + '/mês; trabalho ao fim de semana ' + eur(C.estudar.parcial) + ' brutos e ajuda da família ' + eur(C.estudar.familia) + ' (cenário)'],
+        ['Quartos', Object.keys(C.casas).map(function (k) { return C.casas[k].nome + ' ' + eur(C.casas[k].valor); }).join(' · ')],
+        ['TAEG máximas', 'Crédito pessoal ' + pct(C.taegMax.pessoal) + ' · carro usado ' + pct(C.taegMax.usado) + ' · cartões ' + pct(C.taegMax.cartao)],
+        ['Imprevisto (mês 3)', 'O portátil avaria: ' + eur(C.imprevisto.valor)],
+        ['Máquina do tempo', pct(C.taxaMaquina) + ' ao ano, real, dito como hipótese e não como promessa'],
+        ['Códigos', C.fases.filter(function (f) { return f.codigo; }).map(function (f) { return f.titulo + ' = ' + f.codigo; }).join(' · ')],
+      ],
+      rubrica: [
+        ['Participação', 'Só participa quando lhe pedem.', 'Participa em parte das decisões.', 'Participa nas decisões e nas discussões de cada mês.', 'Participa sempre e compara as escolhas com os colegas de equipa.'],
+        ['Decisão fundamentada', 'Escolhe sem fazer contas.', 'Faz algumas contas, mas decide pela prestação mais baixa.', 'Usa o líquido, o orçamento, a TAEG e o MTIC para decidir.', 'Compara alternativas com números (taxa de esforço, custo total, juro composto) e verifica a entidade.'],
+        ['Planeamento', 'O orçamento não fecha ou fica sem poupança.', 'Fecha o orçamento, mas sem margem para imprevistos.', 'Fecha o orçamento com poupança e começa um fundo de emergência.', 'Ajusta o orçamento a cada mês e justifica o equilíbrio entre gastos, poupança e dívida.'],
+        ['Produto final: regra para o meu eu de 18 anos', 'Não escreve, ou escreve algo sem relação com o tema.', 'Escreve uma regra vaga ("poupar é bom").', 'Escreve uma regra clara ligada a um momento do jogo.', 'Escreve uma regra clara e acionável, justificada com números do seu ano.'],
+      ],
+      documentos: [
+        'ENEC 2025 (Resolução do Conselho de Ministros n.º 127/2025): "Literacia Financeira e Empreendedorismo" é obrigatória no 10.º, 11.º e 12.º anos.',
+        'Referencial de Educação Financeira (2013), ensino secundário.',
+        'Perfil dos Alunos à Saída da Escolaridade Obrigatória: pensamento crítico, raciocínio e resolução de problemas, decisão informada.',
+      ],
+      descritores: [
+        'Rendimento bruto e líquido: Segurança Social e retenção de IRS',
+        'Orçamento pessoal: despesas fixas e variáveis, poupança',
+        'Fundo de emergência',
+        'Crédito: TAEG e MTIC, comparar propostas, taxa de esforço, TAEG máximas',
+        'Juro composto e horizonte temporal',
+        'Risco e rendimento',
+        'Prevenção da fraude e entidades autorizadas (CMVM, Banco de Portugal)',
+        'Reclamações e reguladores (Portal do Cliente Bancário, Livro de Reclamações)',
+      ],
+      atualizar: [
+        'Os valores estão em aos18/conteudo.js, cada um com a fonte e a data num comentário.',
+        'TAEG máximas: mudam a cada trimestre. Consultar o Portal do Cliente Bancário (Banco de Portugal) e atualizar taegMax. As propostas do mês 6 devem continuar a ter uma TAEG acima e outra abaixo do máximo.',
+        'Uma vez por ano: salário mínimo, IAS, tabelas de retenção de IRS (tabelaIRS), propinas e bolsas (DGES), passe e preço dos quartos.',
+        'Depois de mudar valores, correr "npm test": os testes conferem o recibo, o crédito e a máquina do tempo.',
+      ],
+    });
+  })();
+  </script>
+</body>
+</html>

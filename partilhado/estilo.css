@@ -16,6 +16,7 @@
   --erro: #b3261e;
   --erro-claro: #fbe2df;
   --swipe: #5b3fd6;
+  --aos18: #0b6e78;        /* azul-petróleo (secundário) */
   --swipe-escuro: #2b1d6e;
 
   --raio: 14px;
@@ -257,3 +258,21 @@ input, select, textarea { font-size: max(16px, 1em); }
   .cartao { box-shadow: none; break-inside: avoid; }
   a { text-decoration: none; }
 }
+
+/* Guia do professor (ler no iPad antes da aula) */
+.guia .contentor { max-width: 900px; padding-bottom: 48px; }
+.guia-topo { border-top: 10px solid var(--tinta); padding: 24px 0 8px; display: flex; flex-direction: column; gap: 10px; }
+.guia-topo h1 { margin: 0; }
+.guia-ciclo { font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: .85em; }
+.guia-ideia { font-size: 1.1em; max-width: 65ch; margin: 0; }
+.guia-indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; position: sticky; top: 0; background: var(--papel); padding: 8px 0; z-index: 1; }
+.guia-indice a { padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; background: #fff; border: 1px solid var(--linha); color: inherit; text-decoration: none; font-size: .9em; }
+.guia-seccao { margin-top: 16px; scroll-margin-top: 72px; }
+.guia-seccao h2 { margin: 0; }
+.guia-seccao li { margin: 6px 0; line-height: 1.5; }
+.guia-rolar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.guia-tabela { width: 100%; border-collapse: collapse; }
+.guia-tabela th, .guia-tabela td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--linha); }
+.guia-tempo { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.guia-rubrica { min-width: 720px; font-size: .9em; }
+.guia-fim { margin-top: 24px; }

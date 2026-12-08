@@ -130,7 +130,7 @@
         if (!aula.ativa) {
           caixa.replaceChildren(h('p', { class: 'aviso-info' }, aula.erro
             ? 'O direto não está disponível (' + aula.erro + '). Os alunos usam os códigos no quadro.'
-            : 'O direto não está configurado. Os alunos abrem ' + aula.urlCurta.replace('aluno.html', 'equipa.html') + ' e usam os códigos no quadro.'));
+            : 'O direto não está configurado. Os alunos abrem ' + aula.urlCurta + ' e usam os códigos no quadro.'));
           return;
         }
         if (!aula.url) { caixa.replaceChildren(h('p', null, 'A preparar o QR…')); return; }
