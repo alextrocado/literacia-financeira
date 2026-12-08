@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Literacia Financeira em Cidadania e Desenvolvimento</title>
+  <meta name="description" content="Duas atividades interativas de 90 minutos de Literacia Financeira para o 2.º e o 3.º ciclos, alinhadas com a ENEC 2025 e as Aprendizagens Essenciais de Cidadania e Desenvolvimento.">
+  <link rel="stylesheet" href="partilhado/estilo.css">
+  <style>
+    .cabecalho { padding: 48px 0 16px; }
+    .cabecalho p { font-size: 1.15em; max-width: 60ch; color: var(--tinta-suave); }
+    .etiqueta { display: inline-block; font-size: .8em; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--ouro-claro); margin-bottom: 12px; }
+    .atividade { display: flex; flex-direction: column; gap: 12px; border-top: 10px solid var(--banca); }
+    .atividade--swipe { border-top-color: var(--swipe); }
+    .atividade p { flex: 1; }
+    .atividade .ciclo { font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: .85em; }
+    .principios { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 32px; }
+    .principios div { padding: 16px; border-left: 4px solid var(--linha); }
+  </style>
+</head>
+<body>
+  <main class="contentor">
+    <header class="cabecalho">
+      <span class="etiqueta">Cidadania e Desenvolvimento · Literacia Financeira e Empreendedorismo</span>
+      <h1>Dinheiro em jogo: duas aulas de 90 minutos</h1>
+      <p>Os alunos decidem, erram sem custos reais e descobrem porquê. Uma atividade para o 2.º ciclo, outra para o 3.º, alinhadas com a ENEC 2025, as Aprendizagens Essenciais e o Referencial de Educação Financeira.</p>
+    </header>
+
+    <div class="grelha">
+      <section class="cartao atividade">
+        <span class="ciclo">2.º ciclo · 5.º e 6.º anos</span>
+        <h2>A Banca de Natal</h2>
+        <p>Cada equipa monta uma banca solidária: pede um empréstimo, faz o orçamento, enfrenta imprevistos e dilemas éticos, e decide o que fazer ao lucro.</p>
+        <div class="linha-flex">
+          <a class="botao botao--banca" href="banca/mesa.html">Mesa do professor</a>
+          <a class="botao" href="banca/equipa.html">Ecrã de equipa</a>
+        </div>
+      </section>
+
+      <section class="cartao atividade atividade--swipe">
+        <span class="ciclo">3.º ciclo · 7.º, 8.º e 9.º anos</span>
+        <h2>Swipe: o algoritmo quer o teu dinheiro</h2>
+        <p>Quatro meses na pele de um jovem de 15 anos com um telemóvel simulado: burlas, moedas virtuais, "compra agora, paga depois", influencers. Quem chega à meta?</p>
+        <div class="linha-flex">
+          <a class="botao botao--swipe" href="swipe/mesa.html">Mesa do professor</a>
+          <a class="botao" href="swipe/equipa.html">Ecrã de equipa</a>
+        </div>
+      </section>
+    </div>
+
+    <p style="margin-top:24px"><a class="botao botao--primario" href="kit/index.html">Kit do professor (guiões, cartões, rubrica, testes)</a></p>
+
+    <div class="principios">
+      <div><strong>Sem dados de alunos.</strong><br><span class="discreto">Não recolhe dados: tudo fica neste computador.</span></div>
+      <div><strong>Funciona sem internet.</strong><br><span class="discreto">Descarrega o ZIP e abre o <code>index.html</code>.</span></div>
+      <div><strong>Feito para copiar.</strong><br><span class="discreto">Os valores estão em <code>conteudo.js</code>. Altera e republica.</span></div>
+    </div>
+  </main>
+  <footer class="rodape-licenca">Código MIT · Conteúdos CC BY-SA 4.0 · Atividades fictícias para fins educativos.</footer>
+</body>
+</html>

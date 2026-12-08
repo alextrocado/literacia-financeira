@@ -1,0 +1,156 @@
+/* Estilos partilhados — Literacia Financeira
+ * Sem fontes externas: tudo funciona sem internet. */
+
+:root {
+  --tinta: #1c2740;
+  --tinta-suave: #4a5672;
+  --papel: #fbf7f0;
+  --cartao: #ffffff;
+  --linha: #e3dccf;
+  --banca: #c8382b;        /* vermelho de Natal */
+  --banca-escuro: #8f2219;
+  --verde: #0e7a5a;        /* dinheiro / positivo */
+  --verde-claro: #d8f1e7;
+  --ouro: #e9a723;
+  --ouro-claro: #fdf0cf;
+  --erro: #b3261e;
+  --erro-claro: #fbe2df;
+  --swipe: #5b3fd6;
+  --swipe-escuro: #2b1d6e;
+
+  --raio: 14px;
+  --raio-grande: 22px;
+  --sombra: 0 2px 0 rgba(28, 39, 64, .08), 0 8px 24px rgba(28, 39, 64, .08);
+  --esp-1: 4px; --esp-2: 8px; --esp-3: 12px; --esp-4: 16px; --esp-5: 24px; --esp-6: 32px; --esp-7: 48px;
+
+  --letra: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --letra-titulo: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--letra);
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--tinta);
+  background: var(--papel);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--letra-titulo); line-height: 1.15; margin: 0 0 var(--esp-3); }
+h1 { font-size: 2em; letter-spacing: -.01em; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.15em; }
+p { margin: 0 0 var(--esp-3); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; border-radius: 6px; }
+
+.contentor { max-width: 1040px; margin: 0 auto; padding: var(--esp-5); }
+.pilha > * + * { margin-top: var(--esp-4); }
+.linha-flex { display: flex; gap: var(--esp-3); flex-wrap: wrap; align-items: center; }
+.grelha { display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.discreto { color: var(--tinta-suave); font-size: .9em; }
+.centro { text-align: center; }
+.escondido { display: none !important; }
+
+/* Cartões */
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-grande);
+  padding: var(--esp-5);
+  box-shadow: var(--sombra);
+}
+.cartao--escolha { cursor: pointer; border-width: 2px; transition: transform .12s ease, border-color .12s ease; text-align: left; font: inherit; color: inherit; width: 100%; }
+.cartao--escolha:hover { transform: translateY(-2px); }
+.cartao--escolha[aria-pressed="true"] { border-color: var(--tinta); box-shadow: 0 0 0 3px var(--tinta) inset, var(--sombra); }
+.cartao--escolha[aria-pressed="true"]::after { content: "✔ escolhido"; display: block; margin-top: var(--esp-2); font-weight: 700; font-size: .85em; }
+.cartao--escolha:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* Botões */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+  min-height: 48px; padding: var(--esp-3) var(--esp-5);
+  border-radius: 999px; border: 2px solid var(--tinta);
+  background: var(--cartao); color: var(--tinta);
+  font: 600 1em var(--letra); cursor: pointer; text-decoration: none;
+  transition: transform .1s ease;
+}
+.botao:hover { transform: translateY(-1px); }
+.botao:active { transform: translateY(1px); }
+.botao:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.botao--primario { background: var(--tinta); color: #fff; }
+.botao--banca { background: var(--banca); border-color: var(--banca); color: #fff; }
+.botao--swipe { background: var(--swipe); border-color: var(--swipe); color: #fff; }
+.botao--pequeno { min-height: 44px; padding: var(--esp-2) var(--esp-4); font-size: .9em; }
+.botao--grande { min-height: 64px; font-size: 1.2em; padding: var(--esp-4) var(--esp-6); }
+
+/* Campos */
+label { font-weight: 600; display: block; margin-bottom: var(--esp-2); }
+input[type="text"], input[type="number"], textarea {
+  font: inherit; color: inherit;
+  width: 100%; min-height: 48px; padding: var(--esp-3) var(--esp-4);
+  border: 2px solid var(--linha); border-radius: var(--raio); background: #fff;
+}
+input[type="text"]:focus, input[type="number"]:focus, textarea:focus { border-color: var(--tinta); outline: none; }
+input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--tinta); }
+.campo-codigo { font-size: 2em; letter-spacing: .15em; text-transform: uppercase; text-align: center; font-weight: 700; }
+
+/* Indicadores e avisos */
+.indicador { display: inline-flex; flex-direction: column; padding: var(--esp-3) var(--esp-4); border-radius: var(--raio); background: var(--cartao); border: 1px solid var(--linha); }
+.indicador__rotulo { font-size: .8em; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .04em; }
+.indicador__valor { font-size: 1.5em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.positivo { color: var(--verde); }
+.negativo { color: var(--erro); }
+.aviso-erro { background: var(--erro-claro); color: var(--erro); border-left: 6px solid var(--erro); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio); font-weight: 600; }
+.aviso-erro::before { content: "⚠ "; }
+.aviso-ok { background: var(--verde-claro); color: var(--verde); border-left: 6px solid var(--verde); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio); font-weight: 600; }
+.aviso-info { background: var(--ouro-claro); border-left: 6px solid var(--ouro); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio); }
+.estrelas { font-size: 1.4em; letter-spacing: .1em; color: var(--ouro); }
+.estrelas .apagada { color: var(--linha); }
+
+/* Tabelas */
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: var(--esp-2) var(--esp-3); border-bottom: 1px solid var(--linha); text-align: left; }
+td.num, th.num { text-align: right; }
+tr.total td { font-weight: 800; border-top: 2px solid var(--tinta); border-bottom: none; }
+
+/* Modo mesa (projetor) */
+.modo-mesa { font-size: 28px; background: var(--tinta); color: #fff; min-height: 100vh; }
+.modo-mesa .cartao { color: var(--tinta); }
+.mesa-topo { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; font-size: 18px; background: rgba(0,0,0,.25); gap: 12px; }
+.mesa-topo .botao { color: #fff; border-color: rgba(255,255,255,.6); background: transparent; }
+.mesa-palco { padding: 24px 48px 96px; max-width: 1400px; margin: 0 auto; }
+.mesa-rodape { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 24px; background: rgba(0,0,0,.35); font-size: 18px; gap: 12px; }
+.mesa-rodape .botao { color: #fff; border-color: rgba(255,255,255,.6); background: transparent; }
+.codigo-gigante { font: 900 clamp(120px, 18vw, 220px)/1 var(--letra-titulo); letter-spacing: .08em; text-align: center; margin: 24px 0; color: var(--ouro); }
+.temporizador { font: 800 1.6em var(--letra-titulo); font-variant-numeric: tabular-nums; }
+.temporizador.terminou { color: var(--ouro); animation: piscar 1s steps(2) infinite; }
+@keyframes piscar { 50% { opacity: .3; } }
+.notas-professor { display: none; margin-top: 24px; background: #fff8e1; color: var(--tinta); border-radius: var(--raio); padding: 16px 20px; font-size: 18px; border-left: 8px solid var(--ouro); }
+body.ver-notas .notas-professor { display: block; }
+.notas-professor::before { content: "Notas do professor (só tu vês isto se não estiver projetado)"; display: block; font-weight: 800; margin-bottom: 6px; }
+
+/* Barra de fases */
+.fases { display: flex; gap: 6px; flex-wrap: wrap; }
+.fases button { font: 600 14px var(--letra); color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+.fases button[aria-current="step"] { background: var(--ouro); color: var(--tinta); border-color: var(--ouro); }
+
+/* Rodapé de licença */
+.rodape-licenca { font-size: 13px; color: var(--tinta-suave); text-align: center; padding: var(--esp-5) var(--esp-4); }
+.modo-mesa .rodape-licenca { display: none; }
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Impressão A4 */
+@page { size: A4; margin: 15mm; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .nao-imprimir { display: none !important; }
+  .quebra { break-after: page; }
+  .cartao { box-shadow: none; break-inside: avoid; }
+  a { text-decoration: none; }
+}

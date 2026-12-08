@@ -1,0 +1,7 @@
+{
+  "name": "literacia-financeira",
+  "private": true,
+  "description": "Atividades de Literacia Financeira para Cidadania e Desenvolvimento (2.º e 3.º ciclos)",
+  "scripts": { "test": "node --test testes/" },
+  "license": "MIT"
+}
