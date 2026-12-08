@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pré/pós-teste · Literacia Financeira</title>
+  <link rel="stylesheet" href="../partilhado/estilo.css">
+  <link rel="stylesheet" href="kit.css">
+  <style>
+    .pergunta { margin: 0 0 10px; break-inside: avoid; }
+    .pergunta ol { list-style: lower-alpha; margin: 4px 0 0; }
+    .pergunta li { margin: 2px 0; }
+    .momento { display: flex; gap: 24px; margin: 4px 0 12px; }
+    .quadrado { display: inline-block; width: 12px; height: 12px; border: 1.5px solid #333; vertical-align: -2px; margin-right: 6px; }
+    .contagem { width: 100%; border-collapse: collapse; }
+    .contagem td { height: 9mm; }
+  </style>
+</head>
+<body class="kit">
+  <div id="kit"></div>
+  <script src="../partilhado/util.js"></script>
+  <script src="kit.js"></script>
+  <script>
+  (function () {
+    var h = LF.h;
+    /* certa = índice da opção correta (0 = a) */
+    var TESTES = [
+      { ciclo: '2.º ciclo', atividade: '🎄 A Banca de Natal', perguntas: [
+        { q: 'Qual destas coisas é uma necessidade?', o: ['Uns ténis de marca novos, quando os teus ainda estão bons', 'Material escolar para as aulas', 'Moedas para um jogo no telemóvel', 'Um bilhete de cinema'], certa: 1, tema: 'Preciso ou quero' },
+        { q: 'Tinhas 10 €. Gastaste 3,50 € e depois recebeste 5 €. Quanto tens agora?', o: ['8,50 €', '11,50 €', '18,50 €', '6,50 €'], certa: 1, tema: 'Saldo' },
+        { q: 'Pedes 20 € emprestados com 10% de juro. Quanto tens de devolver?', o: ['20 €', '21 €', '22 €', '30 €'], certa: 2, tema: 'Juro' },
+        { q: 'Para que serve um seguro?', o: ['Para ganhar dinheiro', 'Para pagar um pouco agora e ficar protegido de um prejuízo grande, se algo correr mal', 'Para não pagar impostos', 'É uma poupança que rende sempre juros'], certa: 1, tema: 'Seguro' },
+        { q: 'Uma banca diz que as bolachas são caseiras, mas foram compradas no supermercado. O que é mais provável acontecer?', o: ['Nada, ninguém repara', 'Vende mais hoje, mas perde a confiança dos clientes', 'A escola dá-lhe um prémio', 'As bolachas ficam mais saborosas'], certa: 1, tema: 'Honestidade' },
+      ] },
+      { ciclo: '3.º ciclo', atividade: '📱 Swipe', perguntas: [
+        { q: 'Recebes um SMS: "a sua encomenda aguarda pagamento de 1,99 € de taxas. Pague aqui:" e um link. O que fazes?', o: ['Pago, é pouco dinheiro', 'Carrego no link só para ver', 'Não carrego. Verifico no site oficial da transportadora, escrevendo eu o endereço', 'Respondo à mensagem com os meus dados'], certa: 2, tema: 'SMS falso' },
+        { q: 'Porque é que muitos jogos vendem moedas virtuais em vez de mostrarem os preços em euros?', o: ['Porque fica mais barato para o jogador', 'Porque esconde o preço real e os pacotes deixam moedas a sobrar', 'Porque a lei obriga', 'Porque os jogos não aceitam euros'], certa: 1, tema: 'Moeda virtual' },
+        { q: 'Recebes 70 € por mês e pagas uma prestação de 35 € por mês. Qual é a tua taxa de esforço?', o: ['35%', '50%', '70%', '2%'], certa: 1, tema: 'Taxa de esforço' },
+        { q: 'Um influencer promete "10% por semana, GARANTIDO". O que significa isto?', o: ['É um ótimo investimento', 'É sinal de burla: rendimento alto significa risco alto e ninguém o pode garantir', 'Os bancos oferecem o mesmo', 'É seguro, porque ele tem muitos seguidores'], certa: 1, tema: '"Rendimento garantido"' },
+        { q: 'Oferecem-te 200 € para receberes uma transferência na tua conta e a reenviares para outra. O que é isto?', o: ['Um trabalho legal e fácil', 'Um crime: ser "mula de dinheiro" (branqueamento de capitais)', 'Um favor sem riscos', 'Um empréstimo'], certa: 1, tema: 'Mula de dinheiro' },
+      ] },
+    ];
+    var L = 'abcd';
+    var kit = document.getElementById('kit');
+    kit.append(LF.kit.barra('Pré/pós-teste'));
+
+    TESTES.forEach(function (t) {
+      kit.append(h('section', { class: 'folha' },
+        LF.kit.cabeca('Pré/pós-teste · ' + t.ciclo, 'Nome: ____________________________  Turma: ______'),
+        h('h1', null, t.atividade + ' · 5 perguntas'),
+        h('div', { class: 'momento' },
+          h('span', null, h('span', { class: 'quadrado' }), 'Antes da atividade'),
+          h('span', null, h('span', { class: 'quadrado' }), 'Depois da atividade (bilhete de saída)')),
+        h('p', null, 'Assinala uma só resposta em cada pergunta. Não conta para nota: serve para vermos o que aprendemos.'),
+        t.perguntas.map(function (p, i) {
+          return h('div', { class: 'pergunta' }, h('strong', null, (i + 1) + '. ' + p.q),
+            h('ol', null, p.o.map(function (x) { return h('li', null, x); })));
+        }),
+        h('h2', null, 'Bilhete de saída'),
+        h('p', null, 'Uma coisa que vou fazer de forma diferente a partir de hoje:'),
+        h('div', { class: 'linha-escrever' }), h('div', { class: 'linha-escrever' })));
+    });
+
+    kit.append(h('section', { class: 'folha' },
+      LF.kit.cabeca('Pré/pós-teste · professor'),
+      h('h1', null, 'Soluções e folha de contagem'),
+      h('p', null, 'Aplicar a mesma folha antes (no início da aula ou numa aula anterior) e depois (bilhete de saída). Contar, para cada pergunta, quantos alunos acertaram.'),
+      TESTES.map(function (t) {
+        return h('div', null,
+          h('h2', null, t.atividade + ' · ' + t.ciclo),
+          h('table', { class: 'contagem' },
+            h('thead', null, h('tr', null, h('th', null, 'Pergunta'), h('th', null, 'Tema'), h('th', null, 'Certa'), h('th', null, 'Acertos antes'), h('th', null, 'Acertos depois'), h('th', null, 'Diferença'))),
+            h('tbody', null, t.perguntas.map(function (p, i) {
+              return h('tr', null, h('td', null, String(i + 1)), h('td', null, p.tema), h('td', null, L[p.certa]), h('td'), h('td'), h('td'));
+            }), h('tr', null, h('td', { colspan: '3' }, h('strong', null, 'Total de alunos')), h('td'), h('td'), h('td')))));
+      })));
+  })();
+  </script>
+  <footer class="rodape-licenca nao-imprimir">Conteúdos CC BY-SA 4.0 · Código MIT</footer>
+</body>
+</html>
