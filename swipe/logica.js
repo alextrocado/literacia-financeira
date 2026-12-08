@@ -210,6 +210,10 @@
     return e;
   }
 
+  function totalArmadilhas(c) {
+    return c.situacoes.filter(function (s) { return s.armadilha; }).length;
+  }
+
   function armadilhasEvitadas(estado, c) {
     return c.situacoes.filter(function (s) {
       if (!s.armadilha) return false;
@@ -267,6 +271,7 @@
     investigar: investigar,
     cancelarStream: cancelarStream,
     armadilhasEvitadas: armadilhasEvitadas,
+    totalArmadilhas: totalArmadilhas,
     precoRealSkin: precoRealSkin,
     taxaEsforco: taxaEsforco,
     jurosDeposito: jurosDeposito,

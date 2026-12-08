@@ -8,6 +8,8 @@
     var inicial = Object.assign({ fase: 0 }, opts.estadoExtra || {});
     var store = root.LF.criarEstado(opts.chave, inicial);
     var S = store.get();
+    /* Se as fases foram editadas e a fase guardada já não existe, volta ao início. */
+    if (!(S.fase >= 0 && S.fase < opts.fases.length)) S.fase = 0;
     var palco = document.getElementById('palco');
     var nav = document.getElementById('fases');
     var relogio = root.LF.temporizador(document.getElementById('relogio'), 0);

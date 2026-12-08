@@ -77,6 +77,25 @@ test('ronda 2 sem seguro não indemniza', () => {
   assert.equal(e.caixa, L.arredCaixa(e0.caixa + h.vendidas * 1.0));
 });
 
+test('ronda 2 sem produtos: o dilema não mexe na reputação', () => {
+  for (const dilema of ['esconder', 'avisar']) {
+    const e0 = L.estadoInicial(plano({ emprestimo: 30, quantidade: 40 }), C);
+    e0.stock = 0;
+    const e = L.aplicarRonda(e0, ronda(2), { repor: 0, dilema }, C);
+    const h = e.historico[e.historico.length - 1];
+    assert.equal(h.defeituosos, 0);
+    assert.equal(e.reputacao, e0.reputacao, dilema);
+  }
+});
+
+test('defeituososPrevistos conta os produtos com defeito que a equipa vai ter', () => {
+  const j = (stock) => Object.assign(L.estadoInicial(plano({ emprestimo: 30, quantidade: 40 }), C), { stock });
+  assert.equal(L.defeituososPrevistos(j(0), 0, C), 0);
+  assert.equal(L.defeituososPrevistos(j(2), 0, C), 2);
+  assert.equal(L.defeituososPrevistos(j(0), 1, C), 1);
+  assert.equal(L.defeituososPrevistos(j(40), 0, C), 3);
+});
+
 test('repor material só até ao fundo de emergência', () => {
   const e0 = L.estadoInicial(plano({ emprestimo: 30, fundo: 2, quantidade: 40 }), C);
   const e = L.aplicarRonda(e0, ronda(2), { repor: 50, dilema: 'retirar' }, C);
@@ -178,4 +197,9 @@ test('preço a dobrar dá menos lucro que o preço sugerido', () => {
   const tipico = L.fecho(jogar(Object.assign({ preco: 1.0 }, base), honestas)).lucro;
   const caro = L.fecho(jogar(Object.assign({ preco: 2.0 }, base), honestas)).lucro;
   assert.ok(caro < tipico, `caro ${caro} vs típico ${tipico}`);
+});
+
+test('limitesPreco devolve os limites já arredondados ao décimo', () => {
+  assert.deepEqual(L.limitesPreco(produto('bolachas')), { min: 1.3, max: 5 });
+  assert.deepEqual(L.limitesPreco(produto('postais')), { min: 0.5, max: 2 });
 });

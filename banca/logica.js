@@ -33,7 +33,8 @@
     p.fundo = limitar(arred(Number(p.fundo) || 0), 0, maxFundo);
     var maxQ = maxQuantidade(produto, p.emprestimo, p.seguro, p.fundo, c);
     p.quantidade = limitar(Math.round(Number(p.quantidade) || 0), 0, maxQ);
-    p.preco = limitar(arredDecimo(Number(p.preco) || 0), arredDecimo(produto.sugerido * 0.5), arredDecimo(produto.sugerido * 2));
+    var lim = limitesPreco(produto);
+    p.preco = limitar(arredDecimo(Number(p.preco) || 0), lim.min, lim.max);
     return p;
   }
 
@@ -75,6 +76,17 @@
     };
   }
 
+  /* Produtos com defeito que a equipa terá na ronda 2, depois do material estragado e do que repuser. */
+  /* Preço entre metade e o dobro do sugerido, arredondado ao décimo como no plano. */
+  function limitesPreco(produto) {
+    return { min: arredDecimo(produto.sugerido * 0.5), max: arredDecimo(produto.sugerido * 2) };
+  }
+
+  function defeituososPrevistos(jogo, repor, c) {
+    var restam = jogo.stock - Math.floor(jogo.stock / 4) + Math.max(0, Math.round(Number(repor) || 0));
+    return Math.max(0, Math.min(c.defeitos, restam));
+  }
+
   function mudarReputacao(e, d) { e.reputacao = limitar(e.reputacao + d, 1, 5); }
 
   function aplicarRonda(estado, ronda, escolhas, c) {
@@ -110,11 +122,11 @@
       e.stock -= d;
       h.defeituosos = d;
       h.defeituososVendidos = 0;
-      if (esc.dilema === 'esconder') {
+      if (d > 0 && esc.dilema === 'esconder') {
         h.defeituososVendidos = d;
         h.receita = arred(h.receita + d * e.preco);
         mudarReputacao(e, -1);
-      } else if (esc.dilema === 'avisar') {
+      } else if (d > 0 && esc.dilema === 'avisar') {
         h.defeituososVendidos = d;
         h.receita = arred(h.receita + d * e.preco * 0.5);
         mudarReputacao(e, 1);
@@ -188,6 +200,8 @@
     vendasRonda: vendasRonda,
     estadoInicial: estadoInicial,
     aplicarRonda: aplicarRonda,
+    defeituososPrevistos: defeituososPrevistos,
+    limitesPreco: limitesPreco,
     fecho: fecho,
     repartir: repartir,
     tabelaVendasPapel: tabelaVendasPapel,

@@ -90,7 +90,7 @@
         var media = Math.round(equipas.reduce(function (t, e) { return t + (Number(e.evitadas) || 0); }, 0) / n * 10) / 10;
         return h('div', { class: 'grelha' },
           h('div', { class: 'cartao centro' }, h('div', null, 'A turma perdeu sem dar conta'), h('div', { class: 'total-destaque' }, eur(perdido))),
-          h('div', { class: 'cartao centro' }, h('div', null, 'Média de armadilhas evitadas'), h('div', { class: 'total-destaque' }, String(media).replace('.', ',') + ' / 8')));
+          h('div', { class: 'cartao centro' }, h('div', null, 'Média de armadilhas evitadas'), h('div', { class: 'total-destaque' }, String(media).replace('.', ',') + ' / ' + L.totalArmadilhas(C))));
       }));
   }
 

@@ -215,8 +215,8 @@
     var s = L.situacao(C, S.pergunta.sitId);
     var o = s.opcoes.filter(function (x) { return x.id === S.pergunta.opcaoId; })[0];
     var falta = LF.arred(S.pergunta.custo - S.jogo.conta);
-    return h('div', { class: 'dialogo', role: 'dialog', 'aria-modal': 'true' }, h('div', null,
-      h('strong', null, 'A conta não chega'),
+    return h('div', { class: 'dialogo', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'dialogo-titulo' }, h('div', null,
+      h('strong', { id: 'dialogo-titulo' }, 'A conta não chega'),
       h('p', { style: 'margin:0' }, 'Custa ' + eur(S.pergunta.custo) + ' e tens ' + eur(S.jogo.conta) + ' na conta. Tirar ' + eur(falta) + ' do mealheiro do festival?'),
       h('button', { type: 'button', class: 'botao botao--swipe', onclick: function () { escolherOpcao(s, o, true); } }, 'Sim, tirar do mealheiro'),
       h('button', { type: 'button', class: 'botao', onclick: function () { escolherOpcao(s, o, false); } }, 'Não: fico a dever')));
@@ -266,7 +266,7 @@
         lista.append(h('p', { class: 'aviso-ok', style: 'margin:0 14px 10px' }, 'Subscrição cancelada ✔'));
       }
     });
-    var ultimo = j.mes === 4 || j.flags.bloqueada;
+    var ultimo = j.mes === C.meses[C.meses.length - 1].n || j.flags.bloqueada;
     return h('div', { class: 'pilha' },
       h('div', { class: 'extrato' },
         h('div', { class: 'extrato-cabeca' }, h('strong', null, '🏦 Extrato de ' + m.nome), h('br'), h('small', null, 'Toquem numa linha para investigar')),
@@ -303,7 +303,7 @@
         h('p', { style: 'margin:0' }, 'Mostrem ao professor:'),
         h('div', { class: 'final-numeros', style: 'margin-top:8px' },
           h('div', { style: 'background:rgba(255,255,255,.12)' }, h('small', null, 'Perdido sem dar conta'), h('div', { class: 'grande' }, eur(j.perdido))),
-          h('div', { style: 'background:rgba(255,255,255,.12)' }, h('small', null, 'Armadilhas evitadas'), h('div', { class: 'grande' }, evitadas + '/8')))));
+          h('div', { style: 'background:rgba(255,255,255,.12)' }, h('small', null, 'Armadilhas evitadas'), h('div', { class: 'grande' }, evitadas + '/' + L.totalArmadilhas(C))))));
   }
 
   function lados() {
@@ -335,7 +335,10 @@
     normalizar();
     var vistas = { nome: ecraNome, codigo: ecraCodigo, inicioMes: ecraInicioMes, situacao: ecraSituacao, extrato: ecraExtrato, final: ecraFinal };
     var conteudo = (vistas[S.passo] || ecraNome)();
-    moldura(conteudo, dialogoMealheiro());
+    var dialogo = dialogoMealheiro();
+    moldura(conteudo, dialogo);
+    /* O diálogo é modal: o foco entra no primeiro botão. */
+    if (dialogo) dialogo.querySelector('button').focus();
     var ecra = document.getElementById('ecra');
     if (ecra && ultimoPasso !== S.passo + S.indice + !!S.feedback) ecra.scrollTop = 0;
     ultimoPasso = S.passo + S.indice + !!S.feedback;

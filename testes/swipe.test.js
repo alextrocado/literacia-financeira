@@ -242,3 +242,9 @@ test('a penalização por atraso vem do conteúdo (editável)', () => {
   const pen = e.movimentos.find((m) => m.tipo === 'penalizacao');
   assert.match(pen.nota, /15,00 €/);
 });
+
+test('totalArmadilhas conta as situações com armadilha do conteúdo', () => {
+  assert.equal(L.totalArmadilhas(C), 8);
+  const C2 = Object.assign({}, C, { situacoes: C.situacoes.slice(0, 4) });
+  assert.equal(L.totalArmadilhas(C2), C.situacoes.slice(0, 4).filter((s) => s.armadilha).length);
+});

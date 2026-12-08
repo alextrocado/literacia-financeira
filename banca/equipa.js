@@ -58,9 +58,9 @@
     return h('div', null,
       h('label', null, rotulo),
       h('div', { class: 'stepper' },
-        h('button', { type: 'button', class: 'botao', 'aria-label': 'Menos', onclick: menos, disabled: !podeMenos }, '−'),
+        h('button', { type: 'button', class: 'botao', 'aria-label': 'Menos', 'data-foco': rotulo + '|menos', onclick: menos, disabled: !podeMenos }, '−'),
         h('output', null, valorTexto),
-        h('button', { type: 'button', class: 'botao', 'aria-label': 'Mais', onclick: mais, disabled: !podeMais }, '+')));
+        h('button', { type: 'button', class: 'botao', 'aria-label': 'Mais', 'data-foco': rotulo + '|mais', onclick: mais, disabled: !podeMais }, '+')));
   }
 
   /* ---------- Passo: nome ---------- */
@@ -156,7 +156,7 @@
           stepper('Preço de venda de cada um', eur(pl.preco),
             function () { mudar(function (s) { s.plano.preco = LF.arred(s.plano.preco - 0.1); corrigirPlano(s); }); },
             function () { mudar(function (s) { s.plano.preco = LF.arred(s.plano.preco + 0.1); corrigirPlano(s); }); },
-            pl.preco > LF.arred(p.sugerido * 0.5) + 0.001, pl.preco < LF.arred(p.sugerido * 2) - 0.001)),
+            pl.preco > L.limitesPreco(p).min + 0.001, pl.preco < L.limitesPreco(p).max - 0.001)),
         h('div', { class: 'linha-flex', style: 'margin-top:12px' },
           h('button', { type: 'button', class: 'botao botao--pequeno', onclick: function () { mudar(function (s) { s.plano.quantidade = max; }); } }, 'Usar o máximo (' + max + ')')),
         h('p', { class: 'discreto', style: 'margin-top:12px' }, 'Dica: um preço muito alto afasta clientes. Um preço baixo vende mais, mas cada venda dá menos.')));
@@ -262,7 +262,7 @@
       if (msg) { erro.textContent = msg; erro.classList.remove('escondido'); input.select(); return; }
       mudar(function (s) { s.rondaAberta = r.id; s.escolhas = {}; });
     } },
-      h('h3', null, 'Ronda ' + prox.id + ' de 3'),
+      h('h3', null, 'Ronda ' + prox.id + ' de ' + C.rondas.length),
       h('label', { for: 'codigo' }, 'Escrevam o código que está no quadro'),
       input, erro,
       h('button', { type: 'submit', class: 'botao botao--banca botao--grande' }, 'Entrar na ronda')));
@@ -281,10 +281,13 @@
 
     if (r.id === 2) {
       var dan = Math.floor(j.stock / 4);
-      var info = h('div', { class: 'cartao pilha' },
-        h('p', null, 'Estragaram-se ', h('strong', null, dan + (dan === 1 ? ' produto' : ' produtos')), '.'),
-        j.plano.seguro ? h('p', { class: 'aviso-ok' }, '🛡️ Têm seguro! Vão receber ' + eur(dan * p.custo) + ' pelo material estragado.')
-          : h('p', { class: 'aviso-info' }, 'Não têm seguro: o material estragado é dinheiro perdido.'));
+      var info = dan > 0
+        ? h('div', { class: 'cartao pilha' },
+          h('p', null, 'Estragaram-se ', h('strong', null, dan + (dan === 1 ? ' produto' : ' produtos')), '.'),
+          j.plano.seguro ? h('p', { class: 'aviso-ok' }, '🛡️ Têm seguro! Vão receber ' + eur(dan * p.custo) + ' pelo material estragado.')
+            : h('p', { class: 'aviso-info' }, 'Não têm seguro: o material estragado é dinheiro perdido.'))
+        : h('div', { class: 'cartao pilha' },
+          h('p', null, j.stock === 0 ? 'Já não tinham produtos na banca, por isso o vento não estragou nada.' : 'Tinham tão poucos produtos que o vento não estragou nenhum.'));
       var maxRepor = Math.min(Math.floor(LF.arred(j.plano.fundo / p.custo) + 1e-9), Math.floor(LF.arred(j.caixa / p.custo) + 1e-9));
       if (j.plano.fundo > 0 && maxRepor > 0) {
         var repor = e.repor || 0;
@@ -305,14 +308,26 @@
         }))));
     }
 
-    box.append(h('div', { class: 'cartao pilha' },
-      h('h3', null, '🤔 Dilema'),
-      h('p', { style: 'font-size:1.1em' }, r.dilema.pergunta),
-      h('div', { class: 'opcoes-linha' }, r.dilema.opcoes.map(function (op) {
-        return escolha(op.texto, e.dilema === op.id, function () { mudar(function (s) { s.escolhas.dilema = op.id; }); });
-      }))));
+    /* Na ronda 2 o dilema é sobre os produtos com defeito: sem produtos, não há dilema. */
+    var comDefeito = r.id === 2 ? L.defeituososPrevistos(j, e.repor || 0, C) : null;
+    var semDilema = comDefeito === 0;
+    if (semDilema) {
+      box.append(h('div', { class: 'cartao pilha' },
+        h('h3', null, '🤔 Dilema'),
+        h('p', null, 'Não têm produtos com defeito, por isso nesta ronda não há dilema.')));
+    } else {
+      box.append(h('div', { class: 'cartao pilha' },
+        h('h3', null, '🤔 Dilema'),
+        h('p', { style: 'font-size:1.1em' }, r.dilema.pergunta),
+        comDefeito !== null && comDefeito < C.defeitos
+          ? h('p', { class: 'discreto' }, 'Como têm poucos produtos, na vossa banca ' + (comDefeito === 1 ? 'é só 1 produto.' : 'são só ' + comDefeito + ' produtos.'))
+          : null,
+        h('div', { class: 'opcoes-linha' }, r.dilema.opcoes.map(function (op) {
+          return escolha(op.texto, e.dilema === op.id, function () { mudar(function (s) { s.escolhas.dilema = op.id; }); });
+        }))));
+    }
 
-    var pronto = !!e.dilema && (!r.estrategias || !!e.estrategia);
+    var pronto = (semDilema || !!e.dilema) && (!r.estrategias || !!e.estrategia);
     box.append(h('button', { type: 'button', class: 'botao botao--banca botao--grande', disabled: !pronto, onclick: function () {
       mudar(function (s) {
         s.jogo = L.aplicarRonda(s.jogo, r, s.escolhas, C);
@@ -340,7 +355,7 @@
       h('h3', null, 'Resultado da ronda ' + r.id),
       nums,
       op ? h('p', { class: op.honesta ? 'aviso-ok' : 'aviso-info' }, op.feedback) : null,
-      j.stock === 0 ? h('p', { class: 'aviso-ok' }, 'Venderam tudo! 🎉') : null,
+      j.stock === 0 && hst.vendidas + (hst.defeituososVendidos || 0) > 0 ? h('p', { class: 'aviso-ok' }, 'Venderam tudo! 🎉') : null,
       h('button', { type: 'button', class: 'botao botao--banca botao--grande', onclick: function () {
         mudar(function (s) { s.ultimoResultado = null; if (ultima) s.passo = 'fecho'; });
       } }, ultima ? 'Fechar as contas →' : 'Continuar'));
@@ -428,6 +443,17 @@
 
   /* ---------- Render ---------- */
   var ultimoPasso = null;
+  function devolverFoco(foco) {
+    var el = null;
+    if (foco.charAt(0) === '#') el = document.getElementById(foco.slice(1));
+    else {
+      app.querySelectorAll('[data-foco]').forEach(function (x) { if (x.getAttribute('data-foco') === foco) el = x; });
+      /* No limite o botão fica desativado: passa o foco para o botão do lado. */
+      if (el && el.disabled) el = el.parentNode.querySelector('button:not([disabled])');
+    }
+    if (el) el.focus({ preventScroll: true });
+  }
+
   function render() {
     var passos = document.getElementById('passos');
     passos.replaceChildren.apply(passos, PASSOS.map(function (p) {
@@ -435,7 +461,11 @@
     }));
     var vistas = { nome: passoNome, planear: passoPlanear, previsao: passoPrevisao, feira: passoFeira, fecho: passoFecho, final: passoFinal };
     var scrollY = window.scrollY;
+    /* Guardar o controlo com foco (botões + e −, barras) para o devolver depois de redesenhar. */
+    var ativo = document.activeElement;
+    var foco = ativo && app.contains(ativo) ? (ativo.getAttribute('data-foco') || (ativo.id ? '#' + ativo.id : null)) : null;
     app.replaceChildren((vistas[S.passo] || passoNome)());
+    if (foco && S.passo === ultimoPasso) devolverFoco(foco);
     window.scrollTo(0, S.passo === ultimoPasso ? scrollY : 0);
     ultimoPasso = S.passo;
   }
