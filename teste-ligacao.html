@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Teste de ligação · Literacia Financeira</title>
+  <link rel="stylesheet" href="partilhado/estilo.css">
+  <style>
+    .teste { max-width: 640px; margin: 0 auto; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); }
+    .grande-n { font-size: 72px; font-weight: 800; line-height: 1; }
+    .estado-ligacao { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+    .estado-ligacao::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: #c9a227; }
+    .estado-ligacao.ligado::before { background: #2e7d32; }
+    .estado-ligacao.desligado::before { background: #c62828; }
+    .flash { animation: flash 0.9s ease-out; }
+    @keyframes flash { from { background: #ffe082; } to { background: transparent; } }
+    .registo { font-size: 15px; color: #555; min-height: 3em; }
+  </style>
+</head>
+<body>
+  <main class="teste contentor" id="app">
+    <h1>📶 Teste de ligação</h1>
+    <p>Abra esta página no iPad do professor e em 2 ou 3 iPads de alunos, <strong>na rede da escola</strong>. Se todos aparecerem e o sinal chegar, o direto vai funcionar na aula.</p>
+    <div class="cartao pilha centro" id="painel">
+      <div><span class="estado-ligacao" id="estado">A ligar…</span></div>
+      <div><div class="grande-n" id="n">–</div><div>dispositivos ligados a este teste</div></div>
+      <button type="button" class="botao botao--primario botao--grande" id="sinal" disabled>Enviar sinal aos outros</button>
+      <p class="registo" id="registo" aria-live="polite"></p>
+    </div>
+    <p class="discreto">Este teste não guarda nada e não envia dados pessoais.</p>
+  </main>
+
+  <script src="partilhado/util.js"></script>
+  <script src="partilhado/vendor/supabase.js"></script>
+  <script src="partilhado/direto-config.js"></script>
+  <script src="partilhado/direto.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var D = LF.direto;
+    var estado = document.getElementById('estado');
+    var registo = document.getElementById('registo');
+    var botao = document.getElementById('sinal');
+    var t = D.transporte(window.LF_DIRETO_CONFIG || {});
+    if (!t.configurado) {
+      estado.textContent = 'Falta configurar o serviço em direto (partilhado/direto-config.js).';
+      estado.className = 'estado-ligacao desligado';
+      return;
+    }
+    var id = D.idAleatorio();
+    var nomes = { 'ligado': 'Ligado', 'a-ligar': 'A ligar…', 'desligado': 'Sem ligação' };
+    var canal = t.canal('lf-teste-ligacao', id);
+    canal.aoEstado(function (e) {
+      estado.textContent = nomes[e] || e;
+      estado.className = 'estado-ligacao ' + e;
+      botao.disabled = e !== 'ligado';
+    });
+    canal.aoPresenca(function (ids) { document.getElementById('n').textContent = String(ids.length); });
+    canal.aoReceber(function (m) {
+      if (!m) return;
+      if (m.t === 'sinal') {
+        var p = document.getElementById('painel');
+        p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash');
+        registo.textContent = 'Chegou um sinal de outro dispositivo.';
+        canal.enviar({ t: 'eco', para: m.de, em: m.em });
+      } else if (m.t === 'eco' && m.para === id) {
+        registo.textContent = 'O sinal chegou a outro dispositivo e voltou em ' + (Date.now() - m.em) + ' ms.';
+      }
+    });
+    botao.addEventListener('click', function () {
+      registo.textContent = 'Sinal enviado…';
+      canal.enviar({ t: 'sinal', de: id, em: Date.now() });
+    });
+  })();
+  </script>
+</body>
+</html>

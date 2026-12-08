@@ -22,6 +22,15 @@
     ctx.guardarSemRender = function (fn) { fn(S); guardar(); };
     ctx.estado = function () { return S; };
 
+    /* Aula em direto (QR + iPads dos alunos), se a página carregou aula-mesa.js. */
+    if (opts.aula && root.LF.aulaMesa) {
+      ctx.aula = root.LF.aulaMesa({ atividade: opts.aula.atividade, fases: opts.fases, codigos: opts.aula.codigos, pergunta: opts.aula.pergunta });
+      var rodape = document.querySelector('.mesa-rodape');
+      var notasBotao = document.getElementById('notas');
+      if (rodape && notasBotao) notasBotao.parentNode.insertBefore(ctx.aula.rodape(), notasBotao);
+      ctx.novaAula = function () { if (ctx.aula.novaAula()) { store.reset(); root.location.reload(); } };
+    }
+
     function irPara(i) {
       if (i < 0 || i >= opts.fases.length) return;
       ctx.mudar(function (s) { s.fase = i; });
@@ -40,6 +49,8 @@
         relogio.repor((f.minutos || 0) * 60);
         atualizarBotaoRelogio();
         faseRenderizada = S.fase;
+        fecharNotas();
+        if (ctx.aula) ctx.aula.irParaFase(S.fase);
       }
       ctx.espaco = null;
       var conteudo = opts.render(f, S, ctx);
@@ -59,7 +70,41 @@
     function alternarNotas() {
       var on = document.body.classList.toggle('ver-notas');
       botaoNotas.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) { var n = palco.querySelector('.notas-professor'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
+    function fecharNotas() {
+      document.body.classList.remove('ver-notas');
+      if (botaoNotas) botaoNotas.setAttribute('aria-pressed', 'false');
+    }
+
+    /* Deslizar o dedo no palco muda de fase (iPad sem teclado). */
+    var toque = null;
+    palco.addEventListener('touchstart', function (ev) {
+      if (ev.touches.length !== 1) { toque = null; return; }
+      var t = ev.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.closest('.sem-deslizar'))) { toque = null; return; }
+      toque = { x: ev.touches[0].clientX, y: ev.touches[0].clientY, em: Date.now() };
+    }, { passive: true });
+    palco.addEventListener('touchend', function (ev) {
+      if (!toque) return;
+      var dx = ev.changedTouches[0].clientX - toque.x, dy = ev.changedTouches[0].clientY - toque.y;
+      var rapido = Date.now() - toque.em < 600;
+      toque = null;
+      if (rapido && Math.abs(dx) > 120 && Math.abs(dx) > 2.5 * Math.abs(dy)) irPara(S.fase + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    /* O iPad do professor não adormece durante a aula. */
+    var bloqueio = null;
+    function manterAcordado() {
+      if (!root.navigator.wakeLock || document.visibilityState !== 'visible' || bloqueio) return;
+      root.navigator.wakeLock.request('screen').then(function (b) {
+        bloqueio = b;
+        b.addEventListener('release', function () { bloqueio = null; });
+      }).catch(function () { /* sem permissão: ignora */ });
+    }
+    document.addEventListener('visibilitychange', manterAcordado);
+    document.addEventListener('pointerdown', manterAcordado);
+    manterAcordado();
 
     document.addEventListener('keydown', function (ev) {
       var t = ev.target;

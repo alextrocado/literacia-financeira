@@ -210,3 +210,30 @@ test('o aluno guarda e recupera o seu estado', async () => {
   assert.equal(a2.estado().equipa, 4);
   assert.equal(a2.libertado('GELO'), true);
 });
+
+test('a mesa pode abrir uma pergunta rápida que chega aos alunos', async () => {
+  const { mesa, aluno } = await montar();
+  const a = aluno('a1');
+  a.entrar('A', 1);
+  await mesa.libertar('gancho', [], { id: 'gancho', texto: 'Carregavas?', opcoes: [{ id: 'sim', texto: 'Sim' }] });
+  await espera();
+  assert.equal(a.pergunta().id, 'gancho');
+  await mesa.libertar('m1', ['GELO']);
+  await espera();
+  assert.equal(a.pergunta(), null);
+});
+
+test('sem impressão no endereço, o aluno fixa a primeira mesa e ignora outra', async () => {
+  const s = await montar();
+  const a = s.aluno('a1', { impressao: null });
+  a.entrar('A', 1);
+  await s.mesa.libertar('m1', ['GELO']);
+  await espera();
+  assert.equal(a.libertado('GELO'), true);
+  const falsa = await D.assinatura.gerar();
+  const pubFalsa = await D.assinatura.exportarPublica(falsa.publica);
+  const corpo = { t: 'fim', s: 'KTRM', d: {}, n: Date.now() * 2 };
+  s.tf.canal('lf-swipe-KTRM', 'intruso').enviar(Object.assign({}, corpo, { pub: pubFalsa, assin: await D.assinatura.assinar(falsa.privada, corpo) }));
+  await espera();
+  assert.equal(a.terminada(), false);
+});

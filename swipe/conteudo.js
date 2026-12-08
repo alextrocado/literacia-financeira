@@ -248,12 +248,14 @@
 
     /* Fases da mesa do professor (minutos aproximados) */
     fases: [
-      { id: 'gancho', titulo: 'Gancho', minutos: 6,
-        notas: 'Mostra o SMS. Pergunta: "Quem carregava no link?" (mãos no ar). Pede a dois alunos que expliquem o voto e só depois revela as pistas. Não digas ainda que vai haver mais armadilhas.' },
+      { id: 'entrar', titulo: 'Entrar', minutos: 4,
+        notas: 'Os alunos sentam-se em equipas de 3 ou 4 (o número da mesa é o número da equipa). Cada um lê o QR com a câmara do iPad, fica com uma alcunha, escolhe a equipa e responde a 5 perguntas rápidas (pré-teste). Avança quando quase todos tiverem entrado: quem chegar atrasado lê o QR no botão ▦ do rodapé.' },
+      { id: 'gancho', titulo: 'Gancho', minutos: 5,
+        notas: 'Mostra o SMS. Cada aluno vota no iPad: carregava no link? Pede a dois alunos que expliquem o voto, revela as respostas e só depois as pistas. Não digas ainda que vai haver mais armadilhas.' },
       { id: 'personagem', titulo: 'A personagem', minutos: 2,
-        notas: 'Apresenta a personagem e a meta: 250 € no mealheiro até junho para o festival. As equipas abrem o ecrã de equipa e escolhem um nome.' },
+        notas: 'Apresenta a personagem e a meta: 250 € no mealheiro até junho para o festival. Cada aluno joga no seu iPad, mas a equipa discute cada decisão antes de tocar.' },
       { id: 'm1', titulo: 'Janeiro', minutos: 10, mes: 1,
-        notas: 'Mostra o código. Circula. Não ajudes a decidir; pergunta "porquê?". Lembra: no fim de cada mês têm de abrir o extrato.' },
+        notas: 'Ao entrares nesta fase, o mês abre sozinho nos iPads (o código no ecrã é só para quem ficar sem rede). Circula. Não ajudes a decidir; pergunta "porquê?". Lembra: no fim de cada mês têm de abrir o extrato.' },
       { id: 'm2', titulo: 'Fevereiro', minutos: 10, mes: 2,
         notas: 'Observa quem investe na cripto e quem aceita a StreamMax. No extrato há uma comissão de manutenção: pergunta se a encontraram.' },
       { id: 'm3', titulo: 'Março', minutos: 10, mes: 3,
@@ -261,15 +263,36 @@
       { id: 'm4', titulo: 'Abril', minutos: 10, mes: 4,
         notas: 'Última ronda. No fim, cada equipa vê o ecrã final com 2 números grandes.' },
       { id: 'resultados', titulo: 'Resultados', minutos: 4,
-        notas: 'Cada equipa dita "perdido sem dar conta" e "armadilhas evitadas". Não há classificação por dinheiro.' },
+        notas: 'As médias por equipa aparecem sozinhas. Não há classificação por dinheiro: comenta o "perdido sem dar conta". Se o direto falhar, usa a tabela e cada equipa dita os seus números.' },
       { id: 'revelacao', titulo: 'Revelação', minutos: 10,
-        notas: 'Para cada armadilha: primeiro a turma adivinha quantas equipas caíram (mãos no ar); depois uma equipa que a evitou explica a pista. Só então mostras o cartão.' },
-      { id: 'contra', titulo: 'Contra-ataque', minutos: 23,
-        notas: 'Cada equipa escolhe uma armadilha e faz um alerta para os alunos dos 5.º e 6.º anos (modelo A4 do kit). Pode ser um guião de vídeo de 30 s. Combinem onde vão afixar ou apresentar.' },
+        notas: 'Para cada armadilha: primeiro a turma adivinha quantos caíram; depois toca em "Revelar respostas" para ver as escolhas reais (a verde, as que a evitaram). Um aluno que a evitou explica a pista. Só então mostras o cartão.' },
+      { id: 'contra', titulo: 'Contra-ataque', minutos: 20,
+        notas: 'A equipa escolhe uma armadilha e discute o alerta para os alunos dos 5.º e 6.º anos; cada aluno escreve-o no iPad. Os alertas chegam tapados: toca em "Ver" (aparece também no projetor) e em "Mostrar no mural" para os projetar. Lê alguns em voz alta.' },
       { id: 'saida', titulo: 'Bilhete de saída', minutos: 5,
-        notas: 'Distribui o pós-teste (kit). Recolhe os alertas.' },
+        notas: 'Os iPads mostram as mesmas 5 perguntas do início. A tabela compara as respostas certas antes e depois.' },
       { id: 'fim', titulo: 'Fim', minutos: 0,
-        notas: 'Antes da próxima turma, carrega em "Apagar resultados". As equipas carregam em "Recomeçar" no seu ecrã.' },
+        notas: 'Para a turma seguinte toca em "Nova aula": aparece um QR novo e os resultados desta aula são apagados deste iPad.' },
+    ],
+  };
+
+  /* Pré/pós-teste (as mesmas 5 perguntas no início e no fim). certa = índice da opção correta. */
+  conteudo.teste = [
+    { q: 'Recebes um SMS: "a sua encomenda aguarda pagamento de 1,99 € de taxas. Pague aqui:" e um link. O que fazes?', o: ['Pago, é pouco dinheiro', 'Carrego no link só para ver', 'Não carrego. Verifico no site oficial da transportadora, escrevendo eu o endereço', 'Respondo à mensagem com os meus dados'], certa: 2, tema: 'SMS falso' },
+    { q: 'Porque é que muitos jogos vendem moedas virtuais em vez de mostrarem os preços em euros?', o: ['Porque fica mais barato para o jogador', 'Porque esconde o preço real e os pacotes deixam moedas a sobrar', 'Porque a lei obriga', 'Porque os jogos não aceitam euros'], certa: 1, tema: 'Moeda virtual' },
+    { q: 'Recebes 70 € por mês e pagas uma prestação de 35 € por mês. Qual é a tua taxa de esforço?', o: ['35%', '50%', '70%', '2%'], certa: 1, tema: 'Taxa de esforço' },
+    { q: 'Um influencer promete "10% por semana, GARANTIDO". O que significa isto?', o: ['É um ótimo investimento', 'É sinal de burla: rendimento alto significa risco alto e ninguém o pode garantir', 'Os bancos oferecem o mesmo', 'É seguro, porque ele tem muitos seguidores'], certa: 1, tema: '"Rendimento garantido"' },
+    { q: 'Oferecem-te 200 € para receberes uma transferência na tua conta e a reenviares para outra. O que é isto?', o: ['Um trabalho legal e fácil', 'Um crime: ser "mula de dinheiro" (branqueamento de capitais)', 'Um favor sem riscos', 'Um empréstimo'], certa: 1, tema: 'Mula de dinheiro' },
+  ];
+
+  /* Produto final: alerta para os alunos do 5.º e 6.º anos, escrito no iPad. */
+  conteudo.alerta = {
+    titulo: '🛡️ Alerta para o 5.º ano',
+    ajuda: 'Escolham uma armadilha na equipa. Escreve o alerta com palavras que um aluno de 10 anos perceba.',
+    campos: [
+      { id: 'titulo', rotulo: 'Título que chame a atenção (a armadilha)', prefixo: '🎣 ', max: 80 },
+      { id: 'pistas', rotulo: 'Como se reconhece (2 ou 3 pistas)', prefixo: '🔍 ', linhas: 3, max: 220 },
+      { id: 'fazer', rotulo: 'O que fazer e a quem pedir ajuda', prefixo: '✅ ', linhas: 2, max: 160 },
+      { id: 'frase', rotulo: 'Frase-chave fácil de lembrar', prefixo: '💬 ', max: 80 },
     ],
   };
 

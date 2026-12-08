@@ -11,12 +11,33 @@
   var relogioVoto = h('span', { class: 'temporizador', 'aria-label': 'Tempo de votação' });
   var voto = LF.temporizador(relogioVoto, 30);
 
+  function direto(ctx) { return !!(ctx.aula && ctx.aula.ativa); }
+
+  /* Quantos alunos já chegaram a este mês (pelo resumo que cada iPad envia). */
+  function progressoMes(ctx, n) {
+    var el = h('p', { class: 'discreto-mesa' });
+    return ctx.aula.vivo(el, function () {
+      var al = ctx.aula.alunos();
+      var ca = al.filter(function (a) { return (a.resumo.mes || 0) >= n; }).length;
+      var acabaram = al.filter(function (a) { return (a.resumo.mesFechado || 0) >= n; }).length;
+      el.textContent = ca + ' de ' + al.length + ' alunos já abriram este mês · ' + acabaram + ' já fecharam o extrato';
+    });
+  }
+
   function enderecoEquipa() {
     var url = location.href.replace(/mesa\.html.*$/, 'equipa.html');
     return url.indexOf('file:') === 0 ? 'Abram o ficheiro swipe/equipa.html' : url.replace(/^https?:\/\//, '');
   }
 
   function escapar(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var OPCOES_GANCHO = [{ id: 'sim', texto: '✋ Sim, carregava' }, { id: 'nao', texto: '✊ Não carregava', certa: true }];
+
+  /* ---------- Entrar ---------- */
+  function entrar(S, ctx) {
+    return h('div', null, h('h1', null, '📱 Swipe · entrem na aula'),
+      ctx.aula ? ctx.aula.entrada() : h('p', null, 'Abram ' + enderecoEquipa()));
+  }
 
   /* ---------- Gancho ---------- */
   function gancho(S, ctx) {
@@ -43,7 +64,9 @@
               h('p', { style: 'margin-top:20px' }, 'Hoje vão viver 4 meses no telemóvel de um jovem de 15 anos. Há mais destas pelo caminho…'))
           : h('div', null,
               h('h1', null, 'Chegou esta mensagem. Carregavas no link?'),
-              h('p', { class: 'discreto-mesa' }, 'Mãos no ar: ✋ sim, carregava · ✊ não carregava'),
+              direto(ctx)
+                ? ctx.aula.painel('gancho', OPCOES_GANCHO, { titulo: 'Votem no iPad' })
+                : h('p', { class: 'discreto-mesa' }, 'Mãos no ar: ✋ sim, carregava · ✊ não carregava'),
               h('div', { class: 'voto' },
                 h('button', { type: 'button', class: 'botao botao--grande', onclick: function () { voto.repor(30); voto.iniciar(); } }, '🗳️ Votação (30 s)'),
                 relogioVoto),
@@ -66,8 +89,17 @@
   }
 
   /* ---------- Meses ---------- */
-  function mes(f) {
+  function mes(f, ctx) {
     var m = C.meses.filter(function (x) { return x.n === f.mes; })[0];
+    if (direto(ctx)) {
+      return h('div', { class: 'mesa-centro' },
+        h('p', { class: 'discreto-mesa' }, 'Mês ' + m.n + ' de ' + C.meses.length),
+        h('h1', null, '📅 ' + m.nome),
+        h('p', { style: 'margin-top:16px' }, m.nome + ' já abriu nos vossos iPads.'),
+        h('p', null, 'Abram cada notificação, discutam em equipa e decidam. No fim, leiam o extrato! 🏦'),
+        progressoMes(ctx, m.n),
+        h('p', { class: 'discreto-mesa' }, 'Sem rede? Código do mês: ', h('strong', null, m.codigo)));
+    }
     return h('div', { class: 'mesa-centro' },
       h('p', { class: 'discreto-mesa' }, 'Mês ' + m.n + ' de ' + C.meses.length),
       h('h1', null, '📅 ' + m.nome),
@@ -78,6 +110,14 @@
 
   /* ---------- Resultados ---------- */
   function resultados(S, ctx) {
+    if (direto(ctx)) {
+      return h('div', null,
+        h('h1', null, '📊 Resultados da turma'),
+        h('div', { class: 'resultados-grelha' },
+          ctx.aula.medias('perdido', '💸 Perdido sem dar conta (média)', eur),
+          ctx.aula.medias('evitadas', '🛡️ Armadilhas evitadas (média, de ' + L.totalArmadilhas(C) + ')')),
+        h('p', { class: 'discreto-mesa' }, 'Médias de quem já fechou abril. Não há classificação por dinheiro.'));
+    }
     return h('div', null,
       h('h1', null, '📊 Resultados da turma'),
       LF.tabelaEquipas(ctx, [
@@ -109,9 +149,15 @@
       return h('div', { class: 'palpite' }, cabeca,
         h('h1', null, c.titulo),
         h('div', { class: 'lembrete' }, h('strong', null, APPS[s.app] + ' · ' + s.remetente), h('br'), s.texto.split('\n')[0].replace(/~~/g, '')),
-        h('div', { class: 'perguntas-palpite' },
-          h('div', null, '✋ Quantas equipas caíram?'),
-          h('div', null, '🗣️ Quem a evitou explica a pista')),
+        direto(ctx)
+          ? h('div', null,
+              h('div', { class: 'perguntas-palpite' },
+                h('div', null, '🤔 Quantos de vocês caíram?'),
+                h('div', null, '🗣️ Quem a evitou explica a pista')),
+              ctx.aula.painel(s.id, s.opcoes.map(function (o) { return { id: o.id, texto: o.texto, certa: !!o.evita }; }), { titulo: 'O que a turma escolheu' }))
+          : h('div', { class: 'perguntas-palpite' },
+              h('div', null, '✋ Quantas equipas caíram?'),
+              h('div', null, '🗣️ Quem a evitou explica a pista')),
         h('div', { class: 'navegar' },
           h('button', { type: 'button', class: 'botao botao-claro', onclick: anterior, disabled: i === 0 }, '← Anterior'),
           h('button', { type: 'button', class: 'botao botao--swipe botao--grande', onclick: mostrar }, 'Mostrar o cartão')));
@@ -129,7 +175,13 @@
   }
 
   /* ---------- Contra-ataque, saída, fim ---------- */
-  function contra() {
+  function contra(S, ctx) {
+    if (direto(ctx)) {
+      return h('div', null,
+        h('h1', null, '🛡️ Contra-ataque'),
+        h('p', null, 'A equipa escolhe uma armadilha e discute o alerta para os alunos do 5.º e 6.º anos. Cada um escreve-o no iPad: título, 2 ou 3 pistas, o que fazer e uma frase-chave.'),
+        ctx.aula.mural('Mural de alertas'));
+    }
     return h('div', { class: 'mesa-centro' },
       h('h1', null, '🛡️ Contra-ataque'),
       h('p', null, 'Cada equipa escolhe uma armadilha e cria um alerta para os alunos do 5.º e 6.º anos.'),
@@ -142,7 +194,13 @@
       h('div', { class: 'armadilhas' }, C.revelacao.map(function (c) { return h('div', null, c.titulo); })));
   }
 
-  function saida() {
+  function saida(S, ctx) {
+    if (direto(ctx)) {
+      return h('div', null,
+        h('h1', null, '🎟️ Bilhete de saída'),
+        h('p', null, 'Respondam no iPad às mesmas 5 perguntas do início. Não conta para nota.'),
+        ctx.aula.teste(C.teste));
+    }
     return h('div', { class: 'mesa-centro', style: 'padding-top:24px' },
       h('div', { style: 'font-size:2.4em' }, '🎟️'),
       h('h1', null, 'Bilhete de saída'),
@@ -155,23 +213,40 @@
       h('div', { style: 'font-size:3em' }, '📱✨'),
       h('h1', null, 'Antes de deslizar, pensa.'),
       h('p', null, 'Urgência, "grátis", "garantido" e dinheiro fácil: agora já conheces os truques.'),
-      h('button', { type: 'button', class: 'botao botao--pequeno botao-claro', style: 'margin-top:48px', onclick: ctx.reiniciar }, 'Apagar resultados (nova turma)'));
+      ctx.aula && ctx.aula.ativa
+        ? h('div', { class: 'linha-flex', style: 'justify-content:center;margin-top:48px' },
+            h('button', { type: 'button', class: 'botao botao--pequeno botao-claro', onclick: ctx.aula.terminar }, 'Terminar a sessão'),
+            h('button', { type: 'button', class: 'botao botao--pequeno botao-claro', onclick: ctx.novaAula }, 'Nova aula (QR novo)'))
+        : h('button', { type: 'button', class: 'botao botao--pequeno botao-claro', style: 'margin-top:48px', onclick: ctx.reiniciar }, 'Apagar resultados (nova turma)'));
   }
 
   LF.criarMesa({
     chave: 'lf-swipe-mesa',
     fases: C.fases,
+    aula: {
+      atividade: 'swipe',
+      codigos: function (f) {
+        if (f.mes) return [C.meses.filter(function (m) { return m.n === f.mes; })[0].codigo];
+        if (f.id === 'contra') return ['#texto'];
+        if (f.id === 'saida') return ['#pos'];
+        return [];
+      },
+      pergunta: function (f) {
+        return f.id === 'gancho' ? { id: 'gancho', texto: 'Chegou um SMS a pedir 1,99 € de taxas, com um link. Carregavas no link?', opcoes: OPCOES_GANCHO } : null;
+      },
+    },
     estadoExtra: { ganchoRevelado: false, cartaoRevelacao: 0, palpiteMostrado: false, equipas: [{ nome: 'Equipa 1', perdido: 0, evitadas: 0 }] },
     render: function (f, S, ctx) {
       if (f.id !== 'gancho') voto.pausar();
       switch (f.id) {
+        case 'entrar': return entrar(S, ctx);
         case 'gancho': return gancho(S, ctx);
         case 'personagem': return personagem();
-        case 'm1': case 'm2': case 'm3': case 'm4': return mes(f);
+        case 'm1': case 'm2': case 'm3': case 'm4': return mes(f, ctx);
         case 'resultados': return resultados(S, ctx);
         case 'revelacao': return revelacao(S, ctx);
-        case 'contra': return contra();
-        case 'saida': return saida();
+        case 'contra': return contra(S, ctx);
+        case 'saida': return saida(S, ctx);
         default: return fim(S, ctx);
       }
     },

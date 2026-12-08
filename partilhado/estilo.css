@@ -129,7 +129,7 @@ tr.total td { font-weight: 800; border-top: 2px solid var(--tinta); border-botto
 @keyframes piscar { 50% { opacity: .3; } }
 .notas-professor { display: none; margin-top: 24px; background: #fff8e1; color: var(--tinta); border-radius: var(--raio); padding: 16px 20px; font-size: 18px; border-left: 8px solid var(--ouro); }
 body.ver-notas .notas-professor { display: block; }
-.notas-professor::before { content: "Notas do professor (só tu vês isto se não estiver projetado)"; display: block; font-weight: 800; margin-bottom: 6px; }
+.notas-professor::before { content: "📝 Notas do professor · atenção: se o iPad estiver a ser projetado, a turma também vê isto"; display: block; font-weight: 800; margin-bottom: 6px; }
 
 /* Barra de fases */
 .fases { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -148,6 +148,78 @@ body.ver-notas .notas-professor { display: block; }
 .zona-totais .cartao { padding: 12px 16px; font-size: 20px; }
 .total-destaque { font-size: 2em !important; }
 @media (max-width: 900px) { .resultados-grelha { grid-template-columns: 1fr; } }
+
+/* ---------- iPad (toque) ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body { overscroll-behavior: none; }
+button, a, input, select, textarea, label { touch-action: manipulation; }
+input, select, textarea { font-size: max(16px, 1em); }
+.modo-mesa { min-height: 100dvh; }
+.mesa-palco { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.mesa-rodape { padding: 10px max(24px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
+.mesa-rodape .botao { min-height: 56px; min-width: 56px; font-size: 20px; }
+.mesa-rodape > span { display: inline-flex; gap: 10px; align-items: center; }
+.fases button { min-height: 40px; padding: 6px 12px; }
+.rodape-aula { display: inline-flex; gap: 10px; align-items: center; }
+.rodape-alunos { font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (hover: none) { .botao:hover, .cartao--escolha:hover { transform: none; } }
+
+/* Entrada na aula (QR) */
+.entrada { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: start; }
+.entrada-qr { text-align: center; }
+.qr-caixa { margin: 0 auto; max-width: 100%; }
+.qr svg { width: 100%; height: auto; display: block; border-radius: 12px; background: #fff; }
+.entrada-url { font-size: 20px; margin-top: 10px; word-break: break-all; opacity: .9; }
+.entrada-codigo { font-size: 26px; margin-top: 4px; }
+.entrada-codigo strong { color: var(--ouro); letter-spacing: .12em; }
+.entrada-contador { font: 800 1.4em var(--letra-titulo); margin-bottom: 12px; }
+.entrada-equipas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.entrada-equipa { background: rgba(255,255,255,.08); border-radius: var(--raio); padding: 10px 14px; font-size: 20px; }
+.entrada-equipa strong { display: block; margin-bottom: 6px; }
+.chip { display: inline-block; background: rgba(255,255,255,.16); border-radius: 999px; padding: 2px 10px; margin: 0 6px 6px 0; font-size: 17px; }
+.chip--off { opacity: .45; text-decoration: line-through; }
+@media (max-width: 900px) { .entrada { grid-template-columns: 1fr; } }
+.qr-ecra { position: fixed; inset: 0; background: rgba(10,16,30,.94); display: flex; align-items: center; justify-content: center; z-index: 50; color: #fff; text-align: center; }
+.qr-ecra-caixa { padding: 24px; }
+
+/* Painéis em direto */
+.painel-direto { font-size: 22px; }
+.painel-titulo { font-weight: 800; margin-bottom: 6px; }
+.painel-info { color: var(--tinta-suave); font-size: 18px; margin-bottom: 10px; }
+.barra-linha { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 110px; gap: 12px; align-items: center; margin: 8px 0; }
+.barra-rotulo { font-size: 19px; line-height: 1.2; }
+.barra-fundo { background: #eef0f4; border-radius: 999px; height: 26px; overflow: hidden; }
+.barra { background: var(--tinta); height: 100%; border-radius: 999px; transition: width .5s ease; }
+.barra-certa .barra { background: var(--verde); }
+.barra-n { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; font-size: 19px; }
+.painel-revelar { margin-top: 8px; }
+.discreto-mesa { opacity: .75; font-size: .8em; }
+
+/* Mural */
+.mural-grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.mural-nota { background: #fff8c5; color: var(--tinta); border-radius: 10px; padding: 14px 16px; font-size: 21px; box-shadow: var(--sombra); }
+.mural-tapado > div:first-child { color: #b8ad6a; letter-spacing: .1em; }
+.mural-autor { font-size: 15px; color: var(--tinta-suave); margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mural-autor .botao { min-height: 40px; color: var(--tinta); border-color: var(--tinta); }
+.mural-espera { margin-top: 24px; }
+
+/* Ecrã do aluno (iPad) */
+.aula-barra { position: sticky; top: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; padding-top: max(8px, env(safe-area-inset-top)); background: var(--tinta); color: #fff; font-size: 15px; }
+.ligacao { display: inline-flex; align-items: center; gap: 6px; }
+.ligacao::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: #c9a227; }
+.ligacao.ligado::before { background: #3bb273; }
+.ligacao.desligado::before { background: #e0453a; }
+.aula-ecra { max-width: 720px; margin: 0 auto; padding: 20px 18px calc(32px + env(safe-area-inset-bottom)); }
+.aula-ecra .cartao { padding: 20px; }
+.grelha-equipas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.grelha-equipas .botao { min-height: 64px; font-size: 1.3em; border-radius: var(--raio); }
+.grelha-equipas .botao[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.alcunha-grande { font: 800 1.8em var(--letra-titulo); }
+.opcoes-aluno { display: grid; gap: 10px; }
+.opcoes-aluno .cartao--escolha { padding: 16px 18px; }
+.espera { text-align: center; padding: 40px 10px; }
+.espera .emoji-grande { font-size: 64px; }
+.sobreposicao { position: fixed; inset: 0; z-index: 30; background: var(--papel); color: var(--tinta); overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 44px; font-size: 18px; }
 
 /* Rodapé de licença */
 .rodape-licenca { font-size: 13px; color: var(--tinta-suave); text-align: center; padding: var(--esp-5) var(--esp-4); }

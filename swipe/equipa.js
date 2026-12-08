@@ -20,11 +20,22 @@
     indice: 0, aberta: false, feedback: null, pergunta: null, transferencia: 0,
     investigadas: [],
   };
-  var store = LF.criarEstado('lf-swipe-equipa', inicial);
+  /* Aula em direto (aluno.html com QR): cada aluno no seu iPad. Sem ela, funciona como ecrã de equipa. */
+  var A = LF.aulaAluno && LF.aulaAluno.ativa ? LF.aulaAluno : null;
+  var store = LF.criarEstado(A ? A.chave('lf-swipe-equipa') : 'lf-swipe-equipa', inicial);
   var S = store.get();
   var tel = document.getElementById('telemovel');
 
-  function guardar() { store.set(S); }
+  var ultimoResumo = null;
+  function enviarResumo() {
+    if (!A) return;
+    var j = S.jogo;
+    var r = { conta: j.conta, mealheiro: j.mealheiro, perdido: j.perdido, divida: j.divida, escudo: j.escudo,
+      evitadas: L.armadilhasEvitadas(j, C), mes: j.mes, mesFechado: S.mesFechado || 0 };
+    var t = JSON.stringify(r);
+    if (t !== ultimoResumo) { ultimoResumo = t; A.resumo(r); }
+  }
+  function guardar() { store.set(S); enviarResumo(); }
   function mudar(fn) { fn(S); guardar(); render(); }
   function mesInfo(n) { return C.meses.filter(function (m) { return m.n === n; })[0]; }
   function sitsMes() { return L.situacoesDoMes(S.jogo, S.jogo.mes, C); }
@@ -67,9 +78,31 @@
       h('button', { type: 'submit', class: 'botao botao--grande' }, 'Desbloquear'));
   }
 
+  function comecarMes(m) {
+    mudar(function (s) {
+      s.jogo = L.iniciarMes(s.jogo, m.n, C);
+      s.passo = 'inicioMes'; s.indice = 0; s.aberta = false; s.feedback = null; s.investigadas = [];
+      s.transferencia = 0;
+    });
+  }
+
   function ecraCodigo() {
     var feitos = S.jogo.mesesIniciados.length;
     var prox = mesInfo(feitos + 1);
+    /* Na aula em direto o mês abre quando o professor avança; o código só aparece sem rede. */
+    if (A && !A.semRede()) {
+      if (A.libertado(prox.codigo)) {
+        return h('div', { class: 'bloqueio' },
+          h('div', { class: 'hora' }, prox.nome),
+          h('p', null, S.nomeEquipa),
+          h('button', { type: 'button', class: 'botao botao--grande', onclick: function () { comecarMes(prox); } }, 'Começar ' + prox.nome));
+      }
+      return h('div', { class: 'bloqueio' },
+        h('div', { class: 'hora' }, prox.nome),
+        h('p', null, S.nomeEquipa),
+        h('p', null, '⏳ ' + prox.nome + ' começa quando o professor avançar.'),
+        h('p', { style: 'font-size:.9em;opacity:.8' }, feitos ? 'Enquanto esperam: o que fariam diferente no mês passado?' : 'Enquanto esperam: combinem na equipa como vão decidir.'));
+    }
     var erro = h('p', { class: 'aviso-erro escondido', role: 'alert', style: 'color:var(--erro)' });
     var input = h('input', { type: 'text', class: 'campo-codigo', id: 'codigo', autocomplete: 'off', maxlength: '12', 'aria-label': 'Código do mês' });
     setTimeout(function () { input.focus(); }, 0);
@@ -82,11 +115,7 @@
       else if (S.jogo.mesesIniciados.indexOf(m.n) !== -1) msg = 'Já jogaram ' + m.nome + '!';
       else if (m.n !== prox.n) msg = 'Ainda não é ' + m.nome + '. Esperem pelo professor.';
       if (msg) { erro.textContent = msg; erro.classList.remove('escondido'); input.select(); return; }
-      mudar(function (s) {
-        s.jogo = L.iniciarMes(s.jogo, m.n, C);
-        s.passo = 'inicioMes'; s.indice = 0; s.aberta = false; s.feedback = null; s.investigadas = [];
-        s.transferencia = 0;
-      });
+      comecarMes(m);
     } },
       h('div', { class: 'hora' }, prox.nome),
       h('p', null, S.nomeEquipa),
@@ -173,6 +202,7 @@
     mudar(function (st) {
       var antes = { conta: st.jogo.conta, mealheiro: st.jogo.mealheiro, escudo: st.jogo.escudo, divida: st.jogo.divida };
       st.jogo = L.escolher(st.jogo, s.id, o.id, C, { usarMealheiro: !!usarMealheiro });
+      if (A) A.responder(s.id, o.id);
       st.pergunta = null;
       st.feedback = { sitId: s.id, opcaoId: o.id, antes: antes };
     });
@@ -275,7 +305,7 @@
         h('div', { class: 'saldo-linha' }, h('span', null, 'Saldo final'), h('span', null, eur(j.conta)))),
       j.flags.bloqueada ? h('p', { class: 'aviso-erro' }, 'A tua conta está bloqueada pelas autoridades.') : null,
       h('button', { type: 'button', class: 'botao botao--swipe botao--grande', onclick: function () {
-        mudar(function (st) { st.passo = ultimo ? 'final' : 'codigo'; st.investigadas = []; });
+        mudar(function (st) { st.passo = ultimo ? 'final' : 'codigo'; st.investigadas = []; st.mesFechado = st.jogo.mes; });
       } }, ultimo ? 'Ver o resultado final' : 'Fechar o mês'));
   }
 
@@ -332,6 +362,7 @@
   }
 
   function render() {
+    if (A && S.passo === 'nome' && A.nomeEquipa()) { S.nomeEquipa = A.nomeEquipa(); S.passo = 'codigo'; guardar(); }
     normalizar();
     var vistas = { nome: ecraNome, codigo: ecraCodigo, inicioMes: ecraInicioMes, situacao: ecraSituacao, extrato: ecraExtrato, final: ecraFinal };
     var conteudo = (vistas[S.passo] || ecraNome)();
@@ -350,5 +381,10 @@
     store.reset(); S = store.get(); render();
   });
   if (!store.persistente) document.getElementById('aviso-memoria').textContent = 'Não fechem esta página: o progresso não fica guardado.';
+  if (A) {
+    A.aoMudar(render);
+    document.getElementById('recomecar').classList.add('escondido');
+  }
   render();
+  enviarResumo();
 })();

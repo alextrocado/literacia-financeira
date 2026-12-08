@@ -2,7 +2,9 @@
 <html lang="pt-PT">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>Swipe · Mesa do professor</title>
   <link rel="stylesheet" href="../partilhado/estilo.css">
   <link rel="stylesheet" href="mesa.css">
@@ -12,13 +14,13 @@
     <strong>📱 Swipe</strong>
     <nav class="fases" id="fases" aria-label="Fases da aula"></nav>
   </header>
-  <main class="mesa-palco" id="palco" aria-live="polite"></main>
+  <main class="mesa-palco" id="palco"></main>
   <footer class="mesa-rodape">
     <button class="botao botao--pequeno" id="anterior" type="button">← Anterior</button>
     <span><span class="temporizador" id="relogio">00:00</span>
       <button class="botao botao--pequeno" id="relogio-botao" type="button">▶ Iniciar</button></span>
     <span>
-      <button class="botao botao--pequeno" id="notas" type="button" aria-pressed="false">Notas (N)</button>
+      <button class="botao botao--pequeno" id="notas" type="button" aria-pressed="false">📝 Notas</button>
       <button class="botao botao--pequeno" id="seguinte" type="button">Seguinte →</button>
     </span>
   </footer>
@@ -26,6 +28,11 @@
   <script src="../partilhado/util.js"></script>
   <script src="conteudo.js"></script>
   <script src="logica.js"></script>
+  <script src="../partilhado/vendor/supabase.js"></script>
+  <script src="../partilhado/vendor/qrcode.js"></script>
+  <script src="../partilhado/direto-config.js"></script>
+  <script src="../partilhado/direto.js"></script>
+  <script src="../partilhado/aula-mesa.js"></script>
   <script src="../partilhado/mesa-base.js"></script>
   <script src="mesa.js"></script>
   <footer class="rodape-licenca">Conteúdos CC BY-SA 4.0 · Código MIT</footer>

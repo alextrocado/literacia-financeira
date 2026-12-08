@@ -1,0 +1,266 @@
+/* Aula em direto — lado da mesa (iPad do professor, projetado).
+ * LF.aulaMesa({ atividade, fases, codigos: function (fase) -> [códigos], pergunta: function (fase) -> pergunta|null })
+ * Cria (ou retoma) a sessão, gera o QR e devolve peças de interface que se atualizam sozinhas. */
+(function (root) {
+  'use strict';
+  var h = root.LF.h;
+  var D = root.LF.direto;
+  var VALIDADE_MS = 12 * 60 * 60 * 1000;
+
+  function ler(chave) { try { return JSON.parse(root.localStorage.getItem(chave)); } catch (e) { return null; } }
+  function gravar(chave, v) { try { root.localStorage.setItem(chave, JSON.stringify(v)); } catch (e) { /* sem espaço */ } }
+
+  function svgQR(texto) {
+    var qr = root.qrcode(0, 'M');
+    qr.addData(texto);
+    qr.make();
+    return qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  }
+
+  function escapar(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function aulaMesa(opts) {
+    var chave = 'lf-' + opts.atividade + '-aula';
+    var sessao = ler(chave);
+    if (!sessao || !sessao.codigo || !sessao.par || Date.now() - (sessao.criada || 0) > VALIDADE_MS) sessao = null;
+
+    var config = root.LF_DIRETO_CONFIG || {};
+    var transporte = D.transporte(config);
+    var aula = {
+      ativa: transporte.configurado,
+      codigo: sessao ? sessao.codigo : D.codigoSessao(),
+      mesa: null,
+      ligacao: 'a-ligar',
+      url: '',
+      urlCurta: '',
+    };
+    var vivos = [];          /* peças de interface que se redesenham quando chegam dados */
+    var revelados = {};      /* decisões cujo gráfico já foi revelado */
+
+    function atualizarVivos() {
+      vivos = vivos.filter(function (v) { return v.el.isConnected; });
+      vivos.forEach(function (v) { v.pintar(); });
+    }
+    function vivo(el, pintar) { vivos.push({ el: el, pintar: pintar }); pintar(); return el; }
+
+    var base = location.href.replace(/[?#].*$/, '').replace(/mesa\.html$/, 'aluno.html');
+    aula.urlCurta = base.replace(/^https?:\/\//, '');
+
+    aula.pronta = !aula.ativa ? Promise.resolve(aula) : (sessao
+      ? D.assinatura.importarPar(sessao.par)
+      : D.assinatura.gerar()
+    ).then(function (par) {
+      return Promise.all([D.assinatura.exportarPar(par), par]);
+    }).then(function (r) {
+      var parGuardado = r[0], par = r[1];
+      if (!sessao) {
+        sessao = { codigo: aula.codigo, par: parGuardado, criada: Date.now(), dados: null };
+        gravar(chave, sessao);
+      }
+      return D.assinatura.impressao(parGuardado.publica).then(function (imp) {
+        aula.url = base + '?s=' + aula.codigo + '&k=' + imp + (transporte.local ? '&direto=local' : '');
+        return D.criarMesa({
+          atividade: opts.atividade, codigo: aula.codigo, transporte: transporte, par: par,
+          guardado: sessao.dados,
+          guardar: function (d) { sessao.dados = d; gravar(chave, sessao); },
+        });
+      });
+    }).then(function (mesa) {
+      if (!mesa || !mesa.alunos) return aula;
+      aula.mesa = mesa;
+      mesa.aoMudar(atualizarVivos);
+      atualizarVivos();
+      return aula;
+    }).catch(function (e) {
+      aula.ativa = false;
+      aula.erro = String(e && e.message || e);
+      atualizarVivos();
+      return aula;
+    });
+
+    /* Liberta, de uma vez, os códigos de todas as fases até à atual (o professor pode saltar fases). */
+    aula.irParaFase = function (i) {
+      aula.pronta.then(function () {
+        if (!aula.mesa) return;
+        var codigos = [];
+        for (var k = 0; k <= i && k < opts.fases.length; k++) codigos = codigos.concat(opts.codigos ? opts.codigos(opts.fases[k]) || [] : []);
+        var f = opts.fases[i];
+        aula.mesa.libertar(f.id, codigos, opts.pergunta ? opts.pergunta(f) : null);
+      });
+    };
+
+    aula.alunos = function () { return aula.mesa ? aula.mesa.alunos() : []; };
+
+    aula.novaAula = function () {
+      if (!root.confirm('Começar uma aula nova? Aparece um QR novo e os resultados desta aula são apagados deste iPad.')) return;
+      if (aula.mesa) aula.mesa.terminar();
+      try { root.localStorage.removeItem(chave); } catch (e) { /* ignorar */ }
+      return true;
+    };
+
+    aula.terminar = function () {
+      if (!root.confirm('Terminar a sessão? Os iPads dos alunos deixam de receber fases.')) return;
+      if (aula.mesa) aula.mesa.terminar();
+    };
+
+    aula.vivo = vivo;
+
+    /* ---------- Peças de interface ---------- */
+
+    aula.qr = function (tamanho) {
+      var caixa = h('div', { class: 'qr-caixa', style: 'width:' + (tamanho || 320) + 'px' });
+      return vivo(caixa, function () {
+        if (!aula.ativa) {
+          caixa.replaceChildren(h('p', { class: 'aviso-info' }, aula.erro
+            ? 'O direto não está disponível (' + aula.erro + '). Os alunos usam os códigos no quadro.'
+            : 'O direto não está configurado. Os alunos abrem ' + aula.urlCurta.replace('aluno.html', 'equipa.html') + ' e usam os códigos no quadro.'));
+          return;
+        }
+        if (!aula.url) { caixa.replaceChildren(h('p', null, 'A preparar o QR…')); return; }
+        caixa.replaceChildren(h('div', { class: 'qr', html: svgQR(aula.url), role: 'img', 'aria-label': 'QR code para entrar na aula' }));
+      });
+    };
+
+    aula.entrada = function () {
+      var lista = h('div', { class: 'entrada-equipas' });
+      var contador = h('div', { class: 'entrada-contador' });
+      vivo(lista, function () {
+        var al = aula.alunos();
+        contador.textContent = al.length === 1 ? '1 aluno entrou' : al.length + ' alunos entraram';
+        var porEquipa = {};
+        al.forEach(function (a) { (porEquipa[a.equipa] = porEquipa[a.equipa] || []).push(a); });
+        lista.replaceChildren.apply(lista, Object.keys(porEquipa).sort(function (a, b) { return a - b; }).map(function (e) {
+          return h('div', { class: 'entrada-equipa' }, h('strong', null, 'Equipa ' + e),
+            porEquipa[e].map(function (a) { return h('span', { class: 'chip' + (a.ligado ? '' : ' chip--off') }, a.alcunha); }));
+        }));
+      });
+      return h('div', { class: 'entrada' },
+        h('div', { class: 'entrada-qr' }, aula.qr(360),
+          h('div', { class: 'entrada-url' }, aula.urlCurta),
+          aula.ativa ? h('div', { class: 'entrada-codigo' }, 'Código: ', h('strong', null, aula.codigo)) : null),
+        h('div', { class: 'entrada-lado' }, contador, lista));
+    };
+
+    /* Gráfico em direto de uma decisão. opcoes: [{ id, texto }]. Fica tapado até "Revelar". */
+    aula.painel = function (decisao, opcoes, o) {
+      o = o || {};
+      var corpo = h('div', { class: 'painel-corpo' });
+      var info = h('div', { class: 'painel-info' });
+      var botao = h('button', { type: 'button', class: 'botao botao--pequeno painel-revelar', onclick: function () {
+        revelados[decisao] = !revelados[decisao]; pintar();
+      } });
+      var el = h('div', { class: 'painel-direto cartao' },
+        o.titulo ? h('div', { class: 'painel-titulo' }, o.titulo) : null, info, corpo, botao);
+      function pintar() {
+        if (!aula.mesa) { el.classList.add('escondido'); return; }
+        el.classList.remove('escondido');
+        var c = aula.mesa.contagem(decisao);
+        info.textContent = c.responderam + ' de ' + c.total + ' já responderam';
+        var aberto = !!revelados[decisao];
+        botao.textContent = aberto ? 'Tapar' : 'Revelar respostas';
+        var max = 1;
+        opcoes.forEach(function (op) { max = Math.max(max, c.porValor[op.id] || 0); });
+        corpo.replaceChildren.apply(corpo, opcoes.map(function (op) {
+          var n = c.porValor[op.id] || 0;
+          var pct = c.responderam ? Math.round(100 * n / c.responderam) : 0;
+          return h('div', { class: 'barra-linha' + (op.certa ? ' barra-certa' : '') },
+            h('div', { class: 'barra-rotulo' }, op.texto),
+            h('div', { class: 'barra-fundo' }, h('div', { class: 'barra', style: 'width:' + (aberto ? (100 * n / max) : 0) + '%' })),
+            h('div', { class: 'barra-n' }, aberto ? n + ' · ' + pct + '%' : '?'));
+        }));
+      }
+      return vivo(el, pintar);
+    };
+
+    /* Média por equipa de um indicador do resumo dos alunos. formato: function (n) -> texto */
+    aula.medias = function (campo, rotulo, formato) {
+      var el = h('div', { class: 'painel-direto cartao' });
+      formato = formato || function (n) { return String(Math.round(n * 10) / 10).replace('.', ','); };
+      return vivo(el, function () {
+        if (!aula.mesa) { el.classList.add('escondido'); return; }
+        el.classList.remove('escondido');
+        var m = aula.mesa.medias(campo);
+        var equipas = Object.keys(m.porEquipa).sort(function (a, b) { return a - b; });
+        el.replaceChildren(h('div', { class: 'painel-titulo' }, rotulo),
+          m.n ? h('table', { class: 'tabela-mesa' },
+            h('tbody', null, equipas.map(function (e) {
+              return h('tr', null, h('td', null, 'Equipa ' + e), h('td', { class: 'num' }, formato(m.porEquipa[e])));
+            }), h('tr', { class: 'total' }, h('td', null, 'Turma'), h('td', { class: 'num' }, formato(m.turma)))))
+            : h('p', { class: 'discreto' }, 'Ainda sem resultados.'));
+      });
+    };
+
+    /* Pré/pós-teste: % de acertos por pergunta. perguntas: [{ tema }] */
+    aula.teste = function (perguntas) {
+      var el = h('div', { class: 'painel-direto cartao' });
+      return vivo(el, function () {
+        if (!aula.mesa) { el.classList.add('escondido'); return; }
+        el.classList.remove('escondido');
+        var pre = aula.mesa.teste('pre'), pos = aula.mesa.teste('pos');
+        function pct(t, i) { return t.n ? Math.round(100 * (t.acertos[i] || 0) / t.n) + '%' : '–'; }
+        el.replaceChildren(h('div', { class: 'painel-titulo' }, 'Pré/pós-teste: alunos que acertaram'),
+          h('table', { class: 'tabela-mesa' },
+            h('thead', null, h('tr', null, h('th', null, 'Pergunta'), h('th', { class: 'num' }, 'Antes (' + pre.n + ')'), h('th', { class: 'num' }, 'Depois (' + pos.n + ')'))),
+            h('tbody', null, perguntas.map(function (p, i) {
+              return h('tr', null, h('td', null, (i + 1) + '. ' + p.tema), h('td', { class: 'num' }, pct(pre, i)), h('td', { class: 'num' }, pct(pos, i)));
+            }))));
+      });
+    };
+
+    /* Mural dos textos dos alunos. Os textos ficam tapados até o professor os mostrar. */
+    aula.mural = function (titulo) {
+      var el = h('div', { class: 'mural' });
+      var abertos = {};
+      return vivo(el, function () {
+        if (!aula.mesa) { el.replaceChildren(h('p', { class: 'aviso-info' }, 'Sem direto: os alunos leem os textos em voz alta.')); return; }
+        var t = aula.mesa.textos();
+        var mostrados = t.filter(function (x) { return x.aprovado; });
+        var porVer = t.filter(function (x) { return !x.aprovado; });
+        el.replaceChildren(
+          h('h2', null, titulo || 'Mural'),
+          h('div', { class: 'mural-grelha' }, mostrados.length ? mostrados.map(function (x) {
+            return h('div', { class: 'mural-nota' }, h('div', { html: escapar(x.texto).replace(/\n/g, '<br>') }),
+              h('div', { class: 'mural-autor' }, x.alcunha + ' · Equipa ' + x.equipa,
+                h('button', { type: 'button', class: 'botao botao--pequeno', onclick: function () { aula.mesa.retirar(x.id); } }, 'Retirar')));
+          }) : h('p', { class: 'discreto-mesa' }, 'Ainda não há textos no mural.')),
+          porVer.length ? h('div', { class: 'mural-espera' },
+            h('h3', null, porVer.length + (porVer.length === 1 ? ' texto à espera' : ' textos à espera')),
+            h('p', { class: 'discreto-mesa' }, 'Estão tapados. "Ver" mostra o texto também no projetor: se quiser ler primeiro em privado, congele a imagem do projetor.'),
+            h('div', { class: 'mural-grelha' }, porVer.map(function (x) {
+              var aberto = !!abertos[x.id];
+              return h('div', { class: 'mural-nota' + (aberto ? '' : ' mural-tapado') },
+                h('div', { html: aberto ? escapar(x.texto).replace(/\n/g, '<br>') : '●●●● ●●● ●●●●●● ●●' }),
+                h('div', { class: 'mural-autor' }, x.alcunha + ' · Equipa ' + x.equipa,
+                  aberto ? null : h('button', { type: 'button', class: 'botao botao--pequeno', onclick: function () { abertos[x.id] = true; atualizarVivos(); } }, 'Ver'),
+                  h('button', { type: 'button', class: 'botao botao--pequeno', onclick: function () { aula.mesa.aprovar(x.id); } }, 'Mostrar no mural')));
+            }))) : null);
+      });
+    };
+
+    /* Botões do rodapé: QR em ecrã inteiro e contador de alunos ligados. */
+    aula.rodape = function () {
+      var contador = h('span', { class: 'rodape-alunos', title: 'Alunos ligados' });
+      vivo(contador, function () {
+        var al = aula.alunos();
+        var ligados = al.filter(function (a) { return a.ligado; }).length;
+        contador.textContent = '👥 ' + ligados + (al.length !== ligados ? '/' + al.length : '');
+      });
+      var botaoQR = h('button', { type: 'button', class: 'botao botao--pequeno', onclick: aula.mostrarQR }, '▦ QR');
+      return h('span', { class: 'rodape-aula' }, botaoQR, aula.ativa ? contador : null);
+    };
+
+    aula.mostrarQR = function () {
+      var fundo = h('div', { class: 'qr-ecra', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Entrar na aula', onclick: function () { fundo.remove(); } },
+        h('div', { class: 'qr-ecra-caixa' },
+          aula.qr(Math.min(560, root.innerHeight - 220)),
+          h('div', { class: 'entrada-url' }, aula.urlCurta),
+          aula.ativa ? h('div', { class: 'entrada-codigo' }, 'Código: ', h('strong', null, aula.codigo)) : null,
+          h('p', { class: 'discreto-mesa' }, 'Toque em qualquer lado para fechar')));
+      document.body.append(fundo);
+    };
+
+    return aula;
+  }
+
+  root.LF.aulaMesa = aulaMesa;
+})(typeof window !== 'undefined' ? window : globalThis);

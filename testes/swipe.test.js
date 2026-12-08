@@ -248,3 +248,13 @@ test('totalArmadilhas conta as situações com armadilha do conteúdo', () => {
   const C2 = Object.assign({}, C, { situacoes: C.situacoes.slice(0, 4) });
   assert.equal(L.totalArmadilhas(C2), C.situacoes.slice(0, 4).filter((s) => s.armadilha).length);
 });
+
+test('pré/pós-teste: 5 perguntas com a resposta certa válida e um tema', () => {
+  assert.equal(C.teste.length, 5);
+  for (const p of C.teste) {
+    assert.ok(p.o.length >= 2 && p.certa >= 0 && p.certa < p.o.length, p.q);
+    assert.ok(p.tema);
+  }
+  assert.equal(C.fases.reduce((t, f) => t + f.minutos, 0), 90);
+  assert.equal(C.fases[0].id, 'entrar');
+});

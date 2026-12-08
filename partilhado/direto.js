@@ -189,6 +189,49 @@
     };
   }
 
+  /* Ensaio local: separadores do mesmo browser falam por BroadcastChannel (sem servidor).
+   * Ativa-se com ?direto=local no endereço da mesa (passa para o QR). */
+  function transporteLocal() {
+    return {
+      configurado: typeof root.BroadcastChannel === 'function',
+      local: true,
+      canal: function (nome, id) {
+        var bc = new root.BroadcastChannel(nome);
+        var receber = [], presenca = [], estado = [], vistos = {};
+        function sync() {
+          var agora = Date.now();
+          var ids = [id].concat(Object.keys(vistos).filter(function (k) { return k !== id && agora - vistos[k] < 6000; }));
+          presenca.forEach(function (f) { f(ids); });
+        }
+        bc.onmessage = function (ev) {
+          var m = ev.data || {};
+          if (m.tipo === 'vivo') { var novo = !vistos[m.id]; vistos[m.id] = Date.now(); if (novo) sync(); }
+          else if (m.tipo === 'sai') { delete vistos[m.id]; sync(); }
+          else if (m.tipo === 'm') receber.forEach(function (f) { f(JSON.parse(JSON.stringify(m.payload))); });
+        };
+        function vivo() { bc.postMessage({ tipo: 'vivo', id: id }); }
+        var t = setInterval(function () { vivo(); sync(); }, 2000);
+        vivo();
+        setTimeout(function () { estado.forEach(function (f) { f('ligado'); }); sync(); }, 0);
+        root.addEventListener && root.addEventListener('pagehide', function () { bc.postMessage({ tipo: 'sai', id: id }); });
+        return {
+          enviar: function (msg) { bc.postMessage({ tipo: 'm', payload: msg }); },
+          aoReceber: function (f) { receber.push(f); },
+          aoPresenca: function (f) { presenca.push(f); },
+          aoEstado: function (f) { estado.push(f); },
+          sair: function () { clearInterval(t); bc.postMessage({ tipo: 'sai', id: id }); bc.close(); },
+        };
+      },
+    };
+  }
+
+  /* Escolhe o transporte: ensaio local (?direto=local) ou Supabase (direto-config.js). */
+  function transporte(config) {
+    var q = root.location && root.location.search || '';
+    if (/[?&]direto=local\b/.test(q)) return transporteLocal();
+    return transporteSupabase(config || {});
+  }
+
   /* ---------- Mesa ---------- */
 
   function criarMesa(o) {
@@ -196,6 +239,7 @@
     st.alunos = st.alunos || {};
     st.libertadas = st.libertadas || [];
     st.fase = st.fase || null;
+    st.pergunta = st.pergunta || null;
     st.aprovados = st.aprovados || {};
     st.seq = st.seq || 0;
     var ouvintes = [];
@@ -215,7 +259,7 @@
           canal.enviar({ t: t, s: o.codigo, d: d, n: corpo.n, pub: pubRaw, assin: assin });
         });
       }
-      function enviarFase() { return enviarAssinado('fase', { id: st.fase, libertadas: st.libertadas.slice() }); }
+      function enviarFase() { return enviarAssinado('fase', { id: st.fase, libertadas: st.libertadas.slice(), pergunta: st.pergunta }); }
 
       canal.aoReceber(function (m) {
         if (!m || m.s !== o.codigo || m.t !== 'estado' || !m.d || typeof m.d.id !== 'string') return;
@@ -247,8 +291,10 @@
       return {
         codigo: o.codigo,
         alunos: lista,
-        libertar: function (faseId, codigos) {
+        /* pergunta (opcional): pergunta rápida a mostrar nos iPads, ex. { id, texto, opcoes: [{ id, texto }] }. */
+        libertar: function (faseId, codigos, pergunta) {
           st.fase = faseId;
+          st.pergunta = pergunta || null;
           (codigos || []).forEach(function (c) {
             var n = normalizar(c);
             if (st.libertadas.indexOf(n) === -1) st.libertadas.push(n);
@@ -320,6 +366,7 @@
     st.libertadas = st.libertadas || [];
     st.fase = st.fase || null;
     st.seq = st.seq || 0;
+    if (!o.impressao && st.impressao) o.impressao = st.impressao;
     var ouvintes = [];
     var ligacao = 'a-ligar';
     var chave = null, chaveRaw = null;
@@ -343,6 +390,8 @@
       if (!m || m.s !== o.codigo || !m.pub || !m.assin || st.terminada) return Promise.resolve();
       var pronta = chaveRaw === m.pub ? Promise.resolve(true)
         : assinatura.impressao(m.pub).then(function (imp) {
+          /* Sem impressão no endereço (código escrito à mão): confia na primeira mesa que ouvir e fixa-a. */
+          if (!o.impressao) { o.impressao = imp; st.impressao = imp; }
           if (imp !== o.impressao) return false;
           return assinatura.importarPublica(m.pub).then(function (k) { chave = k; chaveRaw = m.pub; return true; });
         });
@@ -356,6 +405,7 @@
           if (m.n < st.seq) return;
           st.seq = m.n;
           st.fase = m.d.id;
+          st.pergunta = m.d.pergunta || null;
           (m.d.libertadas || []).forEach(function (c) { if (st.libertadas.indexOf(c) === -1) st.libertadas.push(c); });
         } else if (m.t === 'aprovado') {
           if (m.d.id !== st.id) return;
@@ -383,6 +433,7 @@
       texto: function (t) { alterar(function () { st.texto = String(t || '').slice(0, 600); }); },
       libertado: function (codigo) { return st.libertadas.indexOf(normalizar(codigo)) !== -1; },
       fase: function () { return st.fase; },
+      pergunta: function () { return st.pergunta || null; },
       ligacao: function () { return ligacao; },
       aprovado: function () { return !!st.texto && st.aprovado === st.texto; },
       terminada: function () { return !!st.terminada; },
@@ -401,6 +452,8 @@
     assinatura: assinatura,
     transporteFalso: transporteFalso,
     transporteSupabase: transporteSupabase,
+    transporteLocal: transporteLocal,
+    transporte: transporte,
     criarMesa: criarMesa,
     criarAluno: criarAluno,
   };
