@@ -43,6 +43,28 @@
 .carta-pq { max-width: 900px; margin: 0 auto; text-align: center; padding: 20px 32px; }
 .carta-pq .emoji { font-size: 2.6em; line-height: 1.1; }
 .carta-pq h2 { font-size: 1.6em; }
+.planear-direto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; align-items: start; }
+.planear-direto h1 { font-size: 1.4em; }
+.planear-direto ol { font-size: .85em; }
+.paineis-compactos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.paineis-compactos .painel-direto { padding: 12px; font-size: 16px; }
+.paineis-compactos .painel-info { font-size: 13px; margin-bottom: 4px; }
+.paineis-compactos .barra-linha { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 82px; gap: 6px; margin: 4px 0; }
+.paineis-compactos .barra-rotulo, .paineis-compactos .barra-n { font-size: 14px; }
+.paineis-compactos .barra-fundo { height: 16px; }
+.paineis-compactos .botao { min-height: 40px; font-size: 14px; padding: 6px 12px; }
+@media (max-width: 900px) { .planear-direto { grid-template-columns: 1fr; } }
+.ronda-direto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.ronda-direto .emoji { font-size: 2.2em; line-height: 1.1; }
+.ronda-direto h1 { font-size: 1.4em; }
+.ronda-dilema { font-size: 1.05em; margin-top: 0; }
+.ronda-direto .painel-direto { font-size: 18px; }
+.ronda-direto .barra-linha { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 96px; }
+@media (max-width: 900px) { .ronda-direto { grid-template-columns: 1fr; } }
+.pq-direto { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.pq-direto .carta-pq { margin: 0; }
+.pq-direto .painel-direto { font-size: .75em; }
+@media (max-width: 900px) { .pq-direto { grid-template-columns: 1fr; } }
 .resposta { display: inline-flex; gap: 12px; align-items: center; font-size: 1.2em; font-weight: 800; padding: 8px 20px; border-radius: 999px; margin-bottom: 16px; }
 .resposta--preciso { background: var(--verde-claro); color: var(--verde); }
 .resposta--quero { background: var(--erro-claro); color: var(--erro); }

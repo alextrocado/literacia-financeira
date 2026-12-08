@@ -49,3 +49,18 @@ test('criarEstado usa localStorage quando existe', () => {
     delete globalThis.localStorage;
   }
 });
+
+test('criarEstado completa um estado guardado antigo com os campos novos', () => {
+  const guardado = { 'lf-teste3': JSON.stringify({ fase: 1 }) };
+  globalThis.localStorage = {
+    getItem: (k) => (k in guardado ? guardado[k] : null),
+    setItem: (k, v) => { guardado[k] = String(v); },
+    removeItem: (k) => { delete guardado[k]; },
+  };
+  try {
+    const e = LF.criarEstado('lf-teste3', { fase: 0, cartaAtual: 0, revelada: false });
+    assert.deepEqual(e.get(), { fase: 1, cartaAtual: 0, revelada: false });
+  } finally {
+    delete globalThis.localStorage;
+  }
+});

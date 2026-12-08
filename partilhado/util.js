@@ -44,7 +44,14 @@
     if (ls) {
       try {
         var guardado = ls.getItem(chave);
-        if (guardado) memoria = JSON.parse(guardado);
+        if (guardado) {
+          var lido = JSON.parse(guardado);
+          /* Um estado guardado por uma versão anterior pode não ter os campos novos: completa-os. */
+          if (lido && typeof lido === 'object' && !Array.isArray(lido) && inicial && typeof inicial === 'object') {
+            Object.keys(inicial).forEach(function (k) { if (!(k in lido)) lido[k] = copia(inicial[k]); });
+          }
+          memoria = lido;
+        }
       } catch (e) { /* estado corrompido: começa de novo */ }
     }
     function gravar() {

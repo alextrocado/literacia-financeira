@@ -29,11 +29,35 @@
     melhoria: '',
   };
 
-  var store = LF.criarEstado('lf-banca-equipa', inicial);
+  var A = LF.aulaAluno && LF.aulaAluno.ativa ? LF.aulaAluno : null;
+  var store = LF.criarEstado(A ? A.chave('lf-banca-equipa') : 'lf-banca-equipa', inicial);
   var S = store.get();
   var app = document.getElementById('app');
 
-  function guardar() { store.set(S); }
+  /* Na aula em direto: o resumo vai para a mesa (só números, nada de nomes). */
+  var ultimoResumo = null;
+  function enviarResumo() {
+    if (!A || !S.jogo) return;
+    var j = S.jogo;
+    var r = { caixa: j.caixa, rondas: j.rondasAplicadas.length };
+    if (S.passo === 'final') {
+      var f = L.fecho(j, C);
+      r.lucro = f.lucro;
+      r.reputacao = f.reputacaoFinal;
+      r.doado = L.repartir(f.lucro, S.reparticao.pctDoar, S.reparticao.pctPoupar).doar;
+    }
+    var t = JSON.stringify(r);
+    if (t !== ultimoResumo) { ultimoResumo = t; A.resumo(r); }
+  }
+  function enviarPlano(pl) {
+    if (!A) return;
+    A.responder('produto', pl.produtoId);
+    A.responder('emprestimo', String(pl.emprestimo));
+    A.responder('seguro', pl.seguro ? 'sim' : 'nao');
+    A.responder('fundo', pl.fundo > 0 ? 'sim' : 'nao');
+  }
+
+  function guardar() { store.set(S); enviarResumo(); }
   function mudar(fn) { fn(S); guardar(); render(); }
   function produto() { return S.plano.produtoId ? L.produtoDe(C, S.plano.produtoId) : null; }
   function rondaPorId(id) { return C.rondas.filter(function (r) { return r.id === id; })[0]; }
@@ -222,6 +246,7 @@
         h('p', { class: 'discreto' }, 'Atenção: isto é só se venderem TUDO. Na feira, as coisas nem sempre correm como planeado…'),
         h('button', { type: 'button', class: 'botao botao--banca botao--grande', onclick: function () {
           mudar(function (s) { s.jogo = L.estadoInicial(L.validarPlano(s.plano, C), C); s.passo = 'feira'; });
+          enviarPlano(S.jogo.plano);
         } }, 'Abrir a banca! 🎄'));
     }
     return h('div', { class: 'planear' }, conteudo, painelOrcamento(S.previsaoRevelada));
@@ -249,6 +274,21 @@
     if (S.rondaAberta) { wrap.append(ecraRonda(rondaPorId(S.rondaAberta))); return wrap; }
 
     var prox = proximaRonda();
+    /* Na aula em direto a ronda abre quando o professor avança; o código só aparece sem rede. */
+    if (A && !A.semRede()) {
+      wrap.append(A.libertado(prox.codigo)
+        ? h('div', { class: 'cartao pilha centro', style: 'max-width:560px;margin:24px auto' },
+            h('h3', null, 'Ronda ' + prox.id + ' de ' + C.rondas.length),
+            h('p', null, 'A ronda já abriu!'),
+            h('button', { type: 'button', class: 'botao botao--banca botao--grande', onclick: function () {
+              mudar(function (s) { s.rondaAberta = prox.id; s.escolhas = {}; });
+            } }, 'Entrar na ronda ' + prox.id))
+        : h('div', { class: 'cartao pilha centro', style: 'max-width:560px;margin:24px auto' },
+            h('h3', null, 'Ronda ' + prox.id + ' de ' + C.rondas.length),
+            h('p', null, '⏳ A ronda ' + prox.id + ' começa quando o professor avançar.'),
+            h('p', { class: 'discreto' }, prox.id === 1 ? 'Enquanto esperam: combinem na equipa o que fazem se correr mal.' : 'Enquanto esperam: o que fariam diferente na ronda anterior?')));
+      return wrap;
+    }
     var erro = h('p', { class: 'aviso-erro escondido', role: 'alert' });
     var input = h('input', { type: 'text', class: 'campo-codigo', id: 'codigo', autocomplete: 'off', maxlength: '12', 'aria-label': 'Código da ronda' });
     wrap.append(h('form', { class: 'cartao pilha centro', style: 'max-width:560px;margin:24px auto', onsubmit: function (ev) {
@@ -329,6 +369,10 @@
 
     var pronto = (semDilema || !!e.dilema) && (!r.estrategias || !!e.estrategia);
     box.append(h('button', { type: 'button', class: 'botao botao--banca botao--grande', disabled: !pronto, onclick: function () {
+      if (A) {
+        if (S.escolhas.dilema) A.responder('r' + r.id + '-dilema', S.escolhas.dilema);
+        if (S.escolhas.estrategia) A.responder('r' + r.id + '-estrategia', S.escolhas.estrategia);
+      }
       mudar(function (s) {
         s.jogo = L.aplicarRonda(s.jogo, r, s.escolhas, C);
         s.ultimoResultado = s.jogo.historico.length - 1;
@@ -427,7 +471,7 @@
     return h('div', { class: 'cartao cartao-final pilha' },
       h('p', { class: 'discreto', style: 'margin:0' }, 'Cartão final'),
       h('h2', null, S.nomeEquipa),
-      h('p', null, 'Mostrem estes 3 números ao professor:'),
+      h('p', null, A ? 'Os teus 3 números já chegaram ao projetor:' : 'Mostrem estes 3 números ao professor:'),
       h('div', { class: 'numeros-professor' },
         h('div', null, h('span', null, 'Lucro'), h('strong', { class: f.lucro >= 0 ? 'positivo' : 'negativo' }, eur(f.lucro))),
         h('div', null, h('span', null, 'Reputação'), h('strong', null, f.reputacaoFinal + ' ★')),
@@ -455,6 +499,7 @@
   }
 
   function render() {
+    if (A && S.passo === 'nome' && A.nomeEquipa()) { S.nomeEquipa = A.nomeEquipa(); S.passo = 'planear'; guardar(); }
     var passos = document.getElementById('passos');
     passos.replaceChildren.apply(passos, PASSOS.map(function (p) {
       return h('span', { 'aria-current': p.id === S.passo ? 'step' : null }, p.rotulo);
@@ -480,5 +525,11 @@
   if (!store.persistente) {
     document.getElementById('aviso-memoria').textContent = 'Não fechem esta página: neste navegador o progresso não fica guardado.';
   }
+  if (A) {
+    /* Só redesenha quando importa: não apaga o que o aluno está a escrever. */
+    A.aoMudar(function () { if (S.passo === 'nome' || (S.passo === 'feira' && !S.rondaAberta && S.ultimoResultado === null)) render(); });
+    document.getElementById('recomecar').classList.add('escondido');
+  }
   render();
+  enviarResumo();
 })();

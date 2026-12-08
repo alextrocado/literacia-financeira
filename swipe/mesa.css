@@ -39,7 +39,6 @@ body.modo-mesa.mesa-swipe {
 .quatro .cartao { padding: 16px 20px; font-size: .84em; line-height: 1.35; }
 .quatro h3 { margin: 0 0 6px; font-size: 1.05em; color: var(--swipe-escuro); }
 .navegar { display: flex; justify-content: center; gap: 16px; margin-top: 24px; flex-wrap: wrap; }
-.botao-claro { color: #fff !important; border-color: #fff !important; background: transparent !important; }
 
 /* Contra-ataque */
 .armadilhas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }

@@ -126,27 +126,45 @@
 
     /* Fases da mesa do professor (minutos aproximados). */
     fases: [
-      { id: 'titulo', titulo: 'Início', minutos: 2,
-        notas: 'Forma equipas de 3 a 5 alunos. Cada equipa abre o "Ecrã de equipa" num portátil e escolhe um nome. Explica: hoje cada equipa é uma pequena empresa com uma banca na feira de Natal.' },
+      { id: 'titulo', titulo: 'Início', minutos: 4,
+        notas: 'Os alunos sentam-se em equipas de 3 a 5 (o número da mesa é o número da equipa). Cada um lê o QR com a câmara do iPad, fica com uma alcunha, escolhe a equipa e responde a 5 perguntas rápidas. Explica: hoje cada um gere uma pequena banca na feira de Natal, mas a equipa decide em conjunto.' },
       { id: 'pq', titulo: 'Preciso ou quero?', minutos: 8,
-        notas: 'Mostra cada carta. Os alunos levantam o cartão verde (preciso) ou vermelho (quero). Pergunta a um aluno de cada lado porquê, antes de revelar. Nos casos "depende", deixa discutir 30 segundos.' },
-      { id: 'planear', titulo: 'Planear a banca', minutos: 20,
+        notas: 'Mostra cada carta: cada aluno responde no iPad (preciso ou quero). Pergunta a um aluno de cada lado porquê, toca em "Revelar respostas" e só depois revela a carta. Nos casos "depende", deixa discutir 30 segundos.' },
+      { id: 'planear', titulo: 'Planear a banca', minutos: 18,
         notas: 'Circula pelas equipas. Pergunta: "Quanto vão ter de devolver ao banco?", "O que acontece se chover?", "Porquê esse preço?". Garante que escrevem a previsão antes de verem o saldo.' },
       { id: 'r1', titulo: 'Ronda 1', minutos: 8, ronda: 1,
-        notas: 'Lê o evento em voz alta. As equipas escrevem o código, respondem ao dilema e carregam em "Vender!".' },
+        notas: 'Lê o evento em voz alta. A ronda abre sozinha nos iPads (o código é só para quem ficar sem rede). Cada um responde ao dilema, depois de discutir na equipa, e carrega em "Vender!".' },
       { id: 'r2', titulo: 'Ronda 2', minutos: 9, ronda: 2,
-        notas: 'Pergunta antes de darem o código: "Quem tem seguro? Quem tem fundo de emergência?". Depois da ronda, compara o que aconteceu às equipas com e sem seguro.' },
+        notas: 'Pergunta antes de avançares: "Quem tem seguro? Quem tem fundo de emergência?". Depois da ronda, compara o que aconteceu a quem tinha e a quem não tinha seguro.' },
       { id: 'r3', titulo: 'Ronda 3', minutos: 8, ronda: 3,
         notas: 'A concorrência obriga a decidir. Observa se as equipas discutem antes de decidirem o que escrever no cartaz.' },
       { id: 'fecho', titulo: 'Fecho de contas', minutos: 15,
         notas: 'As equipas devolvem o empréstimo e decidem o destino do lucro. Equipas com prejuízo: ajuda-as a perceber onde perderam dinheiro, sem culpas.' },
-      { id: 'resultados', titulo: 'Resultados da turma', minutos: 10,
-        notas: 'Cada equipa dita os 3 números do cartão final (lucro, reputação, doado). Destaca a reputação, não só o lucro.' },
-      { id: 'reflexao', titulo: 'Reflexão', minutos: 8,
-        notas: 'Uma pergunta de cada vez. No fim, cada aluno escreve num post-it uma "regra de ouro do dinheiro" para o cartaz da turma. Distribui o bilhete de saída.' },
+      { id: 'resultados', titulo: 'Resultados da turma', minutos: 8,
+        notas: 'As médias por equipa (lucro, reputação, doado) aparecem sozinhas. Destaca a reputação, não só o lucro. Se o direto falhar, usa a tabela e cada equipa dita os seus números.' },
+      { id: 'reflexao', titulo: 'Reflexão', minutos: 5,
+        notas: 'Uma pergunta de cada vez. Nesta fase cada aluno escreve no iPad a sua "regra de ouro do dinheiro".' },
+      { id: 'mural', titulo: 'Regras e bilhete de saída', minutos: 5,
+        notas: 'As regras chegam tapadas: toca em "Ver" (aparece também no projetor) e em "Mostrar no mural". Os iPads mostram as 5 perguntas do início; a tabela compara antes e depois.' },
       { id: 'fim', titulo: 'Fim', minutos: 2,
-        notas: 'Se a turma quiser, a banca pode tornar-se real na feira da escola: o orçamento já está feito!' },
+        notas: 'Se a turma quiser, a banca pode tornar-se real na feira da escola: o orçamento já está feito! Para a turma seguinte toca em "Nova aula".' },
     ],
+  };
+
+  /* Pré/pós-teste (as mesmas 5 perguntas no início e no fim). certa = índice da opção correta. */
+  conteudo.teste = [
+    { q: 'Qual destas coisas é uma necessidade?', o: ['Uns ténis de marca novos, quando os teus ainda estão bons', 'Material escolar para as aulas', 'Moedas para um jogo no telemóvel', 'Um bilhete de cinema'], certa: 1, tema: 'Preciso ou quero' },
+    { q: 'Tinhas 10 €. Gastaste 3,50 € e depois recebeste 5 €. Quanto tens agora?', o: ['8,50 €', '11,50 €', '18,50 €', '6,50 €'], certa: 1, tema: 'Saldo' },
+    { q: 'Pedes 20 € emprestados com 10% de juro. Quanto tens de devolver?', o: ['20 €', '21 €', '22 €', '30 €'], certa: 2, tema: 'Juro' },
+    { q: 'Para que serve um seguro?', o: ['Para ganhar dinheiro', 'Para pagar um pouco agora e ficar protegido de um prejuízo grande, se algo correr mal', 'Para não pagar impostos', 'É uma poupança que rende sempre juros'], certa: 1, tema: 'Seguro' },
+    { q: 'Uma banca diz que as bolachas são caseiras, mas foram compradas no supermercado. O que é mais provável acontecer?', o: ['Nada, ninguém repara', 'Vende mais hoje, mas perde a confiança dos clientes', 'A escola dá-lhe um prémio', 'As bolachas ficam mais saborosas'], certa: 1, tema: 'Honestidade' },
+  ];
+
+  /* Produto final: a regra de ouro do dinheiro, escrita no iPad. */
+  conteudo.regra = {
+    titulo: '⭐ A minha regra de ouro do dinheiro',
+    ajuda: 'Uma frase curta que aprendeste hoje na banca (sobre empréstimos, seguro, poupança ou honestidade).',
+    campos: [{ id: 'regra', rotulo: 'A minha regra', linhas: 2, max: 140 }],
   };
 
   root.BANCA_CONTEUDO = conteudo;

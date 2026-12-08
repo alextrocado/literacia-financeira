@@ -147,6 +147,9 @@ body.ver-notas .notas-professor { display: block; }
 .zona-totais .grelha { grid-template-columns: 1fr; gap: 12px; }
 .zona-totais .cartao { padding: 12px 16px; font-size: 20px; }
 .total-destaque { font-size: 2em !important; }
+.botao-claro { color: #fff !important; border-color: #fff !important; background: transparent !important; }
+.grelha-paineis { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
+.grelha-paineis .cartao { padding: 14px; }
 @media (max-width: 900px) { .resultados-grelha { grid-template-columns: 1fr; } }
 
 /* ---------- iPad (toque) ---------- */

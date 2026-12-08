@@ -36,6 +36,8 @@
     };
     var vivos = [];          /* peças de interface que se redesenham quando chegam dados */
     var revelados = {};      /* decisões cujo gráfico já foi revelado */
+    var faseAtual = null;
+    var ultimaPergunta = null;
 
     function atualizarVivos() {
       vivos = vivos.filter(function (v) { return v.el.isConnected; });
@@ -80,12 +82,25 @@
 
     /* Liberta, de uma vez, os códigos de todas as fases até à atual (o professor pode saltar fases). */
     aula.irParaFase = function (i) {
+      ultimaPergunta = null;
       aula.pronta.then(function () {
         if (!aula.mesa) return;
         var codigos = [];
         for (var k = 0; k <= i && k < opts.fases.length; k++) codigos = codigos.concat(opts.codigos ? opts.codigos(opts.fases[k]) || [] : []);
         var f = opts.fases[i];
+        faseAtual = f.id;
         aula.mesa.libertar(f.id, codigos, opts.pergunta ? opts.pergunta(f) : null);
+      });
+    };
+
+    /* Pergunta rápida dentro da fase atual (ex.: uma carta de cada vez). Só envia se mudar. */
+    aula.perguntar = function (p) {
+      var id = p ? p.id : null;
+      if (id === ultimaPergunta) return;
+      ultimaPergunta = id;
+      aula.pronta.then(function () {
+        if (!aula.mesa) return;
+        aula.mesa.libertar(faseAtual, [], p);
       });
     };
 

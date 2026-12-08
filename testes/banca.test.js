@@ -203,3 +203,9 @@ test('limitesPreco devolve os limites já arredondados ao décimo', () => {
   assert.deepEqual(L.limitesPreco(produto('bolachas')), { min: 1.3, max: 5 });
   assert.deepEqual(L.limitesPreco(produto('postais')), { min: 0.5, max: 2 });
 });
+
+test('pré/pós-teste: 5 perguntas válidas e fases somam 90 minutos', () => {
+  assert.equal(C.teste.length, 5);
+  for (const p of C.teste) assert.ok(p.certa >= 0 && p.certa < p.o.length && p.tema, p.q);
+  assert.equal(C.fases.reduce((t, f) => t + f.minutos, 0), 90);
+});
