@@ -112,7 +112,7 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--tinta);
 /* Tabelas */
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { padding: var(--esp-2) var(--esp-3); border-bottom: 1px solid var(--linha); text-align: left; }
-td.num, th.num { text-align: right; }
+td.num, th.num { text-align: right; white-space: nowrap; }
 tr.total td { font-weight: 800; border-top: 2px solid var(--tinta); border-bottom: none; }
 
 /* Modo mesa (projetor) */

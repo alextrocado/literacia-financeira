@@ -1,0 +1,57 @@
+/* Estilos próprios da Banca de Natal */
+.equipa-topo {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 24px; background: var(--banca); color: #fff;
+}
+.equipa-topo h1 { font-size: 1.2em; margin: 0; }
+.equipa-topo .passos { display: flex; gap: 6px; font-size: .8em; }
+.equipa-topo .passos span { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.15); }
+.equipa-topo .passos span[aria-current="step"] { background: #fff; color: var(--banca); font-weight: 700; }
+
+.planear { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+@media (max-width: 900px) { .planear { grid-template-columns: 1fr; } }
+.bloco { margin-bottom: 24px; }
+.bloco h2 { font-size: 1.15em; display: flex; gap: 10px; align-items: center; }
+.bloco h2 .n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--banca); color: #fff; font-size: .85em; }
+.produtos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.produto .emoji { font-size: 2.2em; display: block; }
+.produto strong { display: block; }
+.opcoes-linha { display: flex; gap: 12px; flex-wrap: wrap; }
+.opcoes-linha .cartao--escolha { flex: 1 1 160px; padding: 14px 16px; }
+
+.stepper { display: flex; align-items: center; gap: 10px; }
+.stepper output { min-width: 110px; text-align: center; font-size: 1.4em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.stepper .botao { width: 48px; padding: 0; font-size: 1.3em; }
+
+.orcamento { position: sticky; top: 16px; }
+.orcamento h2 { font-size: 1.1em; }
+.orcamento td { padding: 6px 4px; }
+.orcamento .grupo td { padding-top: 14px; font-weight: 700; color: var(--tinta-suave); font-size: .85em; text-transform: uppercase; letter-spacing: .04em; border-bottom: none; }
+.mistério { display: inline-block; min-width: 70px; text-align: center; background: var(--ouro-claro); border-radius: 8px; font-weight: 800; }
+
+.estado-banca { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.evento { border-left: 10px solid var(--banca); }
+.evento .emoji { font-size: 2.4em; }
+.resultado-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.cartao-final { max-width: 760px; margin: 0 auto; border-top: 12px solid var(--banca); }
+.numeros-professor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; margin: 20px 0; }
+.numeros-professor div { background: var(--papel); border-radius: var(--raio); padding: 16px 8px; }
+.numeros-professor strong { display: block; font-size: 2.2em; font-variant-numeric: tabular-nums; }
+.rodape-equipa { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 24px; }
+
+/* Mesa */
+.carta-pq { max-width: 900px; margin: 0 auto; text-align: center; padding: 40px; }
+.carta-pq .emoji { font-size: 4em; }
+.carta-pq h2 { font-size: 1.6em; }
+.resposta { display: inline-flex; gap: 12px; align-items: center; font-size: 1.2em; font-weight: 800; padding: 8px 20px; border-radius: 999px; margin-bottom: 16px; }
+.resposta--preciso { background: var(--verde-claro); color: var(--verde); }
+.resposta--quero { background: var(--erro-claro); color: var(--erro); }
+.resposta--depende { background: var(--ouro-claro); color: #7a5300; }
+.mesa-evento { max-width: 1100px; margin: 0 auto; text-align: center; }
+.mesa-evento .emoji { font-size: 3em; }
+.tabela-mesa input { font-size: 22px; min-height: 44px; padding: 6px 10px; }
+.tabela-mesa td, .tabela-mesa th { color: var(--tinta); }
+.total-destaque { font: 900 2.4em var(--letra-titulo); color: var(--ouro); }
+.produto.cartao { padding: 14px; }
+.produto .discreto { font-size: .82em; }
+body:has(.equipa-topo) .contentor { max-width: 1240px; }
