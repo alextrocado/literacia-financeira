@@ -19,6 +19,13 @@
     .atividade .guia-link { text-align: center; justify-content: center; }
     .principios { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 32px; }
     .principios div { padding: 16px; border-left: 4px solid var(--linha); }
+    .formacao { margin-top: 32px; display: grid; gap: 24px; grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.6fr); align-items: center; border-top: 10px solid var(--tinta); }
+    .formacao h2 { margin: 0 0 8px; }
+    .formacao p { margin: 0 0 16px; color: var(--tinta-suave); }
+    .formacao .botoes { display: flex; flex-direction: column; gap: 12px; }
+    .formacao .botao { justify-content: center; text-align: center; }
+    .formacao video { width: 100%; border-radius: 12px; background: #1c2740; display: block; aspect-ratio: 16 / 9; }
+    @media (max-width: 760px) { .formacao { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -54,6 +61,22 @@
         <a class="botao guia-link" href="aos18/guia.html">Guia do professor</a>
       </section>
     </div>
+
+    <section class="cartao formacao" aria-labelledby="formacao-titulo">
+      <div>
+        <h2 id="formacao-titulo">Primeira vez? Comece aqui</h2>
+        <p>Um tutorial e um vídeo de 10 minutos explicam como preparar e dar cada aula, os objetivos de cada atividade e o que fazer se algo correr mal.</p>
+        <div class="botoes">
+          <a class="botao botao--grande" href="tutorial/tutorial-professores.pdf">📄 Tutorial para professores (PDF)</a>
+          <a class="botao" href="tutorial/video-professores.mp4">▶ Abrir o vídeo em ecrã inteiro</a>
+        </div>
+      </div>
+      <video controls preload="none" playsinline poster="tutorial/video-capa.jpg" aria-label="Vídeo: como dar as aulas">
+        <source src="tutorial/video-professores.mp4" type="video/mp4">
+        <track kind="subtitles" src="tutorial/video-professores.vtt" srclang="pt" label="Português" default>
+        O vídeo está em <a href="tutorial/video-professores.mp4">tutorial/video-professores.mp4</a>.
+      </video>
+    </section>
 
     <div class="principios">
       <div><strong>Nada para imprimir.</strong><br><span class="discreto">Um iPad para o professor (projetado) e um por aluno. Sem contas nem instalações.</span></div>
