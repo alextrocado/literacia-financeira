@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelo de alerta · Swipe</title>
+  <link rel="stylesheet" href="../partilhado/estilo.css">
+  <link rel="stylesheet" href="kit.css">
+  <style>
+    .alerta-topo { display: flex; align-items: center; gap: 12px; border: 3px solid #c8382b; border-radius: 10px; padding: 8px 14px; margin-bottom: 10px; }
+    .alerta-topo .sinal { font-size: 34pt; line-height: 1; }
+    .alerta-topo h1 { margin: 0; font-size: 22pt; }
+    .campo { margin-top: 8px; }
+    .campo strong { display: block; margin-bottom: 2px; }
+    .frase { border: 3px dashed #5b3fd6; border-radius: 10px; min-height: 22mm; }
+    .desenho { border: 1px solid #999; border-radius: 10px; min-height: 62mm; position: relative; }
+    .desenho span { position: absolute; top: 6px; left: 10px; font-size: 9pt; color: #777; }
+    .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  </style>
+</head>
+<body class="kit">
+  <div id="kit"></div>
+  <script src="../partilhado/util.js"></script>
+  <script src="kit.js"></script>
+  <script>
+  (function () {
+    var h = LF.h;
+    function linhas(n) { var r = []; for (var i = 0; i < n; i++) r.push(h('div', { class: 'linha-escrever' })); return r; }
+    document.getElementById('kit').append(
+      LF.kit.barra('Modelo "Alerta para o 5.º ano" · Swipe'),
+      h('section', { class: 'folha' },
+        LF.kit.cabeca('Swipe · Contra-ataque', 'Equipa: ______________________________'),
+        h('div', { class: 'alerta-topo' }, h('span', { class: 'sinal' }, '⚠️'),
+          h('div', null, h('h1', null, 'ALERTA para o 5.º ano'), h('div', null, 'Um aviso feito por alunos do 3.º ciclo para os mais novos'))),
+        h('div', { class: 'campo' }, h('strong', null, '1. A armadilha (um título que chame a atenção)'), linhas(1)),
+        h('div', { class: 'campo' }, h('strong', null, '2. Como se reconhece (2 ou 3 pistas)'), linhas(3)),
+        h('div', { class: 'duas' },
+          h('div', { class: 'campo' }, h('strong', null, '3. O que fazer'), linhas(3)),
+          h('div', { class: 'campo' }, h('strong', null, '4. A quem pedir ajuda'), linhas(3))),
+        h('div', { class: 'campo' }, h('strong', null, '5. Frase-chave (curta e fácil de lembrar)'), h('div', { class: 'frase' })),
+        h('div', { class: 'campo' }, h('strong', null, '6. Desenho ou banda desenhada'), h('div', { class: 'desenho' }, h('span', null, 'Mostra a armadilha a acontecer… e como se evita.'))),
+        h('p', { class: 'discreto', style: 'margin-top:8px;font-size:9pt' }, 'Alternativa: guião de um vídeo de 30 segundos (cena 1: a mensagem chega · cena 2: a pista · cena 3: o que fazer). Não usem nomes nem marcas reais.')));
+  })();
+  </script>
+</body>
+</html>
