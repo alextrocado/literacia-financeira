@@ -118,12 +118,12 @@ tr.total td { font-weight: 800; border-top: 2px solid var(--tinta); border-botto
 /* Modo mesa (projetor) */
 .modo-mesa { font-size: 28px; background: var(--tinta); color: #fff; min-height: 100vh; }
 .modo-mesa .cartao { color: var(--tinta); }
-.mesa-topo { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; font-size: 18px; background: rgba(0,0,0,.25); gap: 12px; }
+.mesa-topo { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; font-size: 16px; background: rgba(0,0,0,.25); gap: 12px; }
 .mesa-topo .botao { color: #fff; border-color: rgba(255,255,255,.6); background: transparent; }
-.mesa-palco { padding: 24px 48px 96px; max-width: 1400px; margin: 0 auto; }
+.mesa-palco { padding: 16px 48px 96px; max-width: 1400px; margin: 0 auto; }
 .mesa-rodape { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 24px; background: rgba(0,0,0,.35); font-size: 18px; gap: 12px; }
 .mesa-rodape .botao { color: #fff; border-color: rgba(255,255,255,.6); background: transparent; }
-.codigo-gigante { font: 900 clamp(120px, 18vw, 220px)/1 var(--letra-titulo); letter-spacing: .08em; text-align: center; margin: 24px 0; color: var(--ouro); }
+.codigo-gigante { font: 900 clamp(120px, 15vw, 220px)/1 var(--letra-titulo); letter-spacing: .08em; text-align: center; margin: 8px 0; color: var(--ouro); }
 .temporizador { font: 800 1.6em var(--letra-titulo); font-variant-numeric: tabular-nums; }
 .temporizador.terminou { color: var(--ouro); animation: piscar 1s steps(2) infinite; }
 @keyframes piscar { 50% { opacity: .3; } }
@@ -133,8 +133,21 @@ body.ver-notas .notas-professor { display: block; }
 
 /* Barra de fases */
 .fases { display: flex; gap: 6px; flex-wrap: wrap; }
-.fases button { font: 600 14px var(--letra); color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+.fases button { font: 600 13px var(--letra); color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 4px 10px; cursor: pointer; min-height: 32px; }
 .fases button[aria-current="step"] { background: var(--ouro); color: var(--tinta); border-color: var(--ouro); }
+
+/* Resultados na mesa */
+.resultados-grelha { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.resultados-grelha .cartao { padding: 16px; }
+.tabela-mesa { font-size: 20px; }
+.tabela-mesa th { font-size: 16px; }
+.tabela-mesa td, .tabela-mesa th { padding: 4px 6px; }
+.tabela-mesa input { font-size: 20px; min-height: 40px; padding: 4px 8px; }
+.tabela-mesa td:first-child input { min-width: 150px; }
+.zona-totais .grelha { grid-template-columns: 1fr; gap: 12px; }
+.zona-totais .cartao { padding: 12px 16px; font-size: 20px; }
+.total-destaque { font-size: 2em !important; }
+@media (max-width: 900px) { .resultados-grelha { grid-template-columns: 1fr; } }
 
 /* Rodapé de licença */
 .rodape-licenca { font-size: 13px; color: var(--tinta-suave); text-align: center; padding: var(--esp-5) var(--esp-4); }

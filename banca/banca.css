@@ -40,15 +40,16 @@
 .rodape-equipa { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 24px; }
 
 /* Mesa */
-.carta-pq { max-width: 900px; margin: 0 auto; text-align: center; padding: 40px; }
-.carta-pq .emoji { font-size: 4em; }
+.carta-pq { max-width: 900px; margin: 0 auto; text-align: center; padding: 20px 32px; }
+.carta-pq .emoji { font-size: 2.6em; line-height: 1.1; }
 .carta-pq h2 { font-size: 1.6em; }
 .resposta { display: inline-flex; gap: 12px; align-items: center; font-size: 1.2em; font-weight: 800; padding: 8px 20px; border-radius: 999px; margin-bottom: 16px; }
 .resposta--preciso { background: var(--verde-claro); color: var(--verde); }
 .resposta--quero { background: var(--erro-claro); color: var(--erro); }
 .resposta--depende { background: var(--ouro-claro); color: #7a5300; }
 .mesa-evento { max-width: 1100px; margin: 0 auto; text-align: center; }
-.mesa-evento .emoji { font-size: 3em; }
+.mesa-evento .emoji { font-size: 2.2em; line-height: 1.1; }
+.mesa-evento h1 { font-size: 1.5em; }
 .tabela-mesa input { font-size: 22px; min-height: 44px; padding: 6px 10px; }
 .tabela-mesa td, .tabela-mesa th { color: var(--tinta); }
 .total-destaque { font: 900 2.4em var(--letra-titulo); color: var(--ouro); }
