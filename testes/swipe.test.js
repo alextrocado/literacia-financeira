@@ -185,6 +185,7 @@ test('evitar tudo: 8 de 8 e nada perdido; projeção atinge a meta', () => {
   for (let n = 1; n <= 4; n++) e = mes(e, n, 'tudo', escolha);
   assert.equal(L.armadilhasEvitadas(e, C), 8);
   assert.equal(e.perdido, 0);
+  assert.equal(e.escudo, 5, 'quem evita tudo não entrega dados');
   assert.equal(L.projecaoJunho(e, C).atingeMeta, true);
 });
 

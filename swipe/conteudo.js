@@ -5,6 +5,7 @@
  * decimal (1.99 = 1,99 €). As marcas são FICTÍCIAS de propósito.
  * Campos das opções:
  *   evita: true   → escolher esta opção conta como "armadilha evitada"
+ *                   (só conta nas situações com armadilha: true; noutras marca a opção segura)
  *   custo: n      → compra voluntária; só é possível com n € na conta
  *   efeitos       → { conta, perdido, escudo, flags } aplicados ao escolher
  * ========================================================================== */
@@ -115,8 +116,8 @@
         opcoes: [
           { id: 'cair', texto: 'Confirmo os dados no link', efeitos: { escudo: -2 },
             feedback: 'Os teus dados estão agora nas mãos de burlões.' },
-          { id: 'apagar', texto: 'Apago: os bancos não pedem códigos por email', feedback: 'Bem visto.' },
-          { id: 'ligar', texto: 'Ligo para o número que está no meu cartão', feedback: 'O banco confirma: a tua conta está ótima. Era phishing.' },
+          { id: 'apagar', texto: 'Apago: os bancos não pedem códigos por email', evita: true, feedback: 'Bem visto.' },
+          { id: 'ligar', texto: 'Ligo para o número que está no meu cartão', evita: true, feedback: 'O banco confirma: a tua conta está ótima. Era phishing.' },
         ],
       },
       {
