@@ -56,7 +56,9 @@
   /* ---------- Portas: cada momento abre quando o professor avança (ou com o código, sem rede) ---------- */
   var aEsperar = false;
   function aberto(codigo) {
-    if (A && !A.semRede()) return A.libertado(codigo);
+    /* O que a mesa já libertou continua aberto quando a rede falha; sem rede, vale também o código escrito. */
+    if (A && A.libertado(codigo)) return true;
+    if (A && !A.semRede()) return false;
     if (!A && codigo === 'CAMINHO') return true;
     return !!S.codigos[codigo];
   }
@@ -228,7 +230,7 @@
     var momento = S.orcamentoDe;
     var minimos = { alimentacao: C.minimos.alimentacao, telemovel: C.minimos.telemovel, lazer: 0, poupanca: 0 };
     var fixas = L.orcamento(e, d).fixas;
-    var impossivel = e.rendimento - fixas - minimos.alimentacao - minimos.telemovel < -0.005;
+    var impossivel = L.orcamento(e, minimos).sobra < -0.005;
 
     var resumo = h('div', { class: 'orcamento-resumo', 'aria-live': 'polite' });
     var barra = h('div', { class: 'barra-orcamento', 'aria-hidden': 'true' });
@@ -272,10 +274,10 @@
     });
 
     function fechar() {
-      var o = L.orcamento(e, d);
-      if (!o.fecha && !impossivel) return;
+      var final = L.fecharOrcamento(e, d, C);
+      if (!final) return;
       mudar(function (s) {
-        s.e.distribuicao = Object.assign({}, d);
+        s.e.distribuicao = final;
         var n = momento === 1 ? 2 : momento === 3 ? 3 : 6;
         s.e = L.avancarMeses(s.e, n);
         s.passo = momento === 1 ? 'mes3' : momento === 3 ? 'mes6' : 'mes12';
@@ -303,7 +305,7 @@
         h('div', { class: 'cartao' }, rend),
         h('div', { class: 'cartao pilha' }, barra, linhas, resumo,
           h('div', { class: 'linha-flex' }, resto),
-          impossivel ? h('p', { class: 'aviso-erro' }, 'O dinheiro não chega para as despesas fixas e os mínimos. Todos os meses a conta fica a descoberto.') : null,
+          impossivel ? h('p', { class: 'aviso-erro' }, 'O dinheiro não chega para as despesas fixas e os mínimos. Todos os meses a conta fica a descoberto. Ao fechar, ficam só os mínimos: sem lazer nem poupança.') : null,
           impossivel && momento === 1 ? h('button', { type: 'button', class: 'botao', onclick: function () { mudar(function (s) { s.passo = 'casa'; }); } }, '← Escolher outra casa') : null,
           confirmar)));
     atualizar();

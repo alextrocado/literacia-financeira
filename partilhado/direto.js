@@ -234,6 +234,39 @@
 
   /* ---------- Mesa ---------- */
 
+  /* Alcunhas possíveis (o aluno escolhe uma ao acaso). A mesa só aceita estas: nada de texto livre no projetor. */
+  var ANIMAIS = ['Lince', 'Falcão', 'Lobo', 'Golfinho', 'Raposa', 'Panda', 'Coruja', 'Tigre', 'Esquilo', 'Lontra',
+    'Águia', 'Coala', 'Pinguim', 'Camaleão', 'Gazela', 'Tartaruga', 'Polvo', 'Abelha', 'Baleia', 'Flamingo'];
+  var CORES = ['Azul', 'Verde', 'Laranja', 'Rosa', 'Lilás', 'Turquesa', 'Coral', 'Polar', 'Neon', 'Cereja'];
+  var MAX_ALUNOS = 60, MAX_EQUIPA = 8, MAX_NUMERO = 1e6;
+
+  function alcunhaValida(a) {
+    var p = String(a || '').split(' ');
+    return p.length === 2 && ANIMAIS.indexOf(p[0]) !== -1 && CORES.indexOf(p[1]) !== -1;
+  }
+  /* Só números, limitados; o resto é descartado. */
+  function resumoLimpo(r) {
+    var out = {};
+    if (!r || typeof r !== 'object') return out;
+    Object.keys(r).slice(0, 30).forEach(function (k) {
+      var v = r[k];
+      if (typeof v === 'number' && isFinite(v)) out[k] = Math.max(-MAX_NUMERO, Math.min(MAX_NUMERO, v));
+      else if (typeof v === 'string' && k.length <= 20 && v.length <= 20) out[k] = v;
+    });
+    return out;
+  }
+  function respostasLimpas(r) {
+    var out = {};
+    if (!r || typeof r !== 'object') return out;
+    Object.keys(r).slice(0, 60).forEach(function (k) {
+      var v = r[k];
+      if (typeof v === 'number' && isFinite(v)) out[k] = v;
+      else if (typeof v === 'string' && v.length <= 40) out[k] = v;
+    });
+    return out;
+  }
+  function especial(c) { return String(c).charAt(0) === '#'; }
+
   function criarMesa(o) {
     var st = o.guardado ? copia(o.guardado) : {};
     st.alunos = st.alunos || {};
@@ -262,15 +295,22 @@
       function enviarFase() { return enviarAssinado('fase', { id: st.fase, libertadas: st.libertadas.slice(), pergunta: st.pergunta }); }
 
       canal.aoReceber(function (m) {
-        if (!m || m.s !== o.codigo || m.t !== 'estado' || !m.d || typeof m.d.id !== 'string') return;
+        if (!m || m.s !== o.codigo || m.t !== 'estado' || !m.d || typeof m.d.id !== 'string' || m.d.id.length > 40) return;
         var d = m.d;
+        var equipa = Number(d.equipa);
+        if (!alcunhaValida(d.alcunha) || !(equipa >= 1 && equipa <= MAX_EQUIPA && equipa % 1 === 0)) return;
+        if (!st.alunos[d.id] && Object.keys(st.alunos).length >= MAX_ALUNOS) return;
+        var testes = {};
+        if (d.testes && typeof d.testes === 'object') ['pre', 'pos'].forEach(function (k) {
+          if (Array.isArray(d.testes[k])) testes[k] = d.testes[k].slice(0, 20).map(Boolean);
+        });
         st.alunos[d.id] = {
           id: d.id,
-          alcunha: String(d.alcunha || '').slice(0, 40),
-          equipa: Number(d.equipa) || 0,
-          respostas: d.respostas || {},
-          resumo: d.resumo || {},
-          testes: d.testes || {},
+          alcunha: d.alcunha,
+          equipa: equipa,
+          respostas: respostasLimpas(d.respostas),
+          resumo: resumoLimpo(d.resumo),
+          testes: testes,
           texto: String(d.texto || '').slice(0, 600),
           ligado: true,
         };
@@ -292,9 +332,15 @@
         codigo: o.codigo,
         alunos: lista,
         /* pergunta (opcional): pergunta rápida a mostrar nos iPads, ex. { id, texto, opcoes: [{ id, texto }] }. */
-        libertar: function (faseId, codigos, pergunta) {
+        /* repor: os momentos especiais (#POS, #TEXTO…) passam a ser exatamente os desta lista,
+         * para que um toque por engano numa fase adiantada se desfaça ao recuar. Os códigos normais ficam. */
+        libertar: function (faseId, codigos, pergunta, repor) {
           st.fase = faseId;
           st.pergunta = pergunta || null;
+          if (repor) {
+            var pedidos = (codigos || []).map(normalizar);
+            st.libertadas = st.libertadas.filter(function (c) { return !especial(c) || pedidos.indexOf(c) !== -1; });
+          }
           (codigos || []).forEach(function (c) {
             var n = normalizar(c);
             if (st.libertadas.indexOf(n) === -1) st.libertadas.push(n);
@@ -406,7 +452,10 @@
           st.seq = m.n;
           st.fase = m.d.id;
           st.pergunta = m.d.pergunta || null;
-          (m.d.libertadas || []).forEach(function (c) { if (st.libertadas.indexOf(c) === -1) st.libertadas.push(c); });
+          var vindas = Array.isArray(m.d.libertadas) ? m.d.libertadas : [];
+          /* Os momentos especiais seguem a mesa (podem ser retirados); os códigos acumulam. */
+          st.libertadas = st.libertadas.filter(function (c) { return !especial(c) || vindas.indexOf(c) !== -1; });
+          vindas.forEach(function (c) { if (st.libertadas.indexOf(c) === -1) st.libertadas.push(c); });
         } else if (m.t === 'aprovado') {
           if (m.d.id !== st.id) return;
           st.aprovado = st.texto;
@@ -444,6 +493,9 @@
 
   var api = {
     ALFABETO: ALFABETO,
+    ANIMAIS: ANIMAIS,
+    CORES: CORES,
+    MAX_ALUNOS: MAX_ALUNOS,
     codigoSessao: codigoSessao,
     idAleatorio: idAleatorio,
     canonico: canonico,

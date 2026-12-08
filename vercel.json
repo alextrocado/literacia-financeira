@@ -4,5 +4,10 @@
   ],
   "functions": {
     "api/acordar.js": { "includeFiles": "partilhado/direto-config.js" }
-  }
+  },
+  "redirects": [
+    { "source": "/banca/equipa.html", "destination": "/banca/aluno.html", "permanent": false },
+    { "source": "/swipe/equipa.html", "destination": "/swipe/aluno.html", "permanent": false },
+    { "source": "/kit/:caminho*", "destination": "/", "permanent": false }
+  ]
 }

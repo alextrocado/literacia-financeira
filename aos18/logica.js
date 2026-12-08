@@ -81,6 +81,17 @@
     return { rendimento: e.rendimento, fixas: fixas, distribuido: distribuido, sobra: sobra, fecha: Math.abs(sobra) < 0.005 };
   }
 
+  /* O que fica decidido ao fechar o orçamento:
+   * - fecha (cada euro tem destino): a distribuição pedida;
+   * - impossível (o rendimento nem chega para as fixas e os mínimos): só os mínimos, sem lazer nem poupança,
+   *   para não haver poupança paga a descoberto;
+   * - senão: null (ainda não fecha). */
+  function fecharOrcamento(e, d, C) {
+    var minimos = { alimentacao: C.minimos.alimentacao, telemovel: C.minimos.telemovel, lazer: 0, poupanca: 0 };
+    if (orcamento(e, minimos).sobra < -0.005) return minimos;
+    return orcamento(e, d).fecha ? copia(d) : null;
+  }
+
   /* Um mês passa: entra o rendimento, saem as despesas e as prestações (com juros), a poupança vai para o fundo. */
   function avancarMeses(estado, n) {
     var e = copia(estado);
@@ -219,6 +230,7 @@
     recibo: recibo,
     estadoInicial: estadoInicial,
     orcamento: orcamento,
+    fecharOrcamento: fecharOrcamento,
     avancarMeses: avancarMeses,
     credito: credito,
     taxaEsforco: taxaEsforco,

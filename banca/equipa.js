@@ -275,7 +275,7 @@
 
     var prox = proximaRonda();
     /* Na aula em direto a ronda abre quando o professor avança; o código só aparece sem rede. */
-    if (A && !A.semRede()) {
+    if (A && (!A.semRede() || A.libertado(prox.codigo))) {
       wrap.append(A.libertado(prox.codigo)
         ? h('div', { class: 'cartao pilha centro', style: 'max-width:560px;margin:24px auto' },
             h('h3', null, 'Ronda ' + prox.id + ' de ' + C.rondas.length),

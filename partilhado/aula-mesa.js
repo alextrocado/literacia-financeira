@@ -5,7 +5,8 @@
   'use strict';
   var h = root.LF.h;
   var D = root.LF.direto;
-  var VALIDADE_MS = 12 * 60 * 60 * 1000;
+  /* Uma sessão vale 4 horas: um ensaio de manhã não se mistura com a aula da tarde. */
+  var VALIDADE_MS = 4 * 60 * 60 * 1000;
 
   function ler(chave) { try { return JSON.parse(root.localStorage.getItem(chave)); } catch (e) { return null; } }
   function gravar(chave, v) { try { root.localStorage.setItem(chave, JSON.stringify(v)); } catch (e) { /* sem espaço */ } }
@@ -29,6 +30,7 @@
     var aula = {
       ativa: transporte.configurado,
       codigo: sessao ? sessao.codigo : D.codigoSessao(),
+      sessaoNova: !sessao,   /* a mesa recomeça da primeira fase: nada de fases libertadas de uma sessão antiga */
       mesa: null,
       ligacao: 'a-ligar',
       url: '',
@@ -91,7 +93,7 @@
         for (var k = 0; k <= i && k < opts.fases.length; k++) codigos = codigos.concat(opts.codigos ? opts.codigos(opts.fases[k]) || [] : []);
         var f = opts.fases[i];
         faseAtual = f.id;
-        aula.mesa.libertar(f.id, codigos, opts.pergunta ? opts.pergunta(f) : null);
+        aula.mesa.libertar(f.id, codigos, opts.pergunta ? opts.pergunta(f) : null, true);
       });
     };
 
@@ -108,11 +110,15 @@
 
     aula.alunos = function () { return aula.mesa ? aula.mesa.alunos() : []; };
 
+    /* Devolve uma promessa (resolvida depois de avisar os iPads da aula antiga) ou null se o professor desistir. */
     aula.novaAula = function () {
-      if (!root.confirm('Começar uma aula nova? Aparece um QR novo e os resultados desta aula são apagados deste iPad.')) return;
-      if (aula.mesa) aula.mesa.terminar();
-      try { root.localStorage.removeItem(chave); } catch (e) { /* ignorar */ }
-      return true;
+      if (!root.confirm('Começar uma aula nova? Aparece um QR novo e os resultados desta aula são apagados deste iPad.')) return null;
+      var fim = aula.mesa ? Promise.resolve(aula.mesa.terminar()).catch(function () {}) : Promise.resolve();
+      return fim.then(function () {
+        try { root.localStorage.removeItem(chave); } catch (e) { /* ignorar */ }
+        /* Dá tempo à mensagem "fim" para sair antes de a página recarregar. */
+        return new Promise(function (r) { root.setTimeout(r, 400); });
+      });
     };
 
     aula.terminar = function () {
@@ -155,7 +161,11 @@
         h('div', { class: 'entrada-qr' }, aula.qr(360),
           h('div', { class: 'entrada-url' }, aula.urlCurta),
           aula.ativa ? h('div', { class: 'entrada-codigo' }, 'Código: ', h('strong', null, aula.codigo)) : null),
-        h('div', { class: 'entrada-lado' }, contador, lista));
+        h('div', { class: 'entrada-lado' }, contador, lista,
+          /* Sessão retomada (ex.: depois de um ensaio): o professor pode começar do zero com um QR novo. */
+          aula.ativa && !aula.sessaoNova && aula.aoNovaAula
+            ? h('p', { style: 'margin-top:24px;font-size:18px' }, 'É outra turma? ',
+              h('button', { type: 'button', class: 'botao botao--pequeno botao-claro', onclick: aula.aoNovaAula }, 'Nova aula (QR novo)')) : null));
     };
 
     /* Gráfico em direto de uma decisão. opcoes: [{ id, texto }]. Fica tapado até "Revelar". */

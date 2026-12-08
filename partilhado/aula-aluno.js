@@ -9,9 +9,7 @@
   var VALIDADE_MS = 6 * 60 * 60 * 1000;
   var SEM_REDE_MS = 10000;
 
-  var ANIMAIS = ['Lince', 'Falcão', 'Lobo', 'Golfinho', 'Raposa', 'Panda', 'Coruja', 'Tigre', 'Esquilo', 'Lontra',
-    'Águia', 'Coala', 'Pinguim', 'Camaleão', 'Gazela', 'Tartaruga', 'Polvo', 'Abelha', 'Baleia', 'Flamingo'];
-  var CORES = ['Azul', 'Verde', 'Laranja', 'Rosa', 'Lilás', 'Turquesa', 'Coral', 'Polar', 'Neon', 'Cereja'];
+  var ANIMAIS = root.LF.direto.ANIMAIS, CORES = root.LF.direto.CORES;
 
   function alcunhaAleatoria() {
     return ANIMAIS[Math.floor(Math.random() * ANIMAIS.length)] + ' ' + CORES[Math.floor(Math.random() * CORES.length)];

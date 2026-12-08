@@ -90,7 +90,7 @@
     var feitos = S.jogo.mesesIniciados.length;
     var prox = mesInfo(feitos + 1);
     /* Na aula em direto o mês abre quando o professor avança; o código só aparece sem rede. */
-    if (A && !A.semRede()) {
+    if (A && (!A.semRede() || A.libertado(prox.codigo))) {
       if (A.libertado(prox.codigo)) {
         return h('div', { class: 'bloqueio' },
           h('div', { class: 'hora' }, prox.nome),

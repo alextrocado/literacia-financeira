@@ -28,7 +28,13 @@
       var rodape = document.querySelector('.mesa-rodape');
       var notasBotao = document.getElementById('notas');
       if (rodape && notasBotao) notasBotao.parentNode.insertBefore(ctx.aula.rodape(), notasBotao);
-      ctx.novaAula = function () { if (ctx.aula.novaAula()) { store.reset(); root.location.reload(); } };
+      ctx.novaAula = function () {
+        var p = ctx.aula.novaAula();
+        if (p) p.then(function () { store.reset(); root.location.reload(); });
+      };
+      ctx.aula.aoNovaAula = ctx.novaAula;
+      /* Sessão nova (QR novo): a mesa volta à primeira fase, para não libertar fases de uma aula antiga. */
+      if (ctx.aula.ativa && ctx.aula.sessaoNova) { store.reset(); S = store.get(); }
     }
 
     function irPara(i) {

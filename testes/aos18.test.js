@@ -201,3 +201,17 @@ test('proposta de crédito: aceitar a A do carro cria a dívida e assinala a TAE
   const j = L.aceitarProposta(estadoComFundo(0, 0), 'telemovel', 'juntar', C);
   assert.equal(j.dividas.length, 0);
 });
+
+test('orçamento impossível: fecha só com os mínimos, sem poupança nem lazer pagos a descoberto', () => {
+  const e = L.estadoInicial('estudar', { casa: 'lisboa' }, C);
+  const pedido = { alimentacao: 120, telemovel: 10, lazer: 50, poupanca: 300 };
+  assert.deepStrictEqual(L.fecharOrcamento(e, pedido, C), { alimentacao: 120, telemovel: 10, lazer: 0, poupanca: 0 });
+});
+
+test('orçamento possível: só fecha quando cada euro tem destino', () => {
+  const e = L.estadoInicial('trabalhar', { emprego: 'contrato', irsJovem: false, casa: 'pais' }, C);
+  const sobra = L.orcamento(e, { alimentacao: 120, telemovel: 10, lazer: 0, poupanca: 0 }).sobra;
+  assert.strictEqual(L.fecharOrcamento(e, { alimentacao: 120, telemovel: 10, lazer: 0, poupanca: 0 }, C), null);
+  const d = { alimentacao: 120, telemovel: 10, lazer: 0, poupanca: sobra };
+  assert.deepStrictEqual(L.fecharOrcamento(e, d, C), d);
+});
