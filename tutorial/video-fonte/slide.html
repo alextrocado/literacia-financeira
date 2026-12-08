@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { font-family: 'Avenir Next', sans-serif; color: #fff; background: var(--cor); position: relative; }
+  body::before { content: ''; position: absolute; inset: 0; background: radial-gradient(1200px 700px at 85% 110%, rgba(255,255,255,.10), transparent 60%), linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.25)); }
+  .faixa { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; display: flex; }
+  .faixa span { flex: 1; }
+  .rodape { position: absolute; left: 80px; right: 80px; bottom: 30px; display: flex; justify-content: space-between; font-size: 22px; opacity: .7; font-weight: 500; }
+  .progresso { position: absolute; left: 0; top: 0; height: 8px; background: #e9a825; }
+  .etiqueta { display: inline-block; font-size: 24px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .85; margin-bottom: 18px; }
+
+  /* conteúdo: texto à esquerda, capturas à direita */
+  .conteudo { position: absolute; inset: 70px 80px 100px 80px; display: grid; grid-template-columns: 600px 1fr; gap: 64px; align-items: center; }
+  .conteudo.sem-img { grid-template-columns: 1fr; padding: 0 140px; }
+  h1 { font-weight: 800; font-size: 68px; line-height: 1.05; margin-bottom: 40px; letter-spacing: -.01em; }
+  ul { list-style: none; display: grid; gap: 22px; }
+  li { font-size: 36px; line-height: 1.25; font-weight: 500; padding-left: 44px; position: relative; }
+  li::before { content: ''; position: absolute; left: 0; top: 14px; width: 18px; height: 18px; border-radius: 50%; background: #e9a825; }
+  .sem-img ul { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .sem-img li { background: rgba(255,255,255,.09); border-radius: 22px; padding: 34px 34px 34px 80px; font-size: 40px; }
+  .sem-img li::before { left: 34px; top: 46px; }
+  .imagens { height: 860px; display: flex; gap: 36px; align-items: center; justify-content: center; min-width: 0; }
+  .imagens img { max-height: 860px; max-width: 100%; min-width: 0; object-fit: contain; border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.45); background: #fff; flex: 0 1 auto; }
+
+  /* capa e capítulo */
+  .centro { position: absolute; inset: 0 0 60px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 160px; }
+  .centro h1 { font-size: 140px; margin-bottom: 24px; }
+  .centro .sub { font-size: 46px; font-weight: 500; opacity: .9; margin-bottom: 70px; }
+  .chips { display: flex; gap: 28px; }
+  .chips span { font-size: 34px; font-weight: 600; padding: 18px 34px; border-radius: 999px; }
+  .capitulo { position: absolute; inset: 80px 120px 110px 120px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .capitulo h1 { font-size: 130px; margin-bottom: 20px; }
+  .capitulo .sub { font-size: 42px; font-weight: 500; opacity: .9; }
+  .capitulo .obj { background: rgba(255,255,255,.12); border-radius: 28px; padding: 48px 52px; }
+  .capitulo .obj h2 { font-size: 32px; font-weight: 600; opacity: .9; margin-bottom: 28px; text-transform: uppercase; letter-spacing: .04em; }
+  .capitulo li { font-size: 38px; }
+</style>
+</head>
+<body>
+<div class="progresso" id="prog"></div>
+<div id="raiz"></div>
+<div class="rodape"><span id="seccao"></span><span>literacia-financeira.vercel.app</span></div>
+<div class="faixa"><span style="background:#c8382b"></span><span style="background:#5b3fd6"></span><span style="background:#0b6e78"></span></div>
+<script type="module">
+  import { SLIDES } from './guiao.mjs';
+  const n = +new URLSearchParams(location.search).get('n');
+  const s = SLIDES[n];
+  document.body.style.setProperty('--cor', s.cor);
+  document.getElementById('prog').style.width = ((n + 1) / SLIDES.length * 100) + '%';
+  const nomes = { '#c8382b': 'A Banca de Natal · 2.º ciclo', '#5b3fd6': 'Swipe · 3.º ciclo', '#0b6e78': 'Aos 18 · Secundário' };
+  document.getElementById('seccao').textContent = nomes[s.cor] || 'Dinheiro em jogo · como dar a aula';
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const lista = (p) => '<ul>' + p.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+  const raiz = document.getElementById('raiz');
+  if (s.tipo === 'capa') {
+    const cores = ['#c8382b', '#5b3fd6', '#0b6e78'];
+    raiz.innerHTML = '<div class="centro"><h1>' + esc(s.titulo) + '</h1><div class="sub">' + esc(s.sub) + '</div><div class="chips">' +
+      s.pontos.map((p, i) => '<span style="background:' + cores[i] + '">' + esc(p) + '</span>').join('') + '</div></div>';
+  } else if (s.tipo === 'capitulo') {
+    raiz.innerHTML = '<div class="capitulo"><div><div class="etiqueta">Atividade</div><h1>' + esc(s.titulo) + '</h1><div class="sub">' + esc(s.sub) +
+      '</div></div><div class="obj"><h2>No fim da aula, o aluno sabe…</h2>' + lista(s.pontos) + '</div></div>';
+  } else {
+    const imgs = s.imgs || [];
+    raiz.innerHTML = '<div class="conteudo' + (imgs.length ? '' : ' sem-img') + '"><div><h1>' + esc(s.titulo) + '</h1>' + lista(s.pontos) + '</div>' +
+      (imgs.length ? '<div class="imagens">' + imgs.map((i) => '<img src="ecras/' + i + '.png">').join('') + '</div>' : '') + '</div>';
+  }
+  /* Duas capturas lado a lado: repartir a largura pela proporção de cada uma. */
+  Promise.all([...document.images].map((im) => im.decode().catch(() => {}))).then(() => {
+    const ims = [...document.images];
+    if (ims.length === 2) {
+      const caixa = document.querySelector('.imagens'); const W = caixa.clientWidth, H = 860;
+      caixa.style.position = 'relative'; caixa.style.display = 'block';
+      const r = ims.map((im) => im.naturalWidth / im.naturalHeight);
+      const por = (im, w, h, css) => { Object.assign(im.style, { position: 'absolute', width: w + 'px', height: h + 'px', maxWidth: 'none', maxHeight: 'none' }, css); };
+      if (r[0] < 1 && r[1] < 1) {
+        const h = Math.min(H, (W - 36) / (r[0] + r[1])); const w0 = h * r[0], w1 = h * r[1]; const x = (W - w0 - w1 - 36) / 2;
+        por(ims[0], w0, h, { left: x + 'px', top: (H - h) / 2 + 'px' }); por(ims[1], w1, h, { left: (x + w0 + 36) + 'px', top: (H - h) / 2 + 'px' });
+      } else if (r[0] >= 1 && r[1] >= 1) {
+        const h = (H - 28) / 2; const w0 = Math.min(W, h * r[0]), w1 = Math.min(W, h * r[1]);
+        por(ims[0], w0, w0 / r[0], { left: (W - w0) / 2 + 'px', top: 0 }); por(ims[1], w1, w1 / r[1], { left: (W - w1) / 2 + 'px', bottom: 0 });
+      } else {
+        const L = r[0] >= 1 ? 0 : 1, P = 1 - L;
+        const hp = H * 0.72, wp = hp * r[P]; const wl = W - wp - 32; const hl = wl / r[L];
+        por(ims[L], wl, hl, { left: 0, top: (H - hl) / 2 + 'px' });
+        por(ims[P], wp, hp, { right: 0, top: (H - hp) / 2 + 'px' });
+      }
+    }
+    document.body.dataset.pronto = '1';
+  });
+  if (!document.images.length) document.body.dataset.pronto = '1';
+</script>
+</body>
+</html>
