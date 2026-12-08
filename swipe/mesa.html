@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swipe · Mesa do professor</title>
+  <link rel="stylesheet" href="../partilhado/estilo.css">
+  <link rel="stylesheet" href="mesa.css">
+</head>
+<body class="modo-mesa mesa-swipe">
+  <header class="mesa-topo">
+    <strong>📱 Swipe</strong>
+    <nav class="fases" id="fases" aria-label="Fases da aula"></nav>
+  </header>
+  <main class="mesa-palco" id="palco" aria-live="polite"></main>
+  <footer class="mesa-rodape">
+    <button class="botao botao--pequeno" id="anterior" type="button">← Anterior</button>
+    <span><span class="temporizador" id="relogio">00:00</span>
+      <button class="botao botao--pequeno" id="relogio-botao" type="button">▶ Iniciar</button></span>
+    <span>
+      <button class="botao botao--pequeno" id="notas" type="button" aria-pressed="false">Notas (N)</button>
+      <button class="botao botao--pequeno" id="seguinte" type="button">Seguinte →</button>
+    </span>
+  </footer>
+
+  <script src="../partilhado/util.js"></script>
+  <script src="conteudo.js"></script>
+  <script src="logica.js"></script>
+  <script src="../partilhado/mesa-base.js"></script>
+  <script src="mesa.js"></script>
+</body>
+</html>

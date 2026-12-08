@@ -269,6 +269,8 @@
         notas: 'Cada equipa escolhe uma armadilha e faz um alerta para os alunos do 5.º/6.º ano (modelo A4 do kit). Pode ser um guião de vídeo de 30 s. Combinem onde vão afixar ou apresentar.' },
       { id: 'saida', titulo: 'Bilhete de saída', minutos: 5,
         notas: 'Distribui o pós-teste (kit). Recolhe os alertas.' },
+      { id: 'fim', titulo: 'Fim', minutos: 0,
+        notas: 'Antes da próxima turma, carrega em "Apagar resultados". As equipas carregam em "Recomeçar" no seu ecrã.' },
     ],
   };
 
