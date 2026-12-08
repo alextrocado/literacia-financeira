@@ -215,3 +215,20 @@ test('extrato de fevereiro tem a comissão de manutenção', () => {
   assert.equal(com.valor, -1);
   assert.equal(L.investigar(e, com.id).podeCancelar, false);
 });
+
+test('cobrança que vai toda para dívida aparece no extrato e a StreamMax pode ser cancelada', () => {
+  let e = L.iniciarMes(L.iniciarMes(ini(), 1, C), 2, C);
+  e = { ...e, flags: { ...e.flags, stream: 'ativa' }, conta: 0, divida: 40, perdido: 0 };
+  e = L.iniciarMes(e, 3, C);
+  assert.equal(e.conta, 0);
+  const st = e.movimentos.find((m) => m.mes === 3 && m.tipo === 'stream');
+  assert.ok(st, 'falta a linha da StreamMax no extrato');
+  assert.equal(L.investigar(e, st.id).podeCancelar, true);
+  quase(e.divida, 9.99);
+  quase(e.perdido, 9.99);
+});
+
+test('a reparação do ecrã é obrigatória: só há a opção reparar', () => {
+  const s = L.situacao(C, 's12');
+  assert.deepEqual(s.opcoes.map((o) => o.id), ['reparar']);
+});

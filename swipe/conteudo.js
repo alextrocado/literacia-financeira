@@ -183,7 +183,6 @@
         referencial: 'Compreender a necessidade de constituição de um fundo de emergência',
         opcoes: [
           { id: 'reparar', texto: 'Reparo o ecrã', obrigatorio: true, feedback: 'Telemóvel como novo.' },
-          { id: 'adiar', texto: 'Fico com o ecrã partido por agora', feedback: 'Dá para usar… com cuidado com os dedos.' },
         ],
       },
 

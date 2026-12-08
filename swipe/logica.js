@@ -38,18 +38,26 @@
   }
 
   /* Pagamento que não se pode recusar. Muta e (cópia interna). */
+  function euros(v) { return arred(v).toFixed(2).replace('.', ',') + ' €'; }
+
   function pagarObrigatorioMut(e, valor, descricao, opts, extra) {
     opts = opts || {};
     var daConta = Math.min(e.conta, valor);
     e.conta = arred(e.conta - daConta);
-    if (daConta > 0) movimento(e, descricao, -daConta, extra);
     var falta = arred(valor - daConta);
+    var doMealheiro = 0;
     if (falta > 0 && opts.usarMealheiro) {
-      var doMealheiro = Math.min(e.mealheiro, falta);
+      doMealheiro = Math.min(e.mealheiro, falta);
       e.mealheiro = arred(e.mealheiro - doMealheiro);
       falta = arred(falta - doMealheiro);
-      if (doMealheiro > 0) movimento(e, descricao + ' (do mealheiro)', 0, { nota: 'Tirados ' + doMealheiro.toFixed(2).replace('.', ',') + ' € do mealheiro', doMealheiro: arred(doMealheiro) });
     }
+    /* A linha aparece sempre no extrato, mesmo que nada saia da conta. */
+    if (daConta > 0 || falta > 0) {
+      var linha = Object.assign({}, extra || {});
+      if (falta > 0) linha.nota = euros(falta) + ' ficam em dívida';
+      movimento(e, descricao, -daConta, linha);
+    }
+    if (doMealheiro > 0) movimento(e, descricao + ' (do mealheiro)', 0, { nota: 'Tirados ' + euros(doMealheiro) + ' do mealheiro', doMealheiro: arred(doMealheiro) });
     if (falta > 0) {
       e.divida = arred(e.divida + falta);
       if (opts.prestacao) {
@@ -87,9 +95,8 @@
     if (n === 2) pagarObrigatorioMut(e, c.comissao, 'COMISSÃO MANUTENÇÃO CONTA', {}, { tipo: 'comissao' });
     if (e.flags.seguroEcra && n >= 2) pagarObrigatorioMut(e, c.seguroEcra.mensal, 'SEGURO ECRÃ+', {}, { tipo: 'seguro' });
     if (e.flags.stream === 'ativa' && n >= 3) {
-      var antes = e.conta;
       pagarObrigatorioMut(e, c.stream, 'STREAMMAX*SUBSCRICAO', {}, { tipo: 'stream' });
-      e.perdido = arred(e.perdido + (antes - e.conta));
+      e.perdido = arred(e.perdido + c.stream); /* paga agora ou fica a dever: é dinheiro perdido */
     }
     if (e.flags.prestacoesRestantes > 0 && n >= 4) {
       var k = c.prestacoes - e.flags.prestacoesRestantes + 1;

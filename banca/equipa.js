@@ -199,7 +199,7 @@
   /* ---------- Passo: previsão ---------- */
   function passoPrevisao() {
     var o = L.orcamentoPrevisto(S.plano, C);
-    var input = h('input', { type: 'number', id: 'prev', step: '0.5', inputmode: 'decimal', placeholder: 'em euros', value: S.previsao === null ? '' : String(S.previsao) });
+    var input = h('input', { type: 'number', id: 'prev', step: 'any', inputmode: 'decimal', placeholder: 'em euros', value: S.previsao === null ? '' : String(S.previsao) });
     var conteudo = h('div', { class: 'cartao pilha' },
       h('h2', null, '🔮 Façam uma previsão'),
       h('p', null, 'Se venderem tudo, quanto dinheiro vos fica depois de devolverem o empréstimo ao banco?'));

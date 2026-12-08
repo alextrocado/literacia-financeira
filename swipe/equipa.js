@@ -254,6 +254,7 @@
         mudar(function (st) { if (st.investigadas.indexOf(mv.id) === -1) st.investigadas.push(mv.id); else st.investigadas.splice(st.investigadas.indexOf(mv.id), 1); });
       } },
         h('div', { class: 'linha' }, h('span', null, mv.descricao), h('span', { class: mv.valor > 0 ? 'positivo' : '' }, mv.valor ? (mv.valor > 0 ? '+' : '') + eur(mv.valor) : (mv.nota || ''))),
+        mv.valor && mv.nota ? h('div', { class: 'discreto', style: 'font-size:12px' }, mv.nota) : null,
         info ? h('div', { class: 'explica' }, info.explicacao) : null);
       lista.append(btn);
       if (info && info.podeCancelar) {

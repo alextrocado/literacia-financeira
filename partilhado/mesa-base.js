@@ -66,7 +66,9 @@
       else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); irPara(S.fase - 1); }
       else if (ev.key === 'n' || ev.key === 'N') { alternarNotas(); }
       else if (ev.key === ' ') {
-        if (t && t.tagName === 'BUTTON') return; /* deixa o espaço carregar no botão com foco */
+        /* Deixa o espaço carregar num botão do palco com foco. Os botões do rodapé e das fases
+         * ficam com o foco depois de um clique: aí o espaço é sempre o atalho, nunca "Seguinte" outra vez. */
+        if (t && t.tagName === 'BUTTON' && palco.contains(t)) return;
         ev.preventDefault();
         if (ctx.espaco) ctx.espaco();
         else { if (relogio.aCorrer()) relogio.pausar(); else relogio.iniciar(); atualizarBotaoRelogio(); }
